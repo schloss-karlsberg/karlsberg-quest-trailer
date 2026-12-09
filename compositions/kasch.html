@@ -17,9 +17,9 @@
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        // The bars close while the wood turns into points: the past is in scope.
-        tl.fromTo("#kasch-top", { yPercent: -100 }, { yPercent: 0, duration: 0.7, ease: "power2.inOut" }, 0.1);
-        tl.fromTo("#kasch-bottom", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "power2.inOut" }, 0.1);
+        // the bars punch in on the slip
+        tl.fromTo("#kasch-top", { yPercent: -100 }, { yPercent: 0, duration: 0.13, ease: "power4.out" }, 0);
+        tl.fromTo("#kasch-bottom", { yPercent: 100 }, { yPercent: 0, duration: 0.13, ease: "power4.out" }, 0);
         window.__timelines["kasch"] = tl;
       </script>
     </template>

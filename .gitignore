@@ -14,3 +14,4 @@ export/*
 !export/*.json
 !export/*.vtt
 !export/*.md
+assets/footage/

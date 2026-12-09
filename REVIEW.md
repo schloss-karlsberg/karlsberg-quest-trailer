@@ -1,4 +1,88 @@
-# Review (final cut)
+# Review: trailer v2 (the action cut)
+
+## What changed from v1
+
+- **Shape.** A 9 s quiet open, the slip as the first hit, three waves on the music's phrases
+  (the palace and the Schuldbuch; the night and the hunt; the fire and the stone), a stop to near
+  silence with one image and one line, then the last phrase as the fastest montage, black, the
+  title, a button, the date. 73.0 s, 64 shots (v1: 74.7 s, 32).
+- **Cutting.** Shot length falls from 3.5 s to 0.3 s. From the slip on, every cut is on the bar
+  grid of the music (45 frames) or on a beat inside it; the four eras of the fixed view sit one
+  beat each. Three frames of black before the hunt breaks loose.
+- **New footage** (v0.16.1): the flight over the forest, the Pikeur's charge, the pack at full run
+  without the disc bug, the pack at the lens, Irrlichter banned, Nebellinge, the duel on an arc,
+  the crash-in on the Strohmann, the fire as a time-lapse, the run through the burning ballroom,
+  the Steinbrecher, the Steinfresser in 2x slow motion (stepped at 1/60 s per frame, so every
+  frame is a real simulation step), the Wirbel.
+- **In the composition.** Shake (six fixed frames, 3 % punch) on eleven hits, a soft warm flash on
+  three of them, kinetic cards on the drum („Ein Schloss.“ / „Eine Nacht.“ / „Ein Feuer.“),
+  embers drifting over the fire and across the cut to the title, a title that burns in, the bars
+  punching in on the slip.
+- **Sound.** A driving 160 BPM orchestral loop from the slip, the quiet piece of v1 only under
+  the open and the end; braams, a sub drop, whooshes; the game's own horn, pack, sweep and
+  collapse. Real silence before the title, before the button and before the date.
+- **Laub.** Four lines instead of five, the last one alone before the final montage.
+- **The end.** Title with the question under it, the button, „Winter 2027“ / "Coming Winter
+  2027", „Vorabversion jetzt kostenlos im Browser spielen“, the landing page's URL, the palace
+  model's attribution.
+
+## Measured
+
+- `check --json`: 0 errors; kept warnings as before, plus `clip_media_fit` on two sounds that are
+  a few hundredths shorter than their slot.
+- Two full passes: every shot's middle frame and first frame looked at, then the fixes (a montage
+  shot with the old disc bug replaced; three night shots recaptured on the fixed build and
+  scanned: no disc frames; the English date line made to fit; the stop made quieter; the
+  attribution held long enough).
+- Cards hold 0.9 s for two words. The shortest shot is 9 frames (0.3 s); only the fixed view goes
+  down to one beat (11 frames) per era, and those four share one framing.
+- Full-frame flashes: three in the film (9.0 s at 55 %, 27.0 s at 30 %, 49.5 s at 25 %), each
+  fading within 0.2 s; nothing repeats faster than once in several seconds. The Bannlicht and the
+  fire are bright in the footage itself.
+- Measured on the exported file: luminance steps of more than 10 % of full range between two
+  frames: 35 in the film, never more than one opposing pair (one flash) inside any second.
+- Sound: -15.1 LUFS integrated, true peak -2.9 dBTP, no clipping (`trailer-de.mp4`); the
+  half-second profile of the draft shows the open at
+  -46 to -30 dB RMS, the drive at -21 to -15, the stop at 45 s falling to -33 between the hit and
+  Laub's line, and -33 / -43 dB in the silences at 61.5 s and 65.0 s.
+
+## What a person should listen for (nobody has heard v2)
+
+1. **9.0 s, the slip.** The quiet strings stop and the driving piece starts under a riser, a braam
+   and a hit. Is it one gesture, or does the new music seem to start from nowhere?
+2. **11.3-14.4 s.** „Sommer 1789. Atmen Sie.“ over the drive (ducked 4 dB). Every word?
+3. **15.0, 21.0, 33.0 s, the cards.** A bass hit on each. Do they sit on the music's downbeat, or
+   flam against it?
+4. **23.3-26.9 s.** Laub's three short sentences, the horn from 25.0 s. Is „Hören Sie das?“ clear
+   under the horn, and does „Jetzt laufen sie.“ end before the music opens at 27.0 s?
+5. **27.0 s.** The music's own step up plus a low hit and the pack. Too much at once?
+6. **45.0 s, the stop.** The loop is cut on a phrase end with a hit and a short sub. Does the cut
+   sound meant, and is it really quiet behind „Das ist nicht das Feuer. Das ist schlimmer.“?
+7. **47.6-49.5 s.** The riser into the last phrase: does its crash land on 49.5 s?
+8. **49.5-61.5 s.** The loop's last two phrases. They end where the file ends: is there a click
+   or an unfinished note at 61.5 s before the silence?
+9. **62.0 s, the title hit**, and **67.0 s, the date hit**: weight without distortion? The date
+   hit measured as the loudest half second of the first draft and was taken down.
+10. **65.4-66.5 s, the button.** The game's baying pack swelling to a cut. Does it read as a scare
+    or as noise?
+11. The end: the quiet tail of the first piece under the date card. Does it clash with the key
+    of the driving piece before it?
+
+## Weakest points
+
+- The cut was made by measurement, not by ear and not at speed: I checked frames, not rhythm.
+  Someone should watch it once at full speed for shots that confuse.
+- No speed ramps inside shots; the one slow-motion shot runs at a constant 2x.
+- The pull-back image is a still with a slow push; it is the plainest picture in the film.
+- The Steinbrecher's throw itself is not clearly in the shot (wind-up, ring and dodge are).
+- The montage reuses takes from the waves (other moments of them); a few more unique shots
+  would make it richer.
+- Embers are small and few; they are felt more than seen.
+- The 1796 material still reads weaker than fire and snow.
+
+---
+
+# Review: trailer v1 (the first cut)
 
 ## Creative calls
 

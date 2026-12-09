@@ -30,7 +30,8 @@ describes the deliverables.
 | `STORYLINES.md` | three possible films; A is built |
 | `SPEC.md` | the director's brief: look, type, motion, every shot by frame, the words, the music edit |
 | `shots.json` | the shot list as data (32 clips, 2240 frames) |
-| `index.html`, `compositions/` | the composition: seven scenes, the 2.39:1 bars, the subtitles |
+| `scripts/build-v2.py`, `shots-v2.json` | trailer v2: the edit tables and the generated shot list |
+| `index.html`, `compositions/` | the composition (generated for v2: film, bars, embers, cards, subtitles) |
 | `variables/` | the words per language (`de`, `en`, `en-clean`, `de-untertitelt`) |
 | `assets/` | fonts, audio, footage clips (`assets/footage/<shot>.mp4`) |
 | `scripts/` | audio preparation, capture, assembly, export |
@@ -131,6 +132,116 @@ in-point; `node scripts/capture/assemble.mjs --clips-only` rebuilds the clips.
 Never capture the endings (the `enden` chapter, `?party=`, `kq.party`), and never frame the tour
 guide's face: the group is shot from behind.
 
+## Trailer v2: the action cut
+
+The current trailer. 73.0 s (2190 frames), 64 shots, cut to "Determined Pursuit" (160 BPM: a bar
+is 45 frames, a phrase 180). The whole edit is the tables at the top of `scripts/build-v2.py`:
+it cuts the clips from `footage/frames/` (`--clips`), writes `index.html`, `compositions/*.html`,
+`variables/*.json` and `shots-v2.json`. Change the tables, run it, check, render.
+
+```sh
+python3 scripts/build-v2.py --clips     # the cut as files and compositions
+scripts/hf.sh check --json
+node scripts/export.mjs                 # renders, encodes, captions, poster, manifest
+```
+
+| Time | What |
+| --- | --- |
+| 0.0-9.0 s | the quiet open, 16:9: the flight over the wood, the walkers, the spring; Laub: „Das Wasser. Es erinnert sich an etwas.“ |
+| 9.0 s | **the slip**: hit, flash, the 2.39:1 bars punch in; the game's time shift, then the crane over the palace of 1789 (Laub: „Sommer 1789. Atmen Sie.“) |
+| 15.0 s | card „Ein Schloss.“ on the drum; the Schuldbuch: ring, Bannlicht, Wuchthieb |
+| 21.0 s | card „Eine Nacht.“; February 1793: lantern out, the hound, the Pikeur (Laub: „Die Lichter sind aus. Hören Sie das? Jetzt laufen sie.“, the game's horn) |
+| 27.0 s | three frames of black, the music at full force: the pack at full run, the Pikeur's charge, the Bannlicht among the Irrlichter |
+| 33.0 s | card „Ein Feuer.“; the fire: the time-lapse, the Strohmann, the run, the ballroom; then 1796: Steinbrecher, Steinfresser in slow motion, the Wirbel |
+| 45.0 s | **the stop**: a hit, near silence, one image of the bare court; Laub alone: „Das ist nicht das Feuer. Das ist schlimmer.“ |
+| 49.5-61.5 s | the last phrase: 31 shots from half a second down to a beat, the fixed view through four eras on the beat, ending in the slip's light |
+| 61.5 s | black and silence; 62.0 s the title burns in, with the question under it |
+| 65.4 s | the button: the pack runs at the lens, cut on the closest frame |
+| 67.0 s | „Winter 2027“ / "Coming Winter 2027", then the preview line, the URL and the palace model's attribution |
+
+Words are variables (`variables/*.json`): `card1`-`card3`, `tagline`, `release_line`,
+`release_size` (px, the English date is longer), `preview_line`, `url`, `attribution`,
+`stamp_today`, `sub01`-`sub05`.
+
+Shots (start, length, take with in-point, era, what):
+
+| Start | Length | Take (in) | Era | Shows |
+| --- | --- | --- | --- | --- |
+| 0.00 | 3.50 | v-flug (10) | today | a flight over the November forest towards the plateau (own crane path, 70 m to 44 m) |
+| 3.50 | 2.00 | s02 (30) | today | the tour group from behind on the forest path |
+| 5.50 | 3.50 | s05 (5) | today | the Karlsbergquelle: the visitor at the trough, the compass glints |
+| 9.00 | 2.00 | s06 (48) | today→1789 | the time slip (the game's own effect) |
+| 11.00 | 4.00 | s07 (40) | 1789 | crane over the slope down to the palace gate |
+| 15.00 | 0.90 | CARD1 (0) |  | card „Ein Schloss.“ / "One palace." |
+| 15.90 | 1.33 | s08 (30) | 1789 | the Ehrenhof, the palace front |
+| 17.23 | 1.50 | s14 (22) | 1789, dusk | the Schuldbuch opens |
+| 18.73 | 0.93 | s15a (6) | 1789, dusk | HUD: the red ring fills under the Schuldbuch |
+| 19.67 | 0.67 | s16a (6) | 1789, dusk | HUD: the Bannlicht opens the seal |
+| 20.33 | 0.67 | s16b (16) | 1789, dusk | the Wuchthieb, page wings in a flash |
+| 21.00 | 0.90 | CARD2 (0) |  | card „Eine Nacht.“ / "One night." |
+| 21.90 | 1.50 | s09 (10) | Feb 1793 | the lantern walk in the snow |
+| 23.40 | 1.50 | s10 (22) | Feb 1793 | ember eyes in the fog; lantern out, crouch (recaptured on v0.16.1) |
+| 24.90 | 1.00 | s11 (30) | Feb 1793 | a hound two body lengths from the crouched visitor (recaptured) |
+| 25.90 | 1.10 | s12 (40) | Feb 1793 | the Pikeur and the pack in the fog (recaptured) |
+| 27.00 | 1.33 | v-jagd-a (0) | Feb 1793 | the pack at full run behind the visitor, side view (v0.16.1: no discs) |
+| 28.33 | 1.17 | v-jagd-b (30) | Feb 1793 | the runner from the front, the pack on his heels |
+| 29.50 | 1.83 | v-pikeur (62) | Feb 1793 | the Pikeur and the pack come at the camera |
+| 31.33 | 1.67 | v-irrlicht (12) | Feb 1793 | the Bannlicht bans a swarm of Irrlichter |
+| 33.00 | 0.90 | CARD3 (0) |  | card „Ein Feuer.“ / "One fire." |
+| 33.90 | 1.33 | s17 (30) | 28 July 1793 | the palace burning, from the avenue |
+| 35.23 | 1.50 | v-einsturz (100) | 28 July 1793 | the fire as a time-lapse: floors catch, the gate pavilions fall (fire clock 150 to 300 in 5 s) |
+| 36.73 | 1.50 | v-strohmann (2) | 28 July 1793 | crash-in from above the burning court onto the Strohmann's ring |
+| 38.23 | 0.77 | s18b (10) | 28 July 1793 | the flail's ring, the roll |
+| 39.00 | 1.17 | s19 (40) | 28 July 1793 | the run across the burning court to the door |
+| 40.17 | 1.00 | v-flucht (0) | 28 July 1793 | the run through the burning ballroom |
+| 41.17 | 1.17 | s20 (4) | 28 July 1793 | the Festsaal: fire, chandelier, Hanne (no choice UI, no outcome) |
+| 42.33 | 1.17 | v-brecher (4) | 1796 | the Steinbrecher in the ruined court: wind-up, ring, dodge |
+| 43.50 | 0.83 | v-stein (14) | 1796 | 2x slow motion: the Steinfresser's stomp ring |
+| 44.33 | 0.67 | v-wirbel (52) | 1796 | the Wirbel through a ring of Gruslinge, camera on an arc |
+| 45.00 | 4.50 | STILL:j5-1796-wide (0) | 1796 | a still with a 5 % push: the bare court and the stumps of the walls (the pull-back) |
+| 49.50 | 0.50 | v-strohmann (24) | 28 July 1793 | crash-in from above the burning court onto the Strohmann's ring |
+| 50.00 | 0.50 | s16b (20) | 1789, dusk | the Wuchthieb, page wings in a flash |
+| 50.50 | 0.50 | v-pikeur (92) | Feb 1793 | the Pikeur and the pack come at the camera |
+| 51.00 | 0.50 | v-brecher (96) | 1796 | the Steinbrecher in the ruined court: wind-up, ring, dodge |
+| 51.50 | 0.50 | s18b (14) | 28 July 1793 | the flail's ring, the roll |
+| 52.00 | 0.50 | v-jagd-b (44) | Feb 1793 | the runner from the front, the pack on his heels |
+| 52.50 | 0.37 | v-irrlicht (22) | Feb 1793 | the Bannlicht bans a swarm of Irrlichter |
+| 52.87 | 0.37 | s22a (16) | 1796 | the Steinfresser's stomp ring |
+| 53.23 | 0.37 | v-orbit (10) | 1789, dusk | the Schuldbuch duel, camera on an arc |
+| 53.60 | 0.40 | v-einsturz (122) | 28 July 1793 | the fire as a time-lapse: floors catch, the gate pavilions fall (fire clock 150 to 300 in 5 s) |
+| 54.00 | 0.37 | v-nebel (52) | 1789, dusk | Nebellinge at the spring |
+| 54.37 | 0.37 | s19 (70) | 28 July 1793 | the run across the burning court to the door |
+| 54.73 | 0.37 | v-wirbel (60) | 1796 | the Wirbel through a ring of Gruslinge, camera on an arc |
+| 55.10 | 0.40 | s12 (70) | Feb 1793 | the Pikeur and the pack in the fog (recaptured) |
+| 55.50 | 0.30 | s15a (22) | 1789, dusk | HUD: the red ring fills under the Schuldbuch |
+| 55.80 | 0.30 | v-stein (30) | 1796 | 2x slow motion: the Steinfresser's stomp ring |
+| 56.10 | 0.30 | v-flucht (8) | 28 July 1793 | the run through the burning ballroom |
+| 56.40 | 0.30 | v-lunge (56) | Feb 1793 | the pack runs at the lens (the button) |
+| 56.70 | 0.30 | v-strohmann (44) | 28 July 1793 | crash-in from above the burning court onto the Strohmann's ring |
+| 57.00 | 0.30 | s16a (12) | 1789, dusk | HUD: the Bannlicht opens the seal |
+| 57.30 | 0.30 | v-pikeur (106) | Feb 1793 | the Pikeur and the pack come at the camera |
+| 57.60 | 0.30 | s17 (70) | 28 July 1793 | the palace burning, from the avenue |
+| 57.90 | 0.30 | v-brecher (26) | 1796 | the Steinbrecher in the ruined court: wind-up, ring, dodge |
+| 58.20 | 0.30 | v-jagd-a (12) | Feb 1793 | the pack at full run behind the visitor, side view (v0.16.1: no discs) |
+| 58.50 | 0.37 | s23a (8) | 1789 | fixed view of the palace 1/4 |
+| 58.87 | 0.37 | s23b (8) | Feb 1793 | fixed view 2/4 |
+| 59.23 | 0.37 | s23c (8) | 28 July 1793 | fixed view 3/4 |
+| 59.60 | 0.40 | s23d (8) | 1796 | fixed view 4/4 |
+| 60.00 | 0.50 | v-einsturz (134) | 28 July 1793 | the fire as a time-lapse: floors catch, the gate pavilions fall (fire clock 150 to 300 in 5 s) |
+| 60.50 | 0.50 | s20 (12) | 28 July 1793 | the Festsaal: fire, chandelier, Hanne (no choice UI, no outcome) |
+| 61.00 | 0.50 | s06 (56) | today→1789 | the time slip (the game's own effect) |
+| 65.40 | 1.07 | v-lunge (78) | Feb 1793 | the pack runs at the lens (the button) |
+
+Files in `export/` (not in git): `trailer-de.mp4`, `trailer-en.mp4` (English titles, German voice;
+with `trailer-en.vtt`), `trailer-en-subtitled.mp4` (English subtitles burned in), about 25 MB each
+at 1080p; `trailer-de-720.mp4`, `trailer-en-720.mp4`, about 9 MB; `trailer-de.vtt`,
+`trailer-en.vtt` (Laub's four lines and the sounds); `trailer-poster.*` (the Pikeur and the pack
+coming through the snow, 16:9 without bars); `trailer-first-frame.*`. Sound is mastered to
+-15 LUFS integrated with the true peak under -1 dBTP.
+
+The first cut (v1, 74.7 s) is in git history before this change and in `export/trailer-v1-*.mp4`;
+`shots.json`, `SPEC.md` and the "Shot list" below describe it.
+
 ## Use-case loops (the landing page's „Was du tust“)
 
 Five silent, seamless loops of about 6 s in `export/usecases/` (index: `usecases.json`), built by
@@ -158,7 +269,7 @@ game draws the visitor see-through, so the fight is shot from the side; a patrol
 is a multiplier of the sentry walk; the phone's viewfinder opens only inside the tour's own flow
 (`follow` to `t10`, let the deer close-up play out, then `kq.photo.open()`).
 
-## Shot list
+## Shot list (v1)
 
 Times in seconds; all cuts on bar lines (80 frames) or half bars.
 

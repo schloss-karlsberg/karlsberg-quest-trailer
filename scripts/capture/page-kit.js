@@ -12,7 +12,7 @@ window.__cap = (() => {
   const ctx = k.ctx;
   const loop = ctx.loop;
   const OWNER = "trailer";
-  const S = { keys: null, opts: {}, tick0: 0, acts: [], held: new Set(), frame: 0, hidden: [], hook: null, noGrain: false, data: {} };
+  const S = { keys: null, opts: {}, tick0: 0, acts: [], held: new Set(), frame: 0, hidden: [], hook: null, noGrain: false, data: {}, ticks: 2 };
 
   const rad = (d) => (d * Math.PI) / 180;
   const ground = (x, z) => ctx.world.heightAt(x, z);
@@ -159,6 +159,22 @@ window.__cap = (() => {
   function hook(fn) {
     S.hook = fn;
   }
+  /** Ticks per output frame: 2 = real time, 1 = 2x slow motion (every frame is a real simulation step). */
+  function speed(ticks) {
+    S.ticks = ticks;
+  }
+  /** Camera keys for an arc around a point: orbit({ x, z }, { r, h, from, to, frames, fov, lookH }) in compass degrees. */
+  function orbit(centre, o) {
+    const keys = [];
+    const n = 12;
+    const cy = ground(centre.x, centre.z);
+    for (let i = 0; i <= n; i++) {
+      const a = rad(o.from + ((o.to - o.from) * i) / n);
+      const r = o.r + ((o.r2 ?? o.r) - o.r) * (i / n);
+      keys.push({ f: Math.round((o.frames * i) / n), eye: { x: centre.x + Math.sin(a) * r, y: cy + o.h + ((o.h2 ?? o.h) - o.h) * (i / n), z: centre.z - Math.cos(a) * r }, look: { x: centre.x, y: cy + (o.lookH ?? 1.4), z: centre.z }, fov: o.fov ?? 50, ease: "linear" });
+    }
+    return keys;
+  }
   /** The game's film grain off (loops for the web compress far better without it). */
   function grain(on) {
     S.noGrain = !on;
@@ -186,14 +202,18 @@ window.__cap = (() => {
         ctx.post.uniforms.uGrain.value = 0;
       } catch {}
     }
-    loop.advance(1);
-    loop.renderOnce(1 / 60);
-    releaseTaps();
+    // S.ticks fixed ticks per output frame: 2 is real time at 30 fps, 1 is sharp 2x slow motion
+    for (let i = 0; i < S.ticks - 1; i++) {
+      loop.advance(1);
+      loop.renderOnce(1 / 60);
+      releaseTaps();
+    }
     loop.advance(1);
     try {
       ctx.world.water?.schedule?.invalidate?.();
     } catch {}
     loop.renderOnce(1 / 60);
+    if (S.ticks === 1) releaseTaps();
     S.frame++;
     return { tick: loop.tick, paused: ctx.pause.paused, owner: ctx.cinematic.cameraOwner };
   }
@@ -294,6 +314,6 @@ window.__cap = (() => {
     if (!n) throw new Error("no npc " + id);
     return { x: n.x, y: n.y, z: n.z };
   }
-  const api = { npcPos, hook, grain, fix, bearing, group, behindGroup, standFacing, camera, gameCamera, begin, actions, hold, releaseAll, settle, frame, grab, frameAndGrab, markers, ready, boot, point, heading, ground, state: S };
+  const api = { npcPos, hook, grain, fix, speed, orbit, bearing, group, behindGroup, standFacing, camera, gameCamera, begin, actions, hold, releaseAll, settle, frame, grab, frameAndGrab, markers, ready, boot, point, heading, ground, state: S };
   return api;
 })();

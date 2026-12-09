@@ -48,6 +48,7 @@ any line of the tour guide.
 | File | Work | Author | Licence | Source |
 | --- | --- | --- | --- | --- |
 | `assets/audio/music/leviathan-*.wav` | “The Leviathan” (three cuts on bar lines, see `SPEC.md`) | Eldritch Grim | CC0 1.0 | https://opengameart.org/content/the-leviathan (`leviathan_2.mp3`) |
+| `assets/audio/music/pursuit-*.wav` | “Determined Pursuit (epic orchestra loop)” (trailer v2: its first six phrases and its last two) | Emma_MA | CC0 1.0 | https://opengameart.org/content/determined-pursuit-epic-orchestra-loop (`determined_pursuit_loop.wav`) |
 
 ## Sound effects and ambience
 
@@ -72,6 +73,13 @@ loudness-matched in `scripts/prep-audio.sh`.
 | `assets/audio/sfx/swing-2.wav` | staff swing | “FX - Swoosh - normal (for swords, sticks, punches, etc)” | bolkmar | CC0 1.0 | https://freesound.org/people/bolkmar/sounds/451127 |
 | `assets/audio/sfx/stone-1.wav` | Steinfresser | “Stone Crumble 2” | Kastenfrosch | CC0 1.0 | https://freesound.org/people/Kastenfrosch/sounds/521956 |
 | `assets/audio/sfx/stone-2.wav` | Steinfresser | “Stone Crumble” | Kastenfrosch | CC0 1.0 | https://freesound.org/people/Kastenfrosch/sounds/521955 |
+| `assets/audio/sfx/braam.wav` | braam under the slip, the last phrase and the title (trailer v2) | “WHOOSH-HIT-BRAAM 2” | vykroft | CC0 1.0 | https://freesound.org/people/vykroft/sounds/428575 |
+| `assets/audio/sfx/bass-impact.wav` | the hits on the three cards and the date (trailer v2) | “Bass Impact - Ki_01.mp3” | Kievinay | CC0 1.0 | https://freesound.org/people/Kievinay/sounds/512389 |
+| `assets/audio/sfx/sub.wav` | sub drop on the stop and the date (trailer v2) | “Trailer Sub.wav” | Reg1n0ld | CC0 1.0 | https://freesound.org/people/Reg1n0ld/sounds/500659 |
+| `assets/audio/sfx/riser-hit.wav` | under the Bannlicht (trailer v2) | “Riser Hit sfx 044.wav” | AudioPapkin | CC0 1.0 | https://freesound.org/people/AudioPapkin/sounds/649826 |
+| `assets/audio/sfx/wipe-1.wav` | whoosh (trailer v2) | “wipe1.wav” | Sclolex | CC0 1.0 | https://freesound.org/people/Sclolex/sounds/179780 |
+| `assets/audio/sfx/wipe-2.wav` | whoosh (trailer v2) | “wipe2.wav” | Sclolex | CC0 1.0 | https://freesound.org/people/Sclolex/sounds/179779 |
+| `assets/audio/sfx/wipe-3.wav` | whoosh (trailer v2) | “wipe3.wav” | Sclolex | CC0 1.0 | https://freesound.org/people/Sclolex/sounds/179778 |
 
 ## The game's own sounds
 

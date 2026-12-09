@@ -1,0 +1,647 @@
+{
+ "fps": 30,
+ "totalFrames": 2190,
+ "duration": 73.0,
+ "shots": [
+  {
+   "id": "c01",
+   "take": "v-flug",
+   "in": 10,
+   "startFrame": 0,
+   "frames": 105,
+   "start": 0.0,
+   "duration": 3.5,
+   "era": "today"
+  },
+  {
+   "id": "c02",
+   "take": "s02",
+   "in": 30,
+   "startFrame": 105,
+   "frames": 60,
+   "start": 3.5,
+   "duration": 2.0,
+   "era": "today"
+  },
+  {
+   "id": "c03",
+   "take": "s05",
+   "in": 5,
+   "startFrame": 165,
+   "frames": 105,
+   "start": 5.5,
+   "duration": 3.5,
+   "era": "today"
+  },
+  {
+   "id": "c04",
+   "take": "s06",
+   "in": 48,
+   "startFrame": 270,
+   "frames": 60,
+   "start": 9.0,
+   "duration": 2.0,
+   "era": "slip"
+  },
+  {
+   "id": "c05",
+   "take": "s07",
+   "in": 40,
+   "startFrame": 330,
+   "frames": 120,
+   "start": 11.0,
+   "duration": 4.0,
+   "era": "1789"
+  },
+  {
+   "id": "CARD1",
+   "take": "CARD1",
+   "in": 0,
+   "startFrame": 450,
+   "frames": 27,
+   "start": 15.0,
+   "duration": 0.9,
+   "era": ""
+  },
+  {
+   "id": "c06",
+   "take": "s08",
+   "in": 30,
+   "startFrame": 477,
+   "frames": 40,
+   "start": 15.9,
+   "duration": 1.3333,
+   "era": "1789"
+  },
+  {
+   "id": "c07",
+   "take": "s14",
+   "in": 22,
+   "startFrame": 517,
+   "frames": 45,
+   "start": 17.2333,
+   "duration": 1.5,
+   "era": "dusk"
+  },
+  {
+   "id": "c08",
+   "take": "s15a",
+   "in": 6,
+   "startFrame": 562,
+   "frames": 28,
+   "start": 18.7333,
+   "duration": 0.9333,
+   "era": "dusk"
+  },
+  {
+   "id": "c09",
+   "take": "s16a",
+   "in": 6,
+   "startFrame": 590,
+   "frames": 20,
+   "start": 19.6667,
+   "duration": 0.6667,
+   "era": "dusk"
+  },
+  {
+   "id": "c10",
+   "take": "s16b",
+   "in": 16,
+   "startFrame": 610,
+   "frames": 20,
+   "start": 20.3333,
+   "duration": 0.6667,
+   "era": "dusk"
+  },
+  {
+   "id": "CARD2",
+   "take": "CARD2",
+   "in": 0,
+   "startFrame": 630,
+   "frames": 27,
+   "start": 21.0,
+   "duration": 0.9,
+   "era": ""
+  },
+  {
+   "id": "c11",
+   "take": "s09",
+   "in": 10,
+   "startFrame": 657,
+   "frames": 45,
+   "start": 21.9,
+   "duration": 1.5,
+   "era": "night"
+  },
+  {
+   "id": "c12",
+   "take": "s10",
+   "in": 22,
+   "startFrame": 702,
+   "frames": 45,
+   "start": 23.4,
+   "duration": 1.5,
+   "era": "night"
+  },
+  {
+   "id": "c13",
+   "take": "s11",
+   "in": 30,
+   "startFrame": 747,
+   "frames": 30,
+   "start": 24.9,
+   "duration": 1.0,
+   "era": "night"
+  },
+  {
+   "id": "c14",
+   "take": "s12",
+   "in": 40,
+   "startFrame": 777,
+   "frames": 33,
+   "start": 25.9,
+   "duration": 1.1,
+   "era": "night"
+  },
+  {
+   "id": "c15",
+   "take": "v-jagd-a",
+   "in": 0,
+   "startFrame": 810,
+   "frames": 40,
+   "start": 27.0,
+   "duration": 1.3333,
+   "era": "night"
+  },
+  {
+   "id": "c16",
+   "take": "v-jagd-b",
+   "in": 30,
+   "startFrame": 850,
+   "frames": 35,
+   "start": 28.3333,
+   "duration": 1.1667,
+   "era": "night"
+  },
+  {
+   "id": "c17",
+   "take": "v-pikeur",
+   "in": 62,
+   "startFrame": 885,
+   "frames": 55,
+   "start": 29.5,
+   "duration": 1.8333,
+   "era": "night"
+  },
+  {
+   "id": "c18",
+   "take": "v-irrlicht",
+   "in": 12,
+   "startFrame": 940,
+   "frames": 50,
+   "start": 31.3333,
+   "duration": 1.6667,
+   "era": "night"
+  },
+  {
+   "id": "CARD3",
+   "take": "CARD3",
+   "in": 0,
+   "startFrame": 990,
+   "frames": 27,
+   "start": 33.0,
+   "duration": 0.9,
+   "era": ""
+  },
+  {
+   "id": "c19",
+   "take": "s17",
+   "in": 30,
+   "startFrame": 1017,
+   "frames": 40,
+   "start": 33.9,
+   "duration": 1.3333,
+   "era": "fire"
+  },
+  {
+   "id": "c20",
+   "take": "v-einsturz",
+   "in": 100,
+   "startFrame": 1057,
+   "frames": 45,
+   "start": 35.2333,
+   "duration": 1.5,
+   "era": "fire"
+  },
+  {
+   "id": "c21",
+   "take": "v-strohmann",
+   "in": 2,
+   "startFrame": 1102,
+   "frames": 45,
+   "start": 36.7333,
+   "duration": 1.5,
+   "era": "fire"
+  },
+  {
+   "id": "c22",
+   "take": "s18b",
+   "in": 10,
+   "startFrame": 1147,
+   "frames": 23,
+   "start": 38.2333,
+   "duration": 0.7667,
+   "era": "fire"
+  },
+  {
+   "id": "c23",
+   "take": "s19",
+   "in": 40,
+   "startFrame": 1170,
+   "frames": 35,
+   "start": 39.0,
+   "duration": 1.1667,
+   "era": "fire"
+  },
+  {
+   "id": "c24",
+   "take": "v-flucht",
+   "in": 0,
+   "startFrame": 1205,
+   "frames": 30,
+   "start": 40.1667,
+   "duration": 1.0,
+   "era": "fire"
+  },
+  {
+   "id": "c25",
+   "take": "s20",
+   "in": 4,
+   "startFrame": 1235,
+   "frames": 35,
+   "start": 41.1667,
+   "duration": 1.1667,
+   "era": "fire"
+  },
+  {
+   "id": "c26",
+   "take": "v-brecher",
+   "in": 4,
+   "startFrame": 1270,
+   "frames": 35,
+   "start": 42.3333,
+   "duration": 1.1667,
+   "era": "1796"
+  },
+  {
+   "id": "c27",
+   "take": "v-stein",
+   "in": 14,
+   "startFrame": 1305,
+   "frames": 25,
+   "start": 43.5,
+   "duration": 0.8333,
+   "era": "1796"
+  },
+  {
+   "id": "c28",
+   "take": "v-wirbel",
+   "in": 52,
+   "startFrame": 1330,
+   "frames": 20,
+   "start": 44.3333,
+   "duration": 0.6667,
+   "era": "1796"
+  },
+  {
+   "id": "c29",
+   "take": "STILL:j5-1796-wide",
+   "in": 0,
+   "startFrame": 1350,
+   "frames": 135,
+   "start": 45.0,
+   "duration": 4.5,
+   "era": "1796"
+  },
+  {
+   "id": "c30",
+   "take": "v-strohmann",
+   "in": 24,
+   "startFrame": 1485,
+   "frames": 15,
+   "start": 49.5,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c31",
+   "take": "s16b",
+   "in": 20,
+   "startFrame": 1500,
+   "frames": 15,
+   "start": 50.0,
+   "duration": 0.5,
+   "era": "dusk"
+  },
+  {
+   "id": "c32",
+   "take": "v-pikeur",
+   "in": 92,
+   "startFrame": 1515,
+   "frames": 15,
+   "start": 50.5,
+   "duration": 0.5,
+   "era": "night"
+  },
+  {
+   "id": "c33",
+   "take": "v-brecher",
+   "in": 96,
+   "startFrame": 1530,
+   "frames": 15,
+   "start": 51.0,
+   "duration": 0.5,
+   "era": "1796"
+  },
+  {
+   "id": "c34",
+   "take": "s18b",
+   "in": 14,
+   "startFrame": 1545,
+   "frames": 15,
+   "start": 51.5,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c35",
+   "take": "v-jagd-b",
+   "in": 44,
+   "startFrame": 1560,
+   "frames": 15,
+   "start": 52.0,
+   "duration": 0.5,
+   "era": "night"
+  },
+  {
+   "id": "c36",
+   "take": "v-irrlicht",
+   "in": 22,
+   "startFrame": 1575,
+   "frames": 11,
+   "start": 52.5,
+   "duration": 0.3667,
+   "era": "night"
+  },
+  {
+   "id": "c37",
+   "take": "s22a",
+   "in": 16,
+   "startFrame": 1586,
+   "frames": 11,
+   "start": 52.8667,
+   "duration": 0.3667,
+   "era": "1796"
+  },
+  {
+   "id": "c38",
+   "take": "v-orbit",
+   "in": 10,
+   "startFrame": 1597,
+   "frames": 11,
+   "start": 53.2333,
+   "duration": 0.3667,
+   "era": "dusk"
+  },
+  {
+   "id": "c39",
+   "take": "v-einsturz",
+   "in": 122,
+   "startFrame": 1608,
+   "frames": 12,
+   "start": 53.6,
+   "duration": 0.4,
+   "era": "fire"
+  },
+  {
+   "id": "c40",
+   "take": "v-nebel",
+   "in": 52,
+   "startFrame": 1620,
+   "frames": 11,
+   "start": 54.0,
+   "duration": 0.3667,
+   "era": "dusk"
+  },
+  {
+   "id": "c41",
+   "take": "s19",
+   "in": 70,
+   "startFrame": 1631,
+   "frames": 11,
+   "start": 54.3667,
+   "duration": 0.3667,
+   "era": "fire"
+  },
+  {
+   "id": "c42",
+   "take": "v-wirbel",
+   "in": 60,
+   "startFrame": 1642,
+   "frames": 11,
+   "start": 54.7333,
+   "duration": 0.3667,
+   "era": "1796"
+  },
+  {
+   "id": "c43",
+   "take": "s12",
+   "in": 70,
+   "startFrame": 1653,
+   "frames": 12,
+   "start": 55.1,
+   "duration": 0.4,
+   "era": "night"
+  },
+  {
+   "id": "c44",
+   "take": "s15a",
+   "in": 22,
+   "startFrame": 1665,
+   "frames": 9,
+   "start": 55.5,
+   "duration": 0.3,
+   "era": "dusk"
+  },
+  {
+   "id": "c45",
+   "take": "v-stein",
+   "in": 30,
+   "startFrame": 1674,
+   "frames": 9,
+   "start": 55.8,
+   "duration": 0.3,
+   "era": "1796"
+  },
+  {
+   "id": "c46",
+   "take": "v-flucht",
+   "in": 8,
+   "startFrame": 1683,
+   "frames": 9,
+   "start": 56.1,
+   "duration": 0.3,
+   "era": "fire"
+  },
+  {
+   "id": "c47",
+   "take": "v-lunge",
+   "in": 56,
+   "startFrame": 1692,
+   "frames": 9,
+   "start": 56.4,
+   "duration": 0.3,
+   "era": "night"
+  },
+  {
+   "id": "c48",
+   "take": "v-strohmann",
+   "in": 44,
+   "startFrame": 1701,
+   "frames": 9,
+   "start": 56.7,
+   "duration": 0.3,
+   "era": "fire"
+  },
+  {
+   "id": "c49",
+   "take": "s16a",
+   "in": 12,
+   "startFrame": 1710,
+   "frames": 9,
+   "start": 57.0,
+   "duration": 0.3,
+   "era": "dusk"
+  },
+  {
+   "id": "c50",
+   "take": "v-pikeur",
+   "in": 106,
+   "startFrame": 1719,
+   "frames": 9,
+   "start": 57.3,
+   "duration": 0.3,
+   "era": "night"
+  },
+  {
+   "id": "c51",
+   "take": "s17",
+   "in": 70,
+   "startFrame": 1728,
+   "frames": 9,
+   "start": 57.6,
+   "duration": 0.3,
+   "era": "fire"
+  },
+  {
+   "id": "c52",
+   "take": "v-brecher",
+   "in": 26,
+   "startFrame": 1737,
+   "frames": 9,
+   "start": 57.9,
+   "duration": 0.3,
+   "era": "1796"
+  },
+  {
+   "id": "c53",
+   "take": "v-jagd-a",
+   "in": 12,
+   "startFrame": 1746,
+   "frames": 9,
+   "start": 58.2,
+   "duration": 0.3,
+   "era": "night"
+  },
+  {
+   "id": "c54",
+   "take": "s23a",
+   "in": 8,
+   "startFrame": 1755,
+   "frames": 11,
+   "start": 58.5,
+   "duration": 0.3667,
+   "era": "1789"
+  },
+  {
+   "id": "c55",
+   "take": "s23b",
+   "in": 8,
+   "startFrame": 1766,
+   "frames": 11,
+   "start": 58.8667,
+   "duration": 0.3667,
+   "era": "night"
+  },
+  {
+   "id": "c56",
+   "take": "s23c",
+   "in": 8,
+   "startFrame": 1777,
+   "frames": 11,
+   "start": 59.2333,
+   "duration": 0.3667,
+   "era": "fire"
+  },
+  {
+   "id": "c57",
+   "take": "s23d",
+   "in": 8,
+   "startFrame": 1788,
+   "frames": 12,
+   "start": 59.6,
+   "duration": 0.4,
+   "era": "1796"
+  },
+  {
+   "id": "c58",
+   "take": "v-einsturz",
+   "in": 134,
+   "startFrame": 1800,
+   "frames": 15,
+   "start": 60.0,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c59",
+   "take": "s20",
+   "in": 12,
+   "startFrame": 1815,
+   "frames": 15,
+   "start": 60.5,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c60",
+   "take": "s06",
+   "in": 56,
+   "startFrame": 1830,
+   "frames": 15,
+   "start": 61.0,
+   "duration": 0.5,
+   "era": "slip"
+  },
+  {
+   "id": "c61",
+   "take": "v-lunge",
+   "in": 78,
+   "startFrame": 1962,
+   "frames": 32,
+   "start": 65.4,
+   "duration": 1.0667,
+   "era": "night"
+  }
+ ]
+}

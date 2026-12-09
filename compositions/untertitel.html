@@ -6,6 +6,8 @@
   <body>
     <template>
       <style>
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "IM Fell English SC"; src: url("assets/fonts/im-fell-english-sc.woff2") format("woff2"); font-weight: 400; font-style: normal; }
       @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
       @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
       @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
@@ -15,39 +17,24 @@
       .sub-t:empty { display: none; }
       </style>
       <div id="root" data-composition-id="untertitel" data-width="1920" data-height="1080">
-      <div id="sub01" class="clip sub" data-start="6.6" data-duration="3.0" data-track-index="0" data-layout-allow-caption-zone><span id="sub01-t" class="sub-t" data-var-text="sub01"></span></div>
-      <div id="sub02" class="clip sub" data-start="9.85" data-duration="3.1" data-track-index="0" data-layout-allow-caption-zone><span id="sub02-t" class="sub-t" data-var-text="sub02"></span></div>
-      <div id="sub03" class="clip sub" data-start="14.2" data-duration="3.75" data-track-index="0" data-layout-allow-caption-zone><span id="sub03-t" class="sub-t" data-var-text="sub03"></span></div>
-      <div id="sub04" class="clip sub" data-start="18.23" data-duration="3.32" data-track-index="0" data-layout-allow-caption-zone><span id="sub04-t" class="sub-t" data-var-text="sub04"></span></div>
-      <div id="sub05" class="clip sub" data-start="30.75" data-duration="2.2" data-track-index="0" data-layout-allow-caption-zone><span id="sub05-t" class="sub-t" data-var-text="sub05"></span></div>
-      <div id="sub06" class="clip sub" data-start="33.26" data-duration="1.19" data-track-index="0" data-layout-allow-caption-zone><span id="sub06-t" class="sub-t" data-var-text="sub06"></span></div>
-      <div id="sub07" class="clip sub" data-start="50.9" data-duration="2.35" data-track-index="0" data-layout-allow-caption-zone><span id="sub07-t" class="sub-t" data-var-text="sub07"></span></div>
-      <div id="sub08" class="clip sub" data-start="56.6" data-duration="2.6" data-track-index="0" data-layout-allow-caption-zone><span id="sub08-t" class="sub-t" data-var-text="sub08"></span></div>
-      <div id="sub09" class="clip sub" data-start="59.28" data-duration="2.52" data-track-index="0" data-layout-allow-caption-zone><span id="sub09-t" class="sub-t" data-var-text="sub09"></span></div>
-      <div id="sub10" class="clip sub" data-start="61.97" data-duration="1.68" data-track-index="0" data-layout-allow-caption-zone><span id="sub10-t" class="sub-t" data-var-text="sub10"></span></div>
+      <div id="sub01" class="clip sub" data-start="5.8" data-duration="2.95" data-track-index="0" data-layout-allow-caption-zone><span id="sub01-t" class="sub-t" data-var-text="sub01"></span></div>
+      <div id="sub02" class="clip sub" data-start="11.3" data-duration="3.15" data-track-index="0" data-layout-allow-caption-zone><span id="sub02-t" class="sub-t" data-var-text="sub02"></span></div>
+      <div id="sub03" class="clip sub" data-start="23.33" data-duration="2.27" data-track-index="0" data-layout-allow-caption-zone><span id="sub03-t" class="sub-t" data-var-text="sub03"></span></div>
+      <div id="sub04" class="clip sub" data-start="25.85" data-duration="1.1" data-track-index="0" data-layout-allow-caption-zone><span id="sub04-t" class="sub-t" data-var-text="sub04"></span></div>
+      <div id="sub05" class="clip sub" data-start="46.0" data-duration="2.65" data-track-index="0" data-layout-allow-caption-zone><span id="sub05-t" class="sub-t" data-var-text="sub05"></span></div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#sub01-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 6.6);
-        tl.to("#sub01-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 9.5);
-        tl.fromTo("#sub02-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 9.85);
-        tl.to("#sub02-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 12.85);
-        tl.fromTo("#sub03-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 14.2);
-        tl.to("#sub03-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 17.85);
-        tl.fromTo("#sub04-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 18.23);
-        tl.to("#sub04-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 21.45);
-        tl.fromTo("#sub05-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 30.75);
-        tl.to("#sub05-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 32.85);
-        tl.fromTo("#sub06-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 33.26);
-        tl.to("#sub06-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 34.35);
-        tl.fromTo("#sub07-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 50.9);
-        tl.to("#sub07-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 53.15);
-        tl.fromTo("#sub08-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 56.6);
-        tl.to("#sub08-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 59.1);
-        tl.fromTo("#sub09-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 59.28);
-        tl.to("#sub09-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 61.7);
-        tl.fromTo("#sub10-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 61.97);
-        tl.to("#sub10-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 63.55);
+        tl.fromTo("#sub01-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 5.8);
+        tl.to("#sub01-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 8.65);
+        tl.fromTo("#sub02-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 11.3);
+        tl.to("#sub02-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 14.35);
+        tl.fromTo("#sub03-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 23.33);
+        tl.to("#sub03-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 25.5);
+        tl.fromTo("#sub04-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 25.85);
+        tl.to("#sub04-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 26.85);
+        tl.fromTo("#sub05-t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 46.0);
+        tl.to("#sub05-t", { opacity: 0, duration: 0.1, ease: "power2.in" }, 48.55);
         window.__timelines["untertitel"] = tl;
       </script>
     </template>

@@ -1039,12 +1039,218 @@ SESSIONS["usecases-foto"] = { title: "Use-case loop Fotografieren (viewfinder UI
 SESSIONS.usecases.shots = SESSIONS.usecases.shots.filter((x) => x.id !== "uc-fotografieren");
 SESSIONS.d2 = { title: "Still D2: the phone's viewfinder with the deer, 2560 x 1440", size: [2560, 1440], dsf: 2, shots: [{ ...SESSIONS["usecases-foto"].shots[0], id: "d2-heute-foto", slot: "D2", type: "still", frames: 1, pre: 30, note: "D2: the phone's viewfinder with doe and fawn" }] };
 
+// --- Trailer v2: more action. Each recipe sets its era and resets the kit. --------------------------
+const V_BEGIN = `c.hook(null); c.grain(true); c.speed(2);`;
+const tapper = `const tap = (code) => { ctx.input.simulate(code, true, true); cap.state.data.rel = code; cap.state.data.relAt = f; }; if (cap.state.data.rel && cap.state.data.relAt !== f) { ctx.input.simulate(cap.state.data.rel, false, true); cap.state.data.rel = null; }`;
+SESSIONS.v2 = {
+  title: "Trailer v2: flight, charge, lunge, bosses, banning, collapse, escape",
+  size: [1920, 1080],
+  shots: [
+    { id: "v-flug", frames: 170, pre: 20, wait: 3000, note: "today: a wide flight over the November forest towards the plateau",
+      setup: js(`${CLEAN}${V_BEGIN}
+  try { k.people.clear(); } catch {}
+  ${era("today", "tour")}
+  k.teleport(1040, -1030, 75, 0); ctx.player.setFlying(true);
+  c.camera([
+    { f: 0,   eye: { x: 820, z: -935, h: 70 },  look: { x: 1216, z: -1114, h: 0 }, fov: 50 },
+    { f: 170, eye: { x: 1000, z: -1015, h: 44 }, look: { x: 1216, z: -1114, h: 4 }, fov: 46, ease: 'linear' },
+  ], { avatar: false, freeze: true });
+  ${READY("today")}`) },
+    { id: "v-pikeur", frames: 120, pre: 10, wait: 1500, note: "February 1793: the Pikeur and the pack come at the camera",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1188, -1070, 250, 0);
+  k.hunt.start({ x: 1188, z: -1070, radius: 200, intensity: 1, hounds: 5, pikeur: true, seed: 7 });
+  k.hunt.freeze(true);
+  k.hunt.placeInView(0, 34, 0, true);
+  [[28, -9], [30, -4], [29, 5], [32, 10], [35, -1]].forEach(([d, a], i) => k.hunt.placeInView(i + 1, d, a, true));
+  c.actions([{ f: 0, run: "k.hunt.freeze(false); k.hunt.setState('chasing');" }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 0.5, up: 0.7, right: 0.6 }, look: { rel: 'player', fwd: 30, up: 2.0 }, fov: 34 },
+    { f: 120, eye: { rel: 'player', back: 0.5, up: 0.6, right: 0.6 }, look: { rel: 'player', fwd: 30, up: 1.6 }, fov: 40 },
+  ], { avatar: false, freeze: true, heading: 250 });
+  c.settle(30); c.markers(false);`) },
+    { id: "v-lunge", frames: 110, pre: 6, wait: 1000, note: "the button: eyes in the fog, the pack runs at the lens",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1452, -640, 330, 1);
+  k.lantern.toggle(false);
+  k.hunt.start({ x: 1452, z: -640, radius: 140, intensity: 1, hounds: 5, pikeur: false, seed: 3 });
+  k.hunt.freeze(true);
+  [[17, 0], [19, -7], [18, 8], [22, -3], [23, 5]].forEach(([d, a], i) => k.hunt.placeInView(i, d, a, true));
+  c.actions([{ f: 28, run: "k.hunt.freeze(false); k.hunt.setState('chasing');" }]);
+  c.camera([{ f: 0, eye: { rel: 'player', up: 0.55 }, look: { rel: 'player', fwd: 17, up: 0.6 }, fov: 36 }], { avatar: false, freeze: true, heading: 330 });
+  c.settle(30); c.markers(false);`) },
+    { id: "v-irrlicht", frames: 110, pre: 10, wait: 1000, note: "the Bannlicht bans a swarm of Irrlichter",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1452, -640, 330, 1);
+  k.lantern.refill(); k.lantern.toggle(true);
+  k.combat.spawn('irrlicht', { count: 6, dist: 6, radius: 4, group: 'v.irr' });
+  c.settle(60);
+  c.actions([{ f: 24, tap: 'KeyG' }, { f: 60, tap: 'KeyG' }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 3.4, up: 1.3, right: -2.0 }, look: { rel: 'player', fwd: 5, up: 1.6 }, fov: 55 },
+    { f: 110, eye: { rel: 'player', back: 2.8, up: 1.2, right: -1.6 }, look: { rel: 'player', fwd: 5, up: 1.8 }, fov: 55 },
+  ], { heading: 330 });
+  c.markers(false);`) },
+    { id: "v-nebel", frames: 120, pre: 10, wait: 1500, note: "Nebellinge lunge at the spring, 1789 at dusk",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1789", "dusk")}${STAFF}
+  c.standFacing(1062.2, -838.3, 1058.5, -831.0, 0);
+  k.combat.spawn('nebelling', { count: 3, dist: 4.5, radius: 2.5, group: 'v.nebel' });
+  c.settle(50);
+  c.actions([{ f: 4, run: "try { k.combat.windup('v.nebel', undefined, 0.3) } catch (e) {}" }, { f: 22, down: 'KeyD' }, { f: 24, tap: 'Space' }, { f: 40, up: 'KeyD' }, { f: 52, tap: 'KeyK' }, { f: 66, tap: 'KeyK' }, { f: 80, tap: 'KeyK' }]);
+  const h = c.heading();
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 4.4, up: 1.3, right: 3.0, heading: h }, look: { rel: 'player', fwd: 3, up: 1.2, heading: h }, fov: 55 },
+    { f: 120, eye: { rel: 'player', back: 3.6, up: 1.1, right: 2.6, heading: h }, look: { rel: 'player', fwd: 3, up: 1.3, heading: h }, fov: 55 },
+  ]);
+  c.markers(false);`) },
+    { id: "v-orbit", frames: 130, pre: 0, wait: 1500, note: "the Schuldbuch duel with the camera on an arc around it",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1789", "dusk")}${STAFF}
+  k.teleport(1275, -1247, 0, 2);
+  k.lantern.refill(); k.lantern.toggle(true);
+  window.__boss = k.combat.spawn('schuldbuch', { boss: true, dist: 9 });
+  c.settle(200);
+  ${BOSS_AT(4.5, 0)}
+  try { k.combat.lock(window.__boss); } catch {}
+  c.camera(c.orbit({ x: 1275, z: -1249 }, { r: 9.5, r2: 7.5, h: 1.4, h2: 2.4, from: 215, to: 120, frames: 130, fov: 52, lookH: 2.0 }), { freeze: false });
+  k.combat.freeze(true); c.settle(30);
+  c.state.data = {};
+  c.hook((f, k, ctx, cap) => { ${tapper}
+    if (f === 4) { k.combat.windup(window.__boss, undefined, 0.02); k.combat.freeze(false); }
+    if (f === 24) cap.hold('KeyS', true);
+    if (f === 26) tap('Space');
+    if (f === 42) cap.hold('KeyS', false);
+    if (f === 52) k.combat.freeze(true);
+    if (f === 58) tap('KeyG');
+    if (f === 76) { cap.hold('KeyW', true); cap.hold('KeyK', true); }
+    if (f === 100) cap.hold('KeyW', false);
+    if (f === 104) cap.hold('KeyK', false);
+  });
+  c.markers(false);`) },
+    { id: "v-strohmann", frames: 110, pre: 0, wait: 2500, note: "crash-in on the Strohmann's flail ring in the burning court",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1793-07")}${STAFF}
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 175 }); k.fx.fireTime(175);
+  try { k.fx.k3.phase('fire'); } catch {}
+  ctx.state.mutable.flags['fire.hold'] = true;
+  k.teleport(1206, -1120, 90, 4);
+  window.__boss = k.combat.spawn('strohmann', { boss: true, dist: 12 });
+  c.settle(190);
+  ${BOSS_AT(6.5, 90)}
+  k.combat.freeze(true); c.settle(10);
+  c.state.data = {};
+  c.hook((f, k, ctx, cap) => { ${tapper}
+    if (f === 6) { k.combat.windup(window.__boss, undefined, 0.05); k.combat.freeze(false); }
+    if (f === 34) cap.hold('KeyA', true);
+    if (f === 36) tap('Space');
+    if (f === 56) cap.hold('KeyA', false);
+    if (f === 64) { cap.hold('KeyK', true); }
+    if (f === 82) cap.hold('KeyK', false);
+  });
+  c.camera([
+    { f: 0,  eye: { rel: 'player', back: 13, up: 4.5, right: 5, heading: 90 }, look: { rel: 'player', fwd: 4, up: 1.6, heading: 90 }, fov: 50 },
+    { f: 32, eye: { rel: 'player', back: 4.2, up: 1.3, right: 2.8, heading: 90 }, look: { rel: 'player', fwd: 4, up: 2.2, heading: 90 }, fov: 58, ease: 'in' },
+    { f: 110, eye: { rel: 'player', back: 3.6, up: 1.2, right: 3.4, heading: 90 }, look: { rel: 'player', fwd: 4, up: 2.4, heading: 90 }, fov: 58, ease: 'linear' },
+  ].map((key) => ({ ...key, eye: c.fix(key.eye), look: c.fix(key.look) })));
+  c.markers(false);`) },
+    { id: "v-flucht", frames: 110, pre: 20, wait: 2500, note: "the escape run through the burning ballroom",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1793-07")}${STAFF}
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 150 }); ctx.state.mutable.flags['fire.hold'] = true;
+  const hall = 'B01.2.og-festsaal';
+  if (!k.interiors.enter(hall, { u: 0.92, v: 0.5, toU: 0, toV: 0.5, pitch: 2 })) throw new Error('Festsaal');
+  c.settle(6);
+  k.interiors.fire(hall, 'burning');
+  for (let i = 0; i < 80; i++) ctx.loop.renderOnce(0.1);
+  ctx.input.simulate('ShiftLeft', true, true);
+  c.actions([{ f: -16, down: 'KeyW' }]);
+  c.gameCamera(2.3);
+  c.settle(6); c.markers(false);`) },
+    { id: "v-einsturz", frames: 150, pre: 10, wait: 3000, note: "the fire as a time-lapse: floors catch, roofs fall (fire clock 150 to 300 in 5 s)",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1793-07")}
+  k.teleport(1130, -1090, 100, 0);
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 150 }); ctx.state.mutable.flags['fire.hold'] = false;
+  c.hook((f, k) => { try { k.fx.fireTime(150 + Math.max(0, f)); } catch (e) {} });
+  c.camera([
+    { f: 0,   eye: { x: 1096, z: -1060, h: 26 }, look: { x: 1262, z: -1124, h: 8 }, fov: 46 },
+    { f: 150, eye: { x: 1110, z: -1070, h: 22 }, look: { x: 1262, z: -1124, h: 10 }, fov: 44, ease: 'linear' },
+  ], { avatar: false, freeze: true });
+  ${READY("1793-07")}`) },
+    { id: "v-stein", frames: 150, pre: 0, wait: 2000, note: "2x slow motion: the Steinfresser's stomp, the roll, the Wuchthieb into the crust",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1796")}${STAFF}
+  k.teleport(500, -896, 300, 0);
+  k.combat.spawn('steinfresser', { count: 2, dist: 4.5, radius: 1.5, group: 'v.stein' });
+  c.settle(60);
+  k.combat.freeze(true); c.settle(4);
+  c.speed(1);
+  c.state.data = {};
+  c.hook((f, k, ctx, cap) => { ${tapper}
+    if (f === 4) { k.combat.windup('v.stein', 'stampfen', 0.35); k.combat.freeze(false); }
+    if (f === 30) cap.hold('KeyS', true);
+    if (f === 33) tap('Space');
+    if (f === 62) cap.hold('KeyS', false);
+    if (f === 66) { cap.hold('KeyW', true); cap.hold('KeyK', true); }
+    if (f === 104) cap.hold('KeyW', false);
+    if (f === 112) cap.hold('KeyK', false);
+  });
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 5.5, up: 1.0, right: -4.2, heading: 300 }, look: { rel: 'player', fwd: 3, up: 1.0, heading: 300 }, fov: 48 },
+    { f: 150, eye: { rel: 'player', back: 3.0, up: 0.8, right: -4.6, heading: 300 }, look: { rel: 'player', fwd: 3, up: 1.1, heading: 300 }, fov: 48, ease: 'linear' },
+  ].map((key) => ({ ...key, eye: c.fix(key.eye), look: c.fix(key.look) })));
+  c.markers(false);`) },
+    { id: "v-brecher", frames: 150, pre: 0, wait: 2500, note: "the Steinbrecher in the ruined court: the throw and the dodge",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1796")}${STAFF}
+  k.teleport(1206, -1118, 90, 2);
+  window.__boss = k.combat.spawn('steinbrecher', { boss: true, dist: 14 });
+  c.settle(200);
+  k.combat.freeze(true); c.settle(6);
+  c.state.data = {};
+  c.hook((f, k, ctx, cap) => { ${tapper}
+    if (f === 4) { k.combat.windup(window.__boss, undefined, 0.05); k.combat.freeze(false); }
+    if (f === 40) cap.hold('KeyD', true);
+    if (f === 44) tap('Space');
+    if (f === 66) cap.hold('KeyD', false);
+    if (f === 90) { k.combat.freeze(true); k.combat.windup(window.__boss, undefined, 0.05); k.combat.freeze(false); }
+    if (f === 124) { cap.hold('KeyA', true); }
+    if (f === 127) tap('Space');
+    if (f === 146) cap.hold('KeyA', false);
+  });
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 5.0, up: 1.0, right: -3.4, heading: 90 }, look: { rel: 'player', fwd: 9, up: 2.6, heading: 90 }, fov: 55 },
+    { f: 150, eye: { rel: 'player', back: 4.0, up: 0.9, right: -3.8, heading: 90 }, look: { rel: 'player', fwd: 9, up: 2.8, heading: 90 }, fov: 55, ease: 'linear' },
+  ].map((key) => ({ ...key, eye: c.fix(key.eye), look: c.fix(key.look) })));
+  c.markers(false);`) },
+    { id: "v-wirbel", frames: 100, pre: 0, wait: 1500, note: "the Wirbel through a ring of Gruslinge",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1796")}${STAFF}
+  k.teleport(520, -880, 300, 0);
+  try { k.skills.all(); } catch {}
+  k.combat.spawn('grusling', { count: 7, dist: 0.5, radius: 3.2, group: 'v.grus' });
+  c.settle(50);
+  c.state.data = {};
+  c.hook((f, k, ctx, cap) => { ${tapper}
+    if (f === 18) tap('KeyU');
+    if (f === 50) tap('KeyK');
+    if (f === 70) tap('KeyU');
+  });
+  c.camera(c.orbit({ x: 520, z: -880 }, { r: 7, r2: 5.5, h: 3.6, h2: 2.6, from: 150, to: 60, frames: 100, fov: 52, lookH: 1.0 }), { freeze: false });
+  c.markers(false);`) },
+  ],
+};
+
 // --- The probe: every recipe once, small and short, to find what does not behave as read ----------
 SESSIONS.probe = {
   title: "Probe: every recipe at 640x360, 6 frames each (first thing to run in phase 2)",
   size: [640, 360],
   shots: Object.entries(SESSIONS)
-    .filter(([n]) => !["probe", "usecases", "usecases-foto", "d2"].includes(n))
+    .filter(([n]) => !["probe", "usecases", "usecases-foto", "d2", "v2"].includes(n))
     .flatMap(([, s]) => s.shots)
     .map((s) => ({ ...s, type: undefined, frames: Math.min(6, s.frames), pre: Math.min(s.pre ?? 0, 10), wait: Math.min(s.wait ?? 0, 500) })),
 };

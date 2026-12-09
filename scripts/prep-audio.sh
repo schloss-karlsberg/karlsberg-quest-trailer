@@ -75,4 +75,20 @@ game hounds-chase.webm game-hounds.wav  0    4.8  "$(norm -22),afade=t=in:d=0.1,
 game shift.webm        game-shift.wav   1.2  3.6  "$(norm -22),afade=t=in:d=0.3,afade=t=out:st=3.0:d=0.6"
 game amb-fire.webm     game-collapse.wav 4.7 2.2  "$(norm -20),afade=t=in:d=0.05,afade=t=out:st=1.6:d=0.6"
 
+# --- Trailer v2 --------------------------------------------------------------------------------------
+# "Determined Pursuit" (Emma_MA, CC0), 160 BPM: bars of 1.5 s, phrases of 6 s from 0.0.
+DP="$RAW_MUSIC/determined_pursuit_loop.wav"
+ff -ss 0  -t 36.05 -i "$DP" -ar 48000 -ac 2 "$OUT/music/pursuit-a.wav"    # phrases 1-6: three at the low level, three full
+ff -ss 96 -t 12.0  -i "$DP" -ar 48000 -ac 2 "$OUT/music/pursuit-b.wav"    # the loop's last two phrases, to its end
+voice laub.t.quelle      laub-wasser 3.20 2.94        # "Das Wasser. Es erinnert sich an etwas."
+voice laub.t.1789        laub-sommer 3.98 3.16        # "Sommer 1789. Atmen Sie."
+voice laub.k4.steinfrass laub-nicht-feuer 0 2.58      # "Das ist nicht das Feuer. Das ist schlimmer."
+sfx braam-hit.mp3      braam.wav        0  6.0 "$(norm -18),afade=t=out:st=4.5:d=1.5"   # peak 0.95 s in
+sfx bass-impact.mp3    bass-impact.wav  0  3.5 "$(norm -17),afade=t=out:st=2.5:d=1.0"   # peak 0.10 s in
+sfx trailer-sub.mp3    sub.wav          0  4.0 "$(norm -20),afade=t=out:st=2.5:d=1.5"
+sfx riser-hit-044.mp3  riser-hit.wav    0  4.0 "$(norm -20)"                            # peak 0.60 s in
+sfx wipe1.mp3          wipe-1.wav       0  1.4 "$(norm -22)"
+sfx wipe2.mp3          wipe-2.wav       0  1.0 "$(norm -22)"
+sfx wipe3.mp3          wipe-3.wav       0  1.6 "$(norm -22)"
+
 ls -la "$OUT/music" "$OUT/voice" "$OUT/sfx" | awk '{print $5, $9}'
