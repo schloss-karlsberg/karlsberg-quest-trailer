@@ -5,3 +5,6 @@ renders/
 *.log
 .DS_Store
 footage/frames/
+footage/takes/
+export/*.mp4
+export/*.webm

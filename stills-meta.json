@@ -1,0 +1,240 @@
+[
+ {
+  "id": "j1-heute-wide",
+  "slot": "J1",
+  "shows": "The tour group on the forest path in low golden light, seen from behind.",
+  "where": "Today, forest leg of the guided tour between the Felsenpfad and the deer glade",
+  "focus": [
+   0.55,
+   0.42
+  ],
+  "alt": {
+   "de": "Eine Wandergruppe geht im goldenen Novemberlicht einen Waldweg zwischen Buchen entlang, von hinten gesehen.",
+   "en": "A group of walkers follows a forest path between beech trees in golden November light, seen from behind."
+  }
+ },
+ {
+  "id": "j1b-heute-trog",
+  "slot": "J1b",
+  "shows": "The stone trough of the Karlsbergquelle with the brass compass in the water.",
+  "where": "Today, Karlsbergquelle (x 1058, z -831)",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "alt": {
+   "de": "Im Wasser eines steinernen Brunnentrogs liegt eine Bussole aus Messing.",
+   "en": "A brass compass lies in the water of a stone trough."
+  }
+ },
+ {
+  "id": "j2-1789-wide",
+  "slot": "J2",
+  "shows": "The palace at its height from the gate: the court of honour, cream fronts, red roofs.",
+  "where": "Summer 1789, gate of the Ehrenhof (x 1192, z -1115) looking east",
+  "focus": [
+   0.6,
+   0.42
+  ],
+  "alt": {
+   "de": "Schloss Karlsberg im Sommer 1789: helle Fassaden und rote Dächer rund um den Ehrenhof.",
+   "en": "Karlsberg palace in the summer of 1789: pale fronts and red roofs around the court of honour."
+  }
+ },
+ {
+  "id": "j2b-1789-hanne",
+  "slot": "J2b",
+  "shows": "Hanne, the stonemason's widow, at the building site by the gallery.",
+  "where": "Summer 1789, building site at the east end of the gallery (x 1287, z -1228)",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "alt": {
+   "de": "Hanne, die Steinhauerwitwe, steht am Bauplatz neben dem Schloss.",
+   "en": "Hanne, the stonemason's widow, stands at the building site beside the palace."
+  }
+ },
+ {
+  "id": "j3-1793-02-wide",
+  "slot": "J3",
+  "shows": "Snow and moonlight, every window of the palace lit, the visitor's lantern the one warm light.",
+  "where": "Night of 9 February 1793, slope north-west of the Ehrenhof",
+  "focus": [
+   0.62,
+   0.4
+  ],
+  "alt": {
+   "de": "Das Schloss in einer Schneenacht, alle Fenster erleuchtet; davor eine kleine Gestalt mit Laterne.",
+   "en": "The palace on a snowy night with every window lit; in front of it a small figure with a lantern."
+  }
+ },
+ {
+  "id": "j3b-1793-02-meute",
+  "slot": "J3b",
+  "shows": "The pack: smoke hounds with ember eyes close in the frost fog.",
+  "where": "Night of 9 February 1793, park between the Torhaus and the Apfelallee (x 1452, z -640)",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Hunde aus Rauch mit glühenden Augen stehen dicht im Frostnebel.",
+   "en": "Hounds made of smoke with glowing eyes stand close in the frost fog."
+  }
+ },
+ {
+  "id": "j4-1793-07-wide",
+  "slot": "J4",
+  "shows": "The palace burning under a dark sky, seen from the gardens.",
+  "where": "28 July 1793, avenue and gardens west of the Ehrenhof",
+  "focus": [
+   0.62,
+   0.4
+  ],
+  "alt": {
+   "de": "Das Schloss brennt unter schwarzem Himmel; Rauchsäulen und Funken steigen auf.",
+   "en": "The palace burns under a black sky; columns of smoke and sparks rise."
+  }
+ },
+ {
+  "id": "j4b-1793-07-festsaal",
+  "slot": "J4b",
+  "shows": "The ballroom in smoke with the chandelier.",
+  "where": "28 July 1793, Festsaal on the upper floor of the Corps de logis",
+  "focus": [
+   0.5,
+   0.38
+  ],
+  "alt": {
+   "de": "Der Festsaal steht voller Rauch, an der Decke hängt noch ein Kronleuchter.",
+   "en": "The ballroom is full of smoke; a chandelier still hangs from the ceiling."
+  }
+ },
+ {
+  "id": "j5-1796-wide",
+  "slot": "J5",
+  "shows": "The roofless ruin and the stone yard in low cold sun.",
+  "where": "1796, Ehrenhof as a stone yard (x 1184, z -1116) looking east",
+  "focus": [
+   0.6,
+   0.42
+  ],
+  "alt": {
+   "de": "Die dachlose Ruine des Schlosses 1796, im Hof liegen behauene Steine.",
+   "en": "The roofless ruin of the palace in 1796, cut stones lying in the court."
+  }
+ },
+ {
+  "id": "j5b-1796-steinfrass",
+  "slot": "J5b",
+  "shows": "Walls coming apart: grey grains rising from the stones (the Steinfraß).",
+  "where": "1796, Ehrenhof",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": {
+   "de": "Aus einer Mauer lösen sich graue Körner und steigen wie Asche auf.",
+   "en": "Grey grains come loose from a wall and rise like ash."
+  }
+ },
+ {
+  "id": "d1-heute-weg",
+  "slot": "D1",
+  "shows": "The real terrain: a long view along the dam of the Karlsbergweiher, the visitor small in it.",
+  "where": "Today, dam of the Karlsbergweiher (x 837, z -840)",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Ein Weg führt am Karlsbergweiher entlang durch den Herbstwald, darauf eine kleine Gestalt in roter Jacke.",
+   "en": "A path runs along the Karlsbergweiher pond through the autumn wood, with a small figure in a red jacket on it."
+  }
+ },
+ {
+  "id": "d2-heute-foto",
+  "slot": "D2",
+  "shows": "The phone camera in use: doe and fawn in the viewfinder.",
+  "where": "Today, deer glade (x 698, z -773), photo mode at 2x",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Im Sucher der Handykamera stehen eine Ricke und ihr Kitz zwischen den Bäumen.",
+   "en": "A roe doe and her fawn stand between the trees in the phone camera's viewfinder."
+  }
+ },
+ {
+  "id": "d3-1793-02-schleichen",
+  "slot": "D3",
+  "shows": "Sneaking: crouched, the lantern out, hounds within a few metres.",
+  "where": "Night of 9 February 1793, park (x 1452, z -640)",
+  "focus": [
+   0.5,
+   0.52
+  ],
+  "alt": {
+   "de": "Geduckt und ohne Licht im Schnee, wenige Schritte vor drei Hunden aus Rauch.",
+   "en": "Crouched in the snow without a light, a few steps from three hounds of smoke."
+  }
+ },
+ {
+  "id": "d4-kampf-schuldbuch",
+  "slot": "D4",
+  "shows": "A fight: the Bannlicht against the Schuldbuch, the attack ring on the ground.",
+  "where": "Summer 1789 at dusk, building site by the gallery (x 1276, z -1228)",
+  "focus": [
+   0.5,
+   0.48
+  ],
+  "alt": {
+   "de": "Ein Lichtkegel trifft ein riesiges aufgeschlagenes Buch mit Flügeln aus Seiten; am Boden ein roter Ring.",
+   "en": "A cone of light hits a giant open book with wings of pages; a red ring on the ground."
+  }
+ },
+ {
+  "id": "d5-1793-07-wahl",
+  "slot": "D5",
+  "shows": "The choice in the burning ballroom: Hanne waiting, three things on the floor.",
+  "where": "28 July 1793, Festsaal",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "alt": {
+   "de": "Im brennenden Festsaal wartet Hanne; davor liegen drei Gegenstände, von denen nur einer zu retten ist.",
+   "en": "Hanne waits in the burning ballroom; three objects lie in front of her, and only one can be saved."
+  }
+ },
+ {
+  "id": "o1-quelle-heute",
+  "slot": "O1",
+  "shows": "The Karlsbergquelle today, looking towards the palace hill.",
+  "where": "Today, Karlsbergquelle (x 1049.5, z -824.5), looking east-south-east",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Die Karlsbergquelle heute: ein Steintrog im Buchenwald.",
+   "en": "The Karlsbergquelle today: a stone trough in the beech wood."
+  }
+ },
+ {
+  "id": "o2-quelle-1789",
+  "slot": "O2",
+  "shows": "The same view in 1789: the well house and the palace on the open hill.",
+  "where": "Summer 1789, same camera as O1",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Derselbe Blick 1789: die Brunnenstube, dahinter der offene Hang und das Schloss.",
+   "en": "The same view in 1789: the well house, the open slope and the palace behind it."
+  }
+ }
+]
