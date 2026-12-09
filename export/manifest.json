@@ -2,8 +2,8 @@
  "title": "Karlsberg Quest: trailer, hero loop and stills",
  "status": "final",
  "trailer": {
-  "version": 2,
-  "duration": 73,
+  "version": 3,
+  "duration": 93.5,
   "files": [
    "trailer-de.mp4",
    "trailer-en.mp4",
@@ -17,6 +17,8 @@
   ],
   "poster": "trailer-poster.jpg",
   "previous": [
+   "trailer-v2-de.mp4",
+   "trailer-v2-en.mp4",
    "trailer-v1-de.mp4",
    "trailer-v1-en.mp4"
   ]
@@ -97,13 +99,13 @@
    "file": "CREDITS.md",
    "purpose": "Every asset with source and licence; the attribution line that must accompany the media",
    "language": "en",
-   "bytes": 8581
+   "bytes": 8782
   },
   {
    "file": "README.md",
    "purpose": "How the media were made; the shot list",
    "language": "en",
-   "bytes": 27545
+   "bytes": 42730
   },
   {
    "file": "hero-fire-1080.mp4",
@@ -247,20 +249,20 @@
   },
   {
    "file": "trailer-de-720.mp4",
-   "purpose": "Trailer v2, German, 720p",
+   "purpose": "Trailer v3, German, 720p",
    "language": "de",
-   "bytes": 9177972,
-   "duration": 73,
+   "bytes": 10956739,
+   "duration": 93.5,
    "width": 1280,
    "height": 720,
    "codecs": "h264+aac"
   },
   {
    "file": "trailer-de.mp4",
-   "purpose": "Trailer v2 (the action cut), German",
+   "purpose": "Trailer v3 (the action cut with the story), German",
    "language": "de",
-   "bytes": 25111484,
-   "duration": 73,
+   "bytes": 28467408,
+   "duration": 93.5,
    "width": 1920,
    "height": 1080,
    "codecs": "h264+aac"
@@ -269,14 +271,14 @@
    "file": "trailer-de.vtt",
    "purpose": "Captions for trailer-de.mp4 (speech and sounds)",
    "language": "de",
-   "bytes": 850
+   "bytes": 1493
   },
   {
    "file": "trailer-en-720.mp4",
-   "purpose": "Trailer v2, English, 720p; use with trailer-en.vtt",
+   "purpose": "Trailer v3, English, 720p; use with trailer-en.vtt",
    "language": "en",
-   "bytes": 9168378,
-   "duration": 73,
+   "bytes": 10961680,
+   "duration": 93.5,
    "width": 1280,
    "height": 720,
    "codecs": "h264+aac"
@@ -285,18 +287,18 @@
    "file": "trailer-en-subtitled.mp4",
    "purpose": "Trailer, English titles with burned-in English subtitles (alternative for embeds without caption tracks)",
    "language": "en",
-   "bytes": 25095489,
-   "duration": 73,
+   "bytes": 28397913,
+   "duration": 93.5,
    "width": 1920,
    "height": 1080,
    "codecs": "h264+aac"
   },
   {
    "file": "trailer-en.mp4",
-   "purpose": "Trailer v2, English titles, German voice; use with trailer-en.vtt",
+   "purpose": "Trailer v3, English titles, German voice; use with trailer-en.vtt",
    "language": "en",
-   "bytes": 25091962,
-   "duration": 73,
+   "bytes": 28474380,
+   "duration": 93.5,
    "width": 1920,
    "height": 1080,
    "codecs": "h264+aac"
@@ -305,43 +307,43 @@
    "file": "trailer-en.vtt",
    "purpose": "Captions for trailer-en.mp4 (translation of the German voice, sounds)",
    "language": "en",
-   "bytes": 820
+   "bytes": 1445
   },
   {
    "file": "trailer-first-frame.avif",
    "purpose": "The trailer's first frame",
    "language": null,
-   "bytes": 80904
+   "bytes": 79250
   },
   {
    "file": "trailer-first-frame.jpg",
    "purpose": "The trailer's first frame",
    "language": null,
-   "bytes": 207655
+   "bytes": 205328
   },
   {
    "file": "trailer-first-frame.webp",
    "purpose": "The trailer's first frame",
    "language": null,
-   "bytes": 123882
+   "bytes": 121996
   },
   {
    "file": "trailer-poster.avif",
    "purpose": "T1: frame shown before playback (the Pikeur and the pack coming through the snow, 16:9 without bars), no words on it",
    "language": null,
-   "bytes": 55022
+   "bytes": 53925
   },
   {
    "file": "trailer-poster.jpg",
    "purpose": "T1: frame shown before playback (the Pikeur and the pack coming through the snow, 16:9 without bars), no words on it",
    "language": null,
-   "bytes": 178509
+   "bytes": 175179
   },
   {
    "file": "trailer-poster.webp",
    "purpose": "T1: frame shown before playback (the Pikeur and the pack coming through the snow, 16:9 without bars), no words on it",
    "language": null,
-   "bytes": 92884
+   "bytes": 90320
   },
   {
    "file": "trailer-v1-de.mp4",
@@ -359,6 +361,26 @@
    "language": "en",
    "bytes": 49586060,
    "duration": 74.67,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264+aac"
+  },
+  {
+   "file": "trailer-v2-de.mp4",
+   "purpose": "The second cut (v2, the action cut, 73 s), German, for comparison",
+   "language": "de",
+   "bytes": 25111484,
+   "duration": 73,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264+aac"
+  },
+  {
+   "file": "trailer-v2-en.mp4",
+   "purpose": "The second cut (v2), English, for comparison",
+   "language": "en",
+   "bytes": 25091962,
+   "duration": 73,
    "width": 1920,
    "height": 1080,
    "codecs": "h264+aac"

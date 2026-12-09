@@ -46,15 +46,18 @@ function cues() {
   return list;
 }
 const SOUNDS = [
-  { start: 8.9, end: 10.4, de: "[Rauschen, ein tiefer Schlag]", en: "[a rush, a deep hit]" },
-  { attach: "sub03", de: "[Jagdhorn]", en: "[hunting horn]" },
-  { start: 27.0, end: 29.5, de: "[Hunde bellen, das Orchester mit voller Kraft]", en: "[hounds baying, the orchestra at full force]" },
-  { start: 33.9, end: 36.5, de: "[Feuer brüllt]", en: "[fire roaring]" },
-  { start: 45.0, end: 45.9, de: "[Schlag, dann fast Stille]", en: "[a hit, then near silence]" },
-  { start: 49.5, end: 52.0, de: "[Orchester, schneller]", en: "[orchestra, faster]" },
-  { start: 61.6, end: 63.2, de: "[Stille, dann ein Schlag]", en: "[silence, then a hit]" },
-  { start: 65.4, end: 66.5, de: "[Hunde, ganz nah]", en: "[hounds, very close]" },
-  { start: 67.0, end: 68.2, de: "[Schlag]", en: "[a hit]" },
+  { start: 0.4, end: 2.6, de: "[Wald, leise Streicher]", en: "[forest, quiet strings]" },
+  { start: 8.7, end: 10.6, de: "[Feuer, fern]", en: "[fire, far off]" },
+  { start: 15.9, end: 17.6, de: "[Rauschen, ein tiefer Schlag]", en: "[a rush, a deep hit]" },
+  { attach: "sub06", de: "[Jagdhorn]", en: "[hunting horn]" },
+  { start: 40.0, end: 42.5, de: "[Hunde bellen, das Orchester mit voller Kraft]", en: "[hounds baying, the orchestra at full force]" },
+  { start: 47.4, end: 50.0, de: "[Feuer brüllt]", en: "[fire roaring]" },
+  { start: 58.7, end: 60.2, de: "[Stein schlägt ein]", en: "[stone crashing down]" },
+  { start: 68.4, end: 69.9, de: "[fast Stille, ein Ton steigt an]", en: "[near silence, a rising tone]" },
+  { start: 70.0, end: 72.5, de: "[Orchester, schneller]", en: "[orchestra, faster]" },
+  { start: 82.1, end: 83.7, de: "[Stille, dann ein Schlag]", en: "[silence, then a hit]" },
+  { start: 85.9, end: 87.0, de: "[Hunde, ganz nah]", en: "[hounds, very close]" },
+  { start: 87.5, end: 88.7, de: "[Schlag]", en: "[a hit]" },
 ];
 const ts = (t) => {
   const ms = Math.round(t * 1000);
@@ -103,13 +106,13 @@ if (want("trailer")) {
       const j = JSON.parse(sh("sh", ["-c", `ffmpeg -nostdin -hide_banner -i "${src}" -af loudnorm=I=-15:TP=-1:LRA=14:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p'`]));
       gain = Math.max(-6, Math.min(6, -15 - parseFloat(j.input_i)));
     } catch {}
-    ff(["-i", src, "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "3000k", "-bufsize", "6M", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-g", "60",
+    ff(["-i", src, "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "2750k", "-bufsize", "5500k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-g", "60",
       "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
       "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.841:attack=3:release=60:level=false`, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", join(OUT, `trailer-${v.id}.mp4`)]);
     console.log(`trailer-${v.id}.mp4 ${kb(join(OUT, `trailer-${v.id}.mp4`))} kB, gain ${gain.toFixed(2)} dB`);
     if (v.id !== "en-subtitled") {
       // a 720p rendition at about a third of the size
-      ff(["-i", src, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-maxrate", "1000k", "-bufsize", "2M", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "3.1", "-g", "60",
+      ff(["-i", src, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-maxrate", "950k", "-bufsize", "1900k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "3.1", "-g", "60",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.841:attack=3:release=60:level=false`, "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", join(OUT, `trailer-${v.id}-720.mp4`)]);
       console.log(`trailer-${v.id}-720.mp4 ${kb(join(OUT, `trailer-${v.id}-720.mp4`))} kB`);
@@ -127,7 +130,7 @@ if (want("poster")) {
   if (existsSync(src)) {
     // T1: an action frame with a clear subject and no words: the Pikeur and the pack coming at the camera
     // punched into the picture area of the 2.39:1 frame, so the poster has no bars and a larger subject
-    ff(["-ss", "31.2", "-i", src, "-frames:v", "1", "-vf", "crop=1428:803:236:139,scale=1920:1080:flags=lanczos", "-q:v", "2", join(OUT, "trailer-poster.jpg")]);
+    ff(["-ss", "44.2", "-i", src, "-frames:v", "1", "-vf", "crop=1428:803:236:139,scale=1920:1080:flags=lanczos", "-q:v", "2", join(OUT, "trailer-poster.jpg")]);
     ff(["-i", src, "-frames:v", "1", "-q:v", "2", join(OUT, "trailer-first-frame.jpg")]);
     for (const n of ["trailer-poster", "trailer-first-frame"]) {
       sh("cwebp", ["-quiet", "-q", "84", join(OUT, `${n}.jpg`), "-o", join(OUT, `${n}.webp`)]);
@@ -197,8 +200,9 @@ if (want("stills")) {
 if (want("manifest")) {
   for (const f of ["README.md", "CREDITS.md"]) copyFileSync(join(ROOT, f), join(OUT, f));
   const purpose = {
-    "trailer-de.mp4": ["Trailer v2 (the action cut), German", "de"], "trailer-en.mp4": ["Trailer v2, English titles, German voice; use with trailer-en.vtt", "en"],
-    "trailer-de-720.mp4": ["Trailer v2, German, 720p", "de"], "trailer-en-720.mp4": ["Trailer v2, English, 720p; use with trailer-en.vtt", "en"],
+    "trailer-de.mp4": ["Trailer v3 (the action cut with the story), German", "de"], "trailer-en.mp4": ["Trailer v3, English titles, German voice; use with trailer-en.vtt", "en"],
+    "trailer-de-720.mp4": ["Trailer v3, German, 720p", "de"], "trailer-en-720.mp4": ["Trailer v3, English, 720p; use with trailer-en.vtt", "en"],
+    "trailer-v2-de.mp4": ["The second cut (v2, the action cut, 73 s), German, for comparison", "de"], "trailer-v2-en.mp4": ["The second cut (v2), English, for comparison", "en"],
     "trailer-v1-de.mp4": ["The first cut (v1), German, for comparison", "de"], "trailer-v1-en.mp4": ["The first cut (v1), English, for comparison", "en"],
     "trailer-en-subtitled.mp4": ["Trailer, English titles with burned-in English subtitles (alternative for embeds without caption tracks)", "en"],
     "trailer-de.vtt": ["Captions for trailer-de.mp4 (speech and sounds)", "de"], "trailer-en.vtt": ["Captions for trailer-en.mp4 (translation of the German voice, sounds)", "en"],
@@ -234,7 +238,7 @@ if (want("manifest")) {
   writeFileSync(join(OUT, "manifest.json"), JSON.stringify({
     title: "Karlsberg Quest: trailer, hero loop and stills",
     status: STATUS,
-    trailer: { version: 2, duration: 73.0, files: ["trailer-de.mp4", "trailer-en.mp4", "trailer-en-subtitled.mp4", "trailer-de-720.mp4", "trailer-en-720.mp4"], captions: ["trailer-de.vtt", "trailer-en.vtt"], poster: "trailer-poster.jpg", previous: ["trailer-v1-de.mp4", "trailer-v1-en.mp4"] },
+    trailer: { version: 3, duration: 93.5, files: ["trailer-de.mp4", "trailer-en.mp4", "trailer-en-subtitled.mp4", "trailer-de-720.mp4", "trailer-en-720.mp4"], captions: ["trailer-de.vtt", "trailer-en.vtt"], poster: "trailer-poster.jpg", previous: ["trailer-v2-de.mp4", "trailer-v2-en.mp4", "trailer-v1-de.mp4", "trailer-v1-en.mp4"] },
     note: STATUS === "final" ? undefined : "ANIMATIC: placeholder cards instead of game footage. Timings, titles, captions and sound are those of the cut; every picture will be replaced. Do not publish.",
     generated: new Date().toISOString().slice(0, 10),
     game: "https://schloss-karlsberg.github.io/karlsberg-quest/",

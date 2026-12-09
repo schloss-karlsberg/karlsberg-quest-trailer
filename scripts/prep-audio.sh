@@ -91,4 +91,14 @@ sfx wipe1.mp3          wipe-1.wav       0  1.4 "$(norm -22)"
 sfx wipe2.mp3          wipe-2.wav       0  1.0 "$(norm -22)"
 sfx wipe3.mp3          wipe-3.wav       0  1.6 "$(norm -22)"
 
+# --- Trailer v3 ---
+# The drive, edited on phrase lines (6 s): the three quiet phrases, the third once more (under the
+# "one night" card), then the full part to the stop: 0-18 + 12-18 + 18-39.05 = 45.05 s.
+ff -i "$DP" -filter_complex "[0:a]atrim=0:18,asetpts=N/SR/TB[a];[0:a]atrim=12:18,asetpts=N/SR/TB[b];[0:a]atrim=18:39.05,asetpts=N/SR/TB[c];[a][b][c]concat=n=3:v=0:a=1,aresample=48000[o]" -map "[o]" -ac 2 "$OUT/music/pursuit-v3.wav"
+voice laub.t.intro.b        laub-geometer-a 0 1.74       # "Laub, Quirin, königlich bayerischer Geometer,"
+voice laub.t.intro.b        laub-geometer-b 4.20 2.70    # "Seit November 1840 verwaltungstechnisch verschollen."
+voice laub.k1.start         laub-hof 0.98 6.38           # "Der Hof auf seiner Höhe. Genießen Sie die Aussicht, sie ist bezahlt. Nicht vom Herzog, aber bezahlt."
+voice laub.k2.jagdmesser.b  laub-hunde                   # "Von seinen tausend Hunden hat er keinen mitgenommen."
+voice laub.k3.festsaal_wahl laub-eins 0 1.74             # "Eins. Nur eins."
+
 ls -la "$OUT/music" "$OUT/voice" "$OUT/sfx" | awk '{print $5, $9}'

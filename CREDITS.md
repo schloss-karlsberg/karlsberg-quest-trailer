@@ -35,8 +35,9 @@ The palace model is CC BY-SA 2.0 DE, not MIT. The trailer carries the line on it
 
 Quirin Laub, the talking brass compass: the game's own shipped recordings from `public/voice/`,
 synthetic (MOSS-TTS-v1.5, OpenMOSS, Apache-2.0 model; no real person), output **CC0 1.0** per the
-game's `LICENSES.json`. Used (five lines, all still spoken in the game): `laub.t.quelle`,
-`laub.t.1789`, `laub.k1.dunkel` (its first three sentences), `laub.k3.hinauf`, `laub.k4.steinfrass`. Processing: the game's own "brass
+game's `LICENSES.json`. Used in trailer v3 (six lines, excerpts cut on the recordings' own pauses):
+`laub.t.quelle`, `laub.t.intro.b`, `laub.k1.start`, `laub.k2.jagdmesser.b`, `laub.k3.festsaal_wahl`,
+`laub.k4.steinfrass`; in the earlier cuts also `laub.t.1789`, `laub.k1.dunkel`, `laub.k3.hinauf`. Processing: the game's own "brass
 ring" filter chain (after `RING_CHAIN.clip` in `src/systems/story/dialogue/voice.ts`) and loudness
 matching, in `scripts/prep-audio.sh`.
 
@@ -48,7 +49,7 @@ any line of the tour guide.
 | File | Work | Author | Licence | Source |
 | --- | --- | --- | --- | --- |
 | `assets/audio/music/leviathan-*.wav` | “The Leviathan” (three cuts on bar lines, see `SPEC.md`) | Eldritch Grim | CC0 1.0 | https://opengameart.org/content/the-leviathan (`leviathan_2.mp3`) |
-| `assets/audio/music/pursuit-*.wav` | “Determined Pursuit (epic orchestra loop)” (trailer v2: its first six phrases and its last two) | Emma_MA | CC0 1.0 | https://opengameart.org/content/determined-pursuit-epic-orchestra-loop (`determined_pursuit_loop.wav`) |
+| `assets/audio/music/pursuit-*.wav` | “Determined Pursuit (epic orchestra loop)” (trailer v2: its first six phrases and its last two; trailer v3: phrases 1-3, phrase 3 once more, 3.5 phrases of the full part, and the last two) | Emma_MA | CC0 1.0 | https://opengameart.org/content/determined-pursuit-epic-orchestra-loop (`determined_pursuit_loop.wav`) |
 
 ## Sound effects and ambience
 

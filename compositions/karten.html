@@ -14,17 +14,25 @@
       #root { position: absolute; inset: 0; }
       .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
       .black { background: #0a090b; }
-      .kin { display: block; font-family: "IM Fell English SC", serif; font-size: 250px; line-height: 1; letter-spacing: 0.02em; color: #f4efe6; white-space: nowrap; }
-      #stamp { position: absolute; left: 192px; top: 868px; display: flex; align-items: center; gap: 22px; }
-      #stamp-tick { display: block; width: 6px; height: 44px; background: #f2a23a; }
-      #stamp-t { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 40px; line-height: 44px; letter-spacing: 0.14em; text-transform: uppercase; color: #f4efe6; text-shadow: 0 2px 4px rgba(10, 9, 11, 0.5), 0 0 30px rgba(10, 9, 11, 0.55); white-space: nowrap; }
-      #title { flex-direction: column; }
+      .col { flex-direction: column; }
+      .kin { display: block; font-family: "IM Fell English SC", serif; font-size: 200px; line-height: 1; letter-spacing: 0.02em; color: #f4efe6; white-space: nowrap; }
+      .kin2 { display: block; margin-top: 44px; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 76px; line-height: 84px; letter-spacing: 0.08em; text-transform: uppercase; color: #f2a23a; white-space: nowrap; }
+      #open-shade { position: absolute; left: 0; top: 600px; width: 1920px; height: 480px; background: linear-gradient(to bottom, rgba(10, 9, 11, 0), rgba(10, 9, 11, 0.66)); opacity: 0; }
+      .fact { position: absolute; left: 192px; display: flex; align-items: center; gap: 26px; }
+      .tick { display: block; width: 8px; height: 84px; background: #f2a23a; }
+      .fact-t { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 84px; line-height: 92px; letter-spacing: 0.03em; color: #f4efe6; text-shadow: 0 2px 4px rgba(10, 9, 11, 0.55), 0 0 34px rgba(10, 9, 11, 0.6); white-space: nowrap; }
+      .turn { color: #ffc37a; }
+      .small .fact-t { font-size: 66px; line-height: 74px; }
+      .small .tick { height: 66px; }
+      .tag { position: absolute; left: 192px; display: flex; align-items: center; gap: 20px; }
+      .tag-tick { display: block; width: 6px; height: 44px; background: #f2a23a; }
+      .tag-t { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 40px; line-height: 44px; letter-spacing: 0.12em; text-transform: uppercase; color: #f4efe6; text-shadow: 0 2px 4px rgba(10, 9, 11, 0.55), 0 0 30px rgba(10, 9, 11, 0.6); white-space: nowrap; }
+      #question-t { display: block; font-family: "IM Fell English", serif; font-style: italic; font-size: 104px; line-height: 1.1; color: #f4efe6; white-space: nowrap; }
       #title-stack { position: relative; display: block; }
       #title-glut, #title-t { display: block; font-family: "IM Fell English SC", serif; font-size: 200px; line-height: 1; letter-spacing: 0.015em; white-space: nowrap; }
       #title-glut { position: absolute; left: 0; top: 0; color: #ff7a2a; filter: blur(7px); }
       #title-t { position: relative; color: #f4efe6; }
       #title-tag { display: block; margin-top: 34px; font-family: "IM Fell English", serif; font-style: italic; font-size: 58px; line-height: 1.1; color: #f4efe6; opacity: 0; white-space: nowrap; }
-      #date { flex-direction: column; }
       #date-t { display: block; font-family: "IM Fell English SC", serif; font-size: calc(var(--release_size, 210) * 1px); line-height: 1; letter-spacing: 0.03em; color: #f4efe6; white-space: nowrap; }
       #date-lines { position: absolute; left: 192px; top: 690px; width: 1536px; text-align: center; }
       #date-preview { display: block; font-family: "Barlow", sans-serif; font-weight: 600; font-size: 50px; line-height: 60px; color: #f2a23a; opacity: 0; white-space: nowrap; }
@@ -34,39 +42,94 @@
       #fade-out { background: #0a090b; opacity: 0; }
       </style>
       <div id="root" data-composition-id="karten" data-width="1920" data-height="1080">
-      <div id="stamp" class="clip" data-start="0.4" data-duration="3.0" data-track-index="1"><span id="stamp-tick"></span><span id="stamp-t" data-var-text="stamp_today">Karlsberg bei Homburg · heute</span></div>
-      <div id="card1" class="clip full black" data-start="15.0" data-duration="0.9" data-track-index="2"><span id="card1-t" class="kin" data-var-text="card1">…</span></div>
-      <div id="card2" class="clip full black" data-start="21.0" data-duration="0.9" data-track-index="2"><span id="card2-t" class="kin" data-var-text="card2">…</span></div>
-      <div id="card3" class="clip full black" data-start="33.0" data-duration="0.9" data-track-index="2"><span id="card3-t" class="kin" data-var-text="card3">…</span></div>
-      <div id="dip1" class="clip full black" data-start="26.9" data-duration="0.1" data-track-index="2" data-layout-ignore></div>
-      <div id="black" class="clip full black" data-start="61.5" data-duration="3.9" data-track-index="2" data-layout-ignore></div>
-      <div id="black2" class="clip full black" data-start="66.4667" data-duration="6.5333" data-track-index="2" data-layout-ignore></div>
-      <div id="bar-top" class="clip black" data-start="65.4" data-duration="1.0667" data-track-index="5" data-layout-ignore style="position: absolute; left: 0; top: 0; width: 1920px; height: 138px"></div>
-      <div id="bar-bottom" class="clip black" data-start="65.4" data-duration="1.0667" data-track-index="6" data-layout-ignore style="position: absolute; left: 0; top: 942px; width: 1920px; height: 138px"></div>
-      <div id="title" class="clip full" data-start="62.0" data-duration="3.2667" data-track-index="3" data-layout-allow-overlap><span id="title-stack"><span id="title-glut" data-layout-ignore>Karlsberg Quest</span><span id="title-t">Karlsberg Quest</span></span><span id="title-tag" data-var-text="tagline">Was hat das Feuer nicht gefressen?</span></div>
-      <div id="date" class="clip full" data-start="67.0" data-duration="6.0" data-track-index="3"><span id="date-t" data-var-text="release_line">Winter 2027</span></div>
-      <div id="date-lines" class="clip" data-start="68.5333" data-duration="4.4667" data-track-index="4"><span id="date-preview" data-var-text="preview_line">Vorabversion jetzt kostenlos im Browser spielen</span><span id="date-url" data-var-text="url">schloss-karlsberg.github.io</span></div>
-      <div id="date-credit" class="clip" data-start="68.9333" data-duration="4.0667" data-track-index="5"><span id="date-credit-t" data-var-text="attribution">Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE</span></div>
-      <div id="fade-out" class="clip full" data-start="72.5333" data-duration="0.4667" data-track-index="6" data-layout-ignore></div>
+      <div id="open-shade" class="clip" data-start="0.2667" data-duration="10.8333" data-track-index="0" data-layout-ignore></div>
+      <div id="fact1" class="clip fact" style="top: 800px" data-start="0.5" data-duration="2.1667" data-track-index="1"><span id="fact1-tick" class="tick"></span><span id="fact1-t" class="fact-t" data-var-text="fact1">…</span></div>
+      <div id="fact2" class="clip fact" style="top: 800px" data-start="3.3333" data-duration="2.8333" data-track-index="2"><span id="fact2-tick" class="tick"></span><span id="fact2-t" class="fact-t" data-var-text="fact2">…</span></div>
+      <div id="fact3a" class="clip fact small" style="top: 772px" data-start="6.8333" data-duration="4.0" data-track-index="3"><span id="fact3a-tick" class="tick"></span><span id="fact3a-t" class="fact-t" data-var-text="fact3a">…</span></div>
+      <div id="fact3b" class="clip fact small" style="top: 858px" data-start="8.7333" data-duration="2.1" data-track-index="4"><span id="fact3b-tick" class="tick"></span><span id="fact3b-t" class="fact-t turn" data-var-text="fact3b">…</span></div>
+      <div id="tag-1789" class="clip tag" style="top: 180px" data-start="18.2667" data-duration="3.4667" data-track-index="5"><span id="tag-1789-tick" class="tag-tick"></span><span id="tag-1789-t" class="tag-t" data-var-text="stamp_1789">…</span></div>
+      <div id="tag-laub" class="clip tag" style="top: 846px" data-start="18.2667" data-duration="3.4667" data-track-index="6"><span id="tag-laub-tick" class="tag-tick"></span><span id="tag-laub-t" class="tag-t" data-var-text="name_laub">…</span></div>
+      <div id="tag-w1" class="clip tag" style="top: 180px" data-start="23.5" data-duration="2.9" data-track-index="5"><span id="tag-w1-tick" class="tag-tick"></span><span id="tag-w1-t" class="tag-t" data-var-text="card1b">…</span></div>
+      <div id="tag-jost" class="clip tag" style="top: 846px" data-start="26.6" data-duration="1.3333" data-track-index="6"><span id="tag-jost-tick" class="tag-tick"></span><span id="tag-jost-t" class="tag-t" data-var-text="name_jost">…</span></div>
+      <div id="tag-hanne" class="clip tag" style="top: 846px" data-start="28.1" data-duration="1.3333" data-track-index="5"><span id="tag-hanne-tick" class="tag-tick"></span><span id="tag-hanne-t" class="tag-t" data-var-text="name_hanne">…</span></div>
+      <div id="tag-w2" class="clip tag" style="top: 180px" data-start="35.5" data-duration="2.9" data-track-index="6"><span id="tag-w2-tick" class="tag-tick"></span><span id="tag-w2-t" class="tag-t" data-var-text="card2b">…</span></div>
+      <div id="tag-w3" class="clip tag" style="top: 180px" data-start="47.5" data-duration="2.1667" data-track-index="5"><span id="tag-w3-tick" class="tag-tick"></span><span id="tag-w3-t" class="tag-t" data-var-text="card3b">…</span></div>
+      <div id="tag-w4" class="clip tag" style="top: 180px" data-start="56.5" data-duration="2.2333" data-track-index="6"><span id="tag-w4-tick" class="tag-tick"></span><span id="tag-w4-t" class="tag-t" data-var-text="card4b">…</span></div>
+      <div id="card1" class="clip full black col" data-start="22.0" data-duration="1.5" data-track-index="7"><span id="card1-t" class="kin" data-var-text="card1">…</span><span id="card1-b" class="kin2" data-var-text="card1b">…</span></div>
+      <div id="card2" class="clip full black col" data-start="34.0" data-duration="1.5" data-track-index="7"><span id="card2-t" class="kin" data-var-text="card2">…</span><span id="card2-b" class="kin2" data-var-text="card2b">…</span></div>
+      <div id="card3" class="clip full black col" data-start="46.0" data-duration="1.5" data-track-index="7"><span id="card3-t" class="kin" data-var-text="card3">…</span><span id="card3-b" class="kin2" data-var-text="card3b">…</span></div>
+      <div id="card4" class="clip full black col" data-start="55.0" data-duration="1.5" data-track-index="7"><span id="card4-t" class="kin" data-var-text="card4">…</span><span id="card4-b" class="kin2" data-var-text="card4b">…</span></div>
+      <div id="dip1" class="clip full black" data-start="39.9" data-duration="0.1" data-track-index="7" data-layout-ignore></div>
+      <div id="question" class="clip full black" data-start="68.2" data-duration="1.8" data-track-index="7"><span id="question-t" data-var-text="question">Was hat das Feuer nicht gefressen?</span></div>
+      <div id="black" class="clip full black" data-start="82.0" data-duration="3.9" data-track-index="8" data-layout-ignore></div>
+      <div id="black2" class="clip full black" data-start="86.9667" data-duration="6.5333" data-track-index="8" data-layout-ignore></div>
+      <div id="bar-top" class="clip black" data-start="85.9" data-duration="1.0667" data-track-index="11" data-layout-ignore style="position: absolute; left: 0; top: 0; width: 1920px; height: 138px"></div>
+      <div id="bar-bottom" class="clip black" data-start="85.9" data-duration="1.0667" data-track-index="12" data-layout-ignore style="position: absolute; left: 0; top: 942px; width: 1920px; height: 138px"></div>
+      <div id="title" class="clip full col" data-start="82.5" data-duration="3.2667" data-track-index="9" data-layout-allow-overlap><span id="title-stack"><span id="title-glut" data-layout-ignore>Karlsberg Quest</span><span id="title-t">Karlsberg Quest</span></span><span id="title-tag" data-var-text="tagline">Was hat das Feuer nicht gefressen?</span></div>
+      <div id="date" class="clip full col" data-start="87.5" data-duration="6.0" data-track-index="9"><span id="date-t" data-var-text="release_line">Winter 2027</span></div>
+      <div id="date-lines" class="clip" data-start="89.0333" data-duration="4.4667" data-track-index="10"><span id="date-preview" data-var-text="preview_line">Vorabversion jetzt kostenlos im Browser spielen</span><span id="date-url" data-var-text="url">schloss-karlsberg.github.io</span></div>
+      <div id="date-credit" class="clip" data-start="89.4333" data-duration="4.0667" data-track-index="11"><span id="date-credit-t" data-var-text="attribution">Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE</span></div>
+      <div id="fade-out" class="clip full" data-start="93.0333" data-duration="0.4667" data-track-index="12" data-layout-ignore></div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#stamp-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.22, ease: "power4.out" }, 0.4);
-        tl.fromTo("#stamp-t", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "expo.out" }, 0.52);
-        tl.to("#stamp", { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.18);
-        tl.fromTo("#card1-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 15.0);
-        tl.fromTo("#card2-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 21.0);
-        tl.fromTo("#card3-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 33.0);
-        tl.fromTo("#title-glut", { opacity: 1, clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -4% -20% 0%)", duration: 0.85, ease: "power2.out" }, 62.0);
-        tl.fromTo("#title-t", { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.95, ease: "power2.out" }, 62.1);
-        tl.to("#title-glut", { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 62.9);
-        tl.fromTo("#title-tag", { opacity: 0 }, { opacity: 0.92, duration: 0.5, ease: "power2.out" }, 63.35);
-        tl.fromTo("#date-t", { scale: 1.2, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 67.0);
-        tl.to("#date-t", { y: -150, scale: 0.62, duration: 0.5, ease: "power3.inOut" }, 68.0333);
-        tl.fromTo("#date-preview", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 68.5333);
-        tl.fromTo("#date-url", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 68.8333);
-        tl.fromTo("#date-credit-t", { opacity: 0 }, { opacity: 0.78, duration: 0.3, ease: "power2.out" }, 68.9333);
-        tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.in" }, 72.5333);
+        tl.fromTo("#open-shade", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.2667);
+        tl.to("#open-shade", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+        tl.fromTo("#fact1-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.2, ease: "power4.out" }, 0.5);
+        tl.fromTo("#fact1-t", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 0.58);
+        tl.to("#fact1", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.4467);
+        tl.fromTo("#fact2-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.2, ease: "power4.out" }, 3.3333);
+        tl.fromTo("#fact2-t", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 3.4133);
+        tl.to("#fact2", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.9467);
+        tl.fromTo("#fact3a-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.2, ease: "power4.out" }, 6.8333);
+        tl.fromTo("#fact3a-t", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 6.9133);
+        tl.to("#fact3a", { opacity: 0, duration: 0.2, ease: "power2.in" }, 10.6133);
+        tl.fromTo("#fact3b-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.2, ease: "power4.out" }, 8.7333);
+        tl.fromTo("#fact3b-t", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 8.8133);
+        tl.to("#fact3b", { opacity: 0, duration: 0.2, ease: "power2.in" }, 10.6133);
+        tl.fromTo("#tag-1789-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 18.2667);
+        tl.fromTo("#tag-1789-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 18.3267);
+        tl.to("#tag-1789", { opacity: 0, duration: 0.15, ease: "power2.in" }, 21.5633);
+        tl.fromTo("#tag-laub-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 18.2667);
+        tl.fromTo("#tag-laub-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 18.3267);
+        tl.to("#tag-laub", { opacity: 0, duration: 0.15, ease: "power2.in" }, 21.5633);
+        tl.fromTo("#tag-w1-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 23.5);
+        tl.fromTo("#tag-w1-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 23.56);
+        tl.to("#tag-w1", { opacity: 0, duration: 0.15, ease: "power2.in" }, 26.23);
+        tl.fromTo("#tag-jost-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 26.6);
+        tl.fromTo("#tag-jost-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 26.66);
+        tl.to("#tag-jost", { opacity: 0, duration: 0.15, ease: "power2.in" }, 27.7633);
+        tl.fromTo("#tag-hanne-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 28.1);
+        tl.fromTo("#tag-hanne-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 28.16);
+        tl.to("#tag-hanne", { opacity: 0, duration: 0.15, ease: "power2.in" }, 29.2633);
+        tl.fromTo("#tag-w2-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 35.5);
+        tl.fromTo("#tag-w2-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 35.56);
+        tl.to("#tag-w2", { opacity: 0, duration: 0.15, ease: "power2.in" }, 38.23);
+        tl.fromTo("#tag-w3-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 47.5);
+        tl.fromTo("#tag-w3-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 47.56);
+        tl.to("#tag-w3", { opacity: 0, duration: 0.15, ease: "power2.in" }, 49.4967);
+        tl.fromTo("#tag-w4-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.18, ease: "power4.out" }, 56.5);
+        tl.fromTo("#tag-w4-t", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 56.56);
+        tl.to("#tag-w4", { opacity: 0, duration: 0.15, ease: "power2.in" }, 58.5633);
+        tl.fromTo("#card1-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 22.0);
+        tl.fromTo("#card1-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 22.19);
+        tl.fromTo("#card2-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 34.0);
+        tl.fromTo("#card2-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 34.19);
+        tl.fromTo("#card3-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 46.0);
+        tl.fromTo("#card3-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 46.19);
+        tl.fromTo("#card4-t", { scale: 1.22, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 55.0);
+        tl.fromTo("#card4-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 55.19);
+        tl.fromTo("#question-t", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 68.2);
+        tl.fromTo("#title-glut", { opacity: 1, clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -4% -20% 0%)", duration: 0.85, ease: "power2.out" }, 82.5);
+        tl.fromTo("#title-t", { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.95, ease: "power2.out" }, 82.6);
+        tl.to("#title-glut", { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 83.4);
+        tl.fromTo("#title-tag", { opacity: 0 }, { opacity: 0.92, duration: 0.5, ease: "power2.out" }, 83.85);
+        tl.fromTo("#date-t", { scale: 1.2, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 87.5);
+        tl.to("#date-t", { y: -150, scale: 0.62, duration: 0.5, ease: "power3.inOut" }, 88.5333);
+        tl.fromTo("#date-preview", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 89.0333);
+        tl.fromTo("#date-url", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 89.3333);
+        tl.fromTo("#date-credit-t", { opacity: 0 }, { opacity: 0.78, duration: 0.3, ease: "power2.out" }, 89.4333);
+        tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.in" }, 93.0333);
         window.__timelines["karten"] = tl;
       </script>
     </template>

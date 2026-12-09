@@ -1,9 +1,9 @@
 # SPEC: „Das Wasser erinnert sich“
 
-> **Trailer v2.** The current trailer is the action cut (73.0 s, 64 shots, 160 BPM). Its edit is
-> the tables at the top of `scripts/build-v2.py`; its structure and shot list are in `README.md`
-> ("Trailer v2: the action cut"), its review in `REVIEW.md`. This document describes the first
-> cut (v1) and the rules both cuts share (format, eras, grades, variables, capture).
+> **Trailer v3.** The current trailer is the action cut with the story in it (93.5 s, 160 BPM).
+> Its edit is the tables at the top of `scripts/build-v3.py`; its structure, words, sources, voice
+> lines and shot list are in `README.md`, its review and story test in `REVIEW.md`. This document
+> describes the first cut (v1) and the rules all cuts share (format, eras, grades, capture).
 
 The director's brief for the trailer (storyline A in `STORYLINES.md`). Numbers, not adjectives.
 The shot list as data is `shots.json`; the capture recipe of each shot is

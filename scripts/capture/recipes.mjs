@@ -1245,12 +1245,138 @@ SESSIONS.v2 = {
   ],
 };
 
+// --- Trailer v3: the story shots (game v0.16.2) ----------------------------------------------------
+// Probed and dropped: the departure of the wagons (the memory `clue.k2.fackeln` shows nothing from
+// outside the court) and today's Orangerie (the game has no ruins today, only the wood).
+// One locked camera above the avenue in every era (absolute heights from today's ground), so the
+// edit can lay the palace of 1789 over today's wood and let 1796 sink back into it.
+const GEIST = `(window.__geist ??= [{ f: 0, eye: c.point({ x: 1100, z: -1130, h: 54 }), look: c.point({ x: 1252, z: -1124, h: 8 }), fov: 46 }])`;
+const geist = (id, e, extra, note) => ({ id, frames: 60, pre: 30, wait: 2500, note,
+  setup: js(`${CLEAN}${V_BEGIN}
+  try { k.people.clear(); } catch {}
+  ${era(e, e === "today" ? "tour" : undefined)}
+  k.teleport(1150, -1122, 92, -20);
+  try { ctx.player.setFlying(${e === "today"}); } catch {}
+  ${extra}
+  c.camera(${GEIST}, { avatar: false, freeze: true });
+  ${READY(e)}`) });
+// A story person seen from the front: the camera stands `dist` m from them on compass bearing `from`.
+const PORTRAIT = (npc, from, d0, d1, frames) => `
+  { const h = c.npcPos('${npc}'); const a = ${from} * Math.PI / 180; const dx = Math.sin(a), dz = -Math.cos(a);
+    try { k.npc.setYaw('${npc}', ${from} - 18); } catch (e) { console.error('yaw ' + e.message); }
+    c.camera([
+      { f: 0, eye: { x: h.x + dx * ${d0}, y: h.y + 1.5, z: h.z + dz * ${d0} }, look: { x: h.x, y: h.y + 1.4, z: h.z }, fov: 30 },
+      { f: ${frames}, eye: { x: h.x + dx * ${d1}, y: h.y + 1.48, z: h.z + dz * ${d1} }, look: { x: h.x, y: h.y + 1.42, z: h.z }, fov: 30, ease: 'linear' },
+    ], { avatar: false, freeze: true }); }`;
+SESSIONS.v3 = {
+  title: "Trailer v3: the palace over the wood, Hanne twice, Jost and the hounds, the departure, the Quaderwurf",
+  size: [1920, 1080],
+  shots: [
+    geist("w-geist-heute", "today", "", "today: the wood over the plateau, locked"),
+    geist("w-geist-plan", "today", "k.tools.plans('conf'); for (let i = 0; i < 40; i++) ctx.loop.renderOnce(0.05);", "today with the game's Konfidenzansicht, same camera"),
+    geist("w-geist-1789", "1789", "", "1789, same camera"),
+    geist("w-geist-feuer", "1793-07", "k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 175 }); ctx.state.mutable.flags['fire.hold'] = true;", "the fire, same camera"),
+    geist("w-geist-1796", "1796", "", "1796, same camera"),
+    geist("w-geist-winter", "1793-02", "try { k.scenery.windows('KB-B01', true); } catch {}", "February 1793, the windows lit, same camera"),
+    { id: "w-trog", frames: 110, pre: 30, wait: 2000, note: "today: the trough of the spring, the glint in the water; slow push",
+      setup: js(`${CLEAN}${V_BEGIN}
+  try { k.people.clear(); } catch {}
+  ${era("today", "tour")}
+  k.teleport(1062.2, -838.3, 330, -10);
+  c.camera([
+    { f: 0,   eye: { x: 1060.6, z: -834.4, h: 1.6 }, look: { x: 1058.9, z: -831.2, h: 0.55 }, fov: 40 },
+    { f: 110, eye: { x: 1060.0, z: -833.3, h: 1.4 }, look: { x: 1058.9, z: -831.2, h: 0.5 }, fov: 38, ease: 'linear' },
+  ], { avatar: false, freeze: true });
+  ${READY("today")}`) },
+    { id: "w-hanne-89", frames: 90, pre: 30, wait: 2000, note: "1789: Hanne in the Ehrenhof, from the front, the palace behind her (at the building site the scaffold blocks every front view)",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1789")}
+  k.teleport(1196, -1112, 90, 0);
+  try { k.npc.despawn('hanne'); } catch {}
+  k.npc.spawn({ npc: 'hanne', x: 1206, z: -1115, era: '1789', yaw: 270, look: 'solid' });
+  c.settle(30);
+  ${PORTRAIT("hanne", 262, 3.0, 2.3, 90)}
+  ${READY("1789")}`) },
+    { id: "w-hanne-93", frames: 90, pre: 20, wait: 2500, note: "28 July 1793: Hanne in the burning Festsaal, the same framing",
+      setup: js(`${CLEAN}${V_BEGIN}
+  try { k.story.start('Gast'); } catch {}
+  k.story.goto('k3', 'k3_4'); k.story.flush();
+  ${era("1793-07")}
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 120 }); ctx.state.mutable.flags['fire.hold'] = true;
+  const hall = 'B01.2.og-festsaal';
+  if (!k.interiors.enter(hall, { u: 0.08, v: 0.5, toU: 1, toV: 0.5, pitch: 4 })) throw new Error('could not enter the Festsaal');
+  c.settle(6);
+  k.interiors.fire(hall, 'burning');
+  for (const r of k.interiors.list()) if (r.building === 'KB-B01' && r.storey === 2 && r.roomId !== hall) k.interiors.fire(r.id, 'smoke');
+  for (let i = 0; i < 80; i++) ctx.loop.renderOnce(0.1);
+  { const h = c.npcPos('hanne'), p = ctx.player.position; const from = c.bearing(h.x, h.z, p.x, p.z);
+    console.log('hanne ' + JSON.stringify(h) + ' bearing ' + from);
+    const a = from * Math.PI / 180, dx = Math.sin(a), dz = -Math.cos(a);
+    try { k.npc.setYaw('hanne', from - 18); } catch (e) { console.error('yaw ' + e.message); }
+    c.camera([
+      { f: 0, eye: { x: h.x + dx * 3.0, y: h.y + 1.5, z: h.z + dz * 3.0 }, look: { x: h.x, y: h.y + 1.4, z: h.z }, fov: 30 },
+      { f: 90, eye: { x: h.x + dx * 2.3, y: h.y + 1.48, z: h.z + dz * 2.3 }, look: { x: h.x, y: h.y + 1.42, z: h.z }, fov: 30, ease: 'linear' },
+    ], { avatar: false, freeze: true }); }
+  c.settle(10); c.markers(false);`) },
+    { id: "w-jost-89", frames: 80, pre: 30, wait: 2000, note: "1789: Jost, the kennel boy, at the Zwinger; from below the brim of his cap, the dog houses behind him",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1789")}
+  k.teleport(1170, -1568, 100, 0);
+  try { k.npc.despawn('jost'); } catch {}
+  k.npc.spawn({ npc: 'jost', x: 1177, z: -1571, era: '1789', yaw: 215, look: 'solid' });
+  c.settle(30);
+  { const h = c.npcPos('jost'); const a = 215 * Math.PI / 180; const dx = Math.sin(a), dz = -Math.cos(a);
+    try { k.npc.setYaw('jost', 215 - 22); } catch (e) { console.error('yaw ' + e.message); }
+    c.camera([
+      { f: 0,  eye: { x: h.x + dx * 2.7, y: h.y + 1.0, z: h.z + dz * 2.7 }, look: { x: h.x, y: h.y + 1.28, z: h.z }, fov: 30 },
+      { f: 80, eye: { x: h.x + dx * 2.2, y: h.y + 1.0, z: h.z + dz * 2.2 }, look: { x: h.x, y: h.y + 1.3, z: h.z }, fov: 30, ease: 'linear' },
+    ], { avatar: false, freeze: true }); }
+  ${READY("1789")}`) },
+    { id: "w-zwinger", frames: 190, pre: 20, wait: 2500, note: "28 July 1793: Jost opens the kennel, real hounds run out past the camera",
+      setup: js(`${CLEAN}${V_BEGIN}
+  try { k.story.start('Gast'); } catch {}
+  k.story.goto('k3', 'k3_8'); k.story.flush();
+  ${era("1793-07")}
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 175 }); ctx.state.mutable.flags['fire.hold'] = true;
+  k.teleport(1259.5, -1587, 320, 0);
+  c.settle(90);
+  console.log('hunt ' + JSON.stringify(k.hunt.state()?.mode ?? k.hunt.state()) + ' npcs ' + JSON.stringify(k.npc.list().map((n) => [n.npc, Math.round(n.x), Math.round(n.z), n.visible])));
+  c.state.data = {};
+  c.hook((f, k, ctx) => { if (f === 24) ctx.events.emit('story:cue', { id: 'hunt:release' }); });
+  c.camera([
+    { f: 0,   eye: { x: 1258.2, z: -1586.2, h: 0.8 }, look: { x: 1252.5, z: -1577.5, h: 1.1 }, fov: 44 },
+    { f: 190, eye: { x: 1258.8, z: -1587.2, h: 0.75 }, look: { x: 1253, z: -1578.5, h: 1.1 }, fov: 44, ease: 'linear' },
+  ], { avatar: false, freeze: true });
+  c.markers(false);`) },
+    { id: "w-brecher", frames: 230, pre: 0, wait: 2500, note: "1796, 2x slow motion: the Steinbrecher's Quaderwurf across the frame, the roll under it",
+      setup: js(`${CLEAN}${V_BEGIN}
+  ${era("1796")}${STAFF}
+  k.teleport(1206, -1118, 90, 2);
+  window.__boss = k.combat.spawn('steinbrecher', { boss: true, dist: 14 });
+  c.settle(200);
+  k.combat.freeze(true); c.settle(6);
+  c.speed(1);
+  c.state.data = {};
+  c.hook((f, k, ctx, cap) => { ${tapper}
+    if (f === 4) { k.combat.windup(window.__boss, 'quaderwurf', 0.25); k.combat.freeze(false); }
+    if (f === 78) cap.hold('KeyD', true);
+    if (f === 84) tap('Space');
+    if (f === 130) cap.hold('KeyD', false);
+  });
+  c.camera([
+    { f: 0,   eye: { rel: 'player', fwd: 6.0, up: 1.3, right: 12.5, heading: 90 }, look: { rel: 'player', fwd: 7.5, up: 2.4, heading: 90 }, fov: 50 },
+    { f: 230, eye: { rel: 'player', fwd: 5.0, up: 1.2, right: 11.0, heading: 90 }, look: { rel: 'player', fwd: 7.0, up: 2.4, heading: 90 }, fov: 50, ease: 'linear' },
+  ].map((key) => ({ ...key, eye: c.fix(key.eye), look: c.fix(key.look) })));
+  c.markers(false);`) },
+  ],
+};
+
 // --- The probe: every recipe once, small and short, to find what does not behave as read ----------
 SESSIONS.probe = {
   title: "Probe: every recipe at 640x360, 6 frames each (first thing to run in phase 2)",
   size: [640, 360],
   shots: Object.entries(SESSIONS)
-    .filter(([n]) => !["probe", "usecases", "usecases-foto", "d2", "v2"].includes(n))
+    .filter(([n]) => !["probe", "usecases", "usecases-foto", "d2", "v2", "v3"].includes(n))
     .flatMap(([, s]) => s.shots)
     .map((s) => ({ ...s, type: undefined, frames: Math.min(6, s.frames), pre: Math.min(s.pre ?? 0, 10), wait: Math.min(s.wait ?? 0, 500) })),
 };

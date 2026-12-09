@@ -1,3 +1,111 @@
+# Review: trailer v3 (the action cut with the story in it)
+
+## What changed from v2
+
+- **The open is the setup** (16 s instead of 9): three fact cards in the modern face on quiet hits
+  (the place, the palace, the two dates), and under the dates a new picture: the palace of 1789
+  rising over today's wood from a locked camera, catching fire on the second date, gone. Then the
+  spring, the glint, Laub's first line.
+- **The slip lands as the premise**: Laub introduces himself over the reveal of 1789 (name tag:
+  the voice in the brass compass), tag „Sommer 1789“.
+- **The cards carry story**: the cadence of v2 stays („Ein Schloss. / Eine Nacht. / Ein Feuer.“,
+  now also „Ein Steinbruch.“), each with a second line half a beat later that says what happened
+  (the cost, the flight, the date, the sale). The second line stays on as a tag over the wave.
+- **People**: Jost at the Zwinger, Hanne in the Ehrenhof of 1789 and again in the burning Festsaal
+  (the same framing, four years apart; side by side once more in the last montage).
+- **Six Laub lines instead of four**, each telling something: the premise, who he is, the debts,
+  the hounds left behind, the one thing, the worse thing. One of them („Eins. Nur eins.“) in a
+  one-bar hole in the music, one alone at the stop.
+- **Wave 3 has two halves**: the fire, then the quarry of 1796 with its own card.
+- **The stop has a story image**: the ruin field of 1796 sinks back into today's wood under „Das
+  ist, wenn keiner mehr weiß, wo etwas stand. Dann frisst es der Berg.“ (v2: a still).
+- **The question is asked before the last phrase** and stays under the title.
+- **The Quaderwurf is readable**: side view, real time into 2x slow motion (the film's one speed
+  ramp), the block crosses the frame and lands.
+- **Music**: the same piece; its third quiet phrase is played twice (once more under the second
+  card), the full part runs 21 s. Length 93.5 s (v2: 73.0 s). Everything from the last phrase on
+  is v2's, frame for frame, except the shots inside the montage.
+
+## The story test
+
+What a first-time viewer should know after one viewing, and what tells it:
+
+| | Told at | By |
+| --- | --- | --- |
+| **Place**: a real wood near Homburg, today | 0.5 s, 3.3 s | card „Homburg im Saarland. Heute.“ over the flight; card „Hier stand ein Schloss.“ over the clearing |
+| **History**: a duke's palace, bought 1777, burned on 28 July 1793; the duke fled; the ruin was sold as stone | 6.8 s, 8.7 s; 22.0 s; 34.0 s; 46.0 s; 55.0 s | the two date cards over the palace rising and burning above the wood; cards „Fast 14 Millionen Gulden“, „Februar 1793: Der Herzog flieht“, „28. Juli 1793“, „1796: Stein für Stein verkauft“ |
+| **Premise**: at the spring, time slips; you walk into the palace's last years | 11.3 s, 16.0 s, 18.3 s | Laub: „Das Wasser. Es erinnert sich an etwas.“; the visitor at the trough, the slip; tag „Sommer 1789“ over the palace |
+| **Companion**: Laub, the voice in the brass compass | 11.0 s, 17.3 s, 18.3 s | the glint in the trough; Laub: „Laub, Quirin, königlich bayerischer Geometer. Seit November 1840 verwaltungstechnisch verschollen.“; tag „Quirin Laub · die Stimme in der Bussole“ |
+| **Who you meet** | 26.5 s, 28.0 s, 53.5 s | Jost (tag „Jost · Hundejunge“), Hanne (tag „Hanne · Steinhauerwitwe“) under „Nicht vom Herzog, aber bezahlt.“, Hanne again in the fire |
+| **Stakes**: something can be saved, and only one thing; what did the fire leave? | 52.0 s, 53.4 s, 68.2 s, 82.5 s | the Festsaal with three marked things; Laub: „Eins. Nur eins.“; the question card; the question under the title |
+| **Obstacles**: the court's debts and fears made flesh, the hunt, the forgetting | 29.5 s, 35.6 s, 40.0 s, 49.8 s, 56.5 s, 61.5 s | the Schuldbuch (named in its boss bar); Laub: „Von seinen tausend Hunden hat er keinen mitgenommen.“ and the pack; the Strohmann; the Steinbrecher and Steinfresser; Laub: „Das ist nicht das Feuer. Das ist schlimmer. […] Dann frisst es der Berg.“ |
+
+Not told, on purpose: the endings, what the three things are, who the guide is.
+
+## Measured
+
+- `check --json`: 0 errors. Kept warnings: the lint's notes on the size of the generated files;
+  `line_unread` on the cards' second lines (they hold 1.3 s on the card and then stay on as the
+  tag of the wave for another 2 to 3 s, which the check does not connect) and on the end card (a
+  sampling artefact of the check at 92.7 s; the rendered frames are steady).
+- Two full passes on draft renders (every shot's middle frame, then every shot's first frame, the
+  German and the English words at full size), with fixes after each: the 1777 card ran off the
+  frame in German (smaller size), Jost was retaken from below his cap, Laub's introduction ran
+  into the first card's hit (moved 0.6 s earlier), the question card was under two seconds
+  (now 1.8 s), the cards' second lines came too late (half a beat instead of a whole one).
+  On the final export: nine frames, the poster, the captions and the measurements below.
+- Reading time: fact cards 2.2 s (four words), 2.8 s (four words), 4.0 s and 2.1 s (ten and seven
+  words); the four cards 1.5 s each; the question 1.8 s; name tags 1.3 s for two words.
+- Flashes, measured on the exported file: luminance steps of more than 10 % of full range between
+  two frames: 39 in the film, never more than one opposing pair (one flash) inside any second.
+  Three soft full-frame washes (16.0 s at 55 %, 40.0 s at 30 %, 70.0 s at 25 %), each gone in 0.2 s.
+- Sound (`trailer-de.mp4`): -15.0 LUFS integrated, true peak -2.1 dBTP, no clipping. Half-second
+  profile: the open at -38 to -22 dB RMS with a second of -36 to -39 before the rise; the drive
+  under Laub at -17 to -23; the full part at -16 to -17; the one-bar hole at -25 to -20 (voice and
+  fire); the stop at -17 to -27 (voice and wind only); -38 before the question; -35 before the
+  title; -37 and -44 before the button.
+- Files: 1080p 28.5 MB, 720p 11.0 MB, 93.5 s.
+
+## What a person should listen for (nobody has heard v3)
+
+1. **0.5, 3.3, 6.8, 8.7 s, the fact cards.** A soft low hit on each, the last one a little
+   stronger with a breath of fire. Quiet enough to feel like punctuation, not like trailer hits?
+2. **11.3-14.2 s.** „Das Wasser. Es erinnert sich an etwas.“ over the water, the strings fading.
+   Then a second of near silence before the rise at 14.3 s. Does the silence hold?
+3. **16.0-22.0 s.** The slip's hit and braam, and from 17.3 s Laub's introduction over them
+   (two pieces of one recording, joined at 19.1 s). Is „Laub, Quirin“ clear under the tail of the
+   hit, does the join sound like one breath, and is he finished before the card hit at 22.0 s?
+4. **23.6-30.0 s.** The longest line, over the quiet part of the drive (music 4 dB down). Every
+   word? „Nicht vom Herzog, aber bezahlt.“ should land on Hanne (28.0 s).
+5. **34.0 s, the repeat.** The music jumps back one phrase under the second card's hit (its third
+   quiet phrase plays twice). Does it sound like a repeat or like an edit?
+6. **35.6-38.6 s.** „Von seinen tausend Hunden hat er keinen mitgenommen.“, then the horn from
+   38.0 s into the drop at 40.0 s. Is the last word clear of the horn?
+7. **53.5-55.0 s, the hole.** The music drops out for one bar, fire and Laub: „Eins. Nur eins.“,
+   then the „Ein Steinbruch.“ hit brings it back. Does the drop-out sound meant, and does the music
+   come back in time (it keeps running underneath)?
+8. **58.7 s.** The stone lands: is the impact on the picture?
+9. **61.0-68.2 s, the stop.** The music is cut mid-phrase with a hit and a short sub. Then only
+   wind and Laub for 6.6 s. Is the cut clean, and is it quiet enough behind him?
+10. **68.2-70.0 s.** The question on black, a riser under it: does the riser's crash land on 70.0 s?
+11. **82.0 s:** a click or an unfinished note where the loop ends before the silence?
+    **82.5 s** the title hit, **85.9 s** the button, **87.5 s** the date hit: weight without
+    distortion? (Unchanged from v2, where the owner liked them.)
+
+## Weakest points
+
+- Nobody has watched it at speed or heard it. The cut was made by frame and by measurement.
+- Jost's shot: the game's cap sits as a dark band over his eyes, which reads oddly in a portrait.
+  He is a figure with a name, not a face.
+- The 1777 card is long (ten words in German); it holds 4 s, in a smaller size than the others.
+- The stop is 9 s (v2: 4.5 s). It is the story's heart, but it is long for an action trailer.
+- The question is asked twice (before the last phrase and under the title); one of them could go.
+- Hanne looks different in the two eras (dress, hair); the match rests on framing and the name.
+- No second voice: the game ships none for Hanne, Jost or Soll.
+- The fire wave lost two fight shots to make room for the ballroom; the montage still has them.
+
+---
+
 # Review: trailer v2 (the action cut)
 
 ## What changed from v1

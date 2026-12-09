@@ -1,0 +1,814 @@
+{
+ "version": 3,
+ "fps": 30,
+ "totalFrames": 2805,
+ "duration": 93.5,
+ "shots": [
+  {
+   "id": "c01",
+   "take": "v-flug",
+   "in": 10,
+   "startFrame": 0,
+   "frames": 90,
+   "start": 0.0,
+   "duration": 3.0,
+   "era": "today"
+  },
+  {
+   "id": "c02",
+   "take": "s03",
+   "in": 4,
+   "startFrame": 90,
+   "frames": 105,
+   "start": 3.0,
+   "duration": 3.5,
+   "era": "today"
+  },
+  {
+   "id": "c03",
+   "take": "MIX:geist-open",
+   "in": 0,
+   "startFrame": 195,
+   "frames": 135,
+   "start": 6.5,
+   "duration": 4.5,
+   "era": "today"
+  },
+  {
+   "id": "c04",
+   "take": "w-trog",
+   "in": 10,
+   "startFrame": 330,
+   "frames": 75,
+   "start": 11.0,
+   "duration": 2.5,
+   "era": "today"
+  },
+  {
+   "id": "c05",
+   "take": "s05",
+   "in": 35,
+   "startFrame": 405,
+   "frames": 75,
+   "start": 13.5,
+   "duration": 2.5,
+   "era": "today"
+  },
+  {
+   "id": "c06",
+   "take": "s06",
+   "in": 48,
+   "startFrame": 480,
+   "frames": 60,
+   "start": 16.0,
+   "duration": 2.0,
+   "era": "slip"
+  },
+  {
+   "id": "c07",
+   "take": "s07",
+   "in": 40,
+   "startFrame": 540,
+   "frames": 120,
+   "start": 18.0,
+   "duration": 4.0,
+   "era": "1789"
+  },
+  {
+   "id": "CARD1",
+   "take": "CARD1",
+   "in": 0,
+   "startFrame": 660,
+   "frames": 45,
+   "start": 22.0,
+   "duration": 1.5,
+   "era": ""
+  },
+  {
+   "id": "c08",
+   "take": "s08",
+   "in": 30,
+   "startFrame": 705,
+   "frames": 45,
+   "start": 23.5,
+   "duration": 1.5,
+   "era": "1789"
+  },
+  {
+   "id": "c09",
+   "take": "w-geist-1789",
+   "in": 6,
+   "startFrame": 750,
+   "frames": 45,
+   "start": 25.0,
+   "duration": 1.5,
+   "era": "1789"
+  },
+  {
+   "id": "c10",
+   "take": "w-jost-89",
+   "in": 4,
+   "startFrame": 795,
+   "frames": 45,
+   "start": 26.5,
+   "duration": 1.5,
+   "era": "1789"
+  },
+  {
+   "id": "c11",
+   "take": "w-hanne-89",
+   "in": 0,
+   "startFrame": 840,
+   "frames": 45,
+   "start": 28.0,
+   "duration": 1.5,
+   "era": "1789"
+  },
+  {
+   "id": "c12",
+   "take": "s14",
+   "in": 22,
+   "startFrame": 885,
+   "frames": 45,
+   "start": 29.5,
+   "duration": 1.5,
+   "era": "dusk"
+  },
+  {
+   "id": "c13",
+   "take": "s15a",
+   "in": 6,
+   "startFrame": 930,
+   "frames": 45,
+   "start": 31.0,
+   "duration": 1.5,
+   "era": "dusk"
+  },
+  {
+   "id": "c14",
+   "take": "s16a",
+   "in": 6,
+   "startFrame": 975,
+   "frames": 22,
+   "start": 32.5,
+   "duration": 0.7333,
+   "era": "dusk"
+  },
+  {
+   "id": "c15",
+   "take": "s16b",
+   "in": 16,
+   "startFrame": 997,
+   "frames": 23,
+   "start": 33.2333,
+   "duration": 0.7667,
+   "era": "dusk"
+  },
+  {
+   "id": "CARD2",
+   "take": "CARD2",
+   "in": 0,
+   "startFrame": 1020,
+   "frames": 45,
+   "start": 34.0,
+   "duration": 1.5,
+   "era": ""
+  },
+  {
+   "id": "c16",
+   "take": "w-geist-winter",
+   "in": 6,
+   "startFrame": 1065,
+   "frames": 45,
+   "start": 35.5,
+   "duration": 1.5,
+   "era": "night"
+  },
+  {
+   "id": "c17",
+   "take": "s10",
+   "in": 22,
+   "startFrame": 1110,
+   "frames": 45,
+   "start": 37.0,
+   "duration": 1.5,
+   "era": "night"
+  },
+  {
+   "id": "c18",
+   "take": "s12",
+   "in": 40,
+   "startFrame": 1155,
+   "frames": 45,
+   "start": 38.5,
+   "duration": 1.5,
+   "era": "night"
+  },
+  {
+   "id": "c19",
+   "take": "v-jagd-a",
+   "in": 0,
+   "startFrame": 1200,
+   "frames": 40,
+   "start": 40.0,
+   "duration": 1.3333,
+   "era": "night"
+  },
+  {
+   "id": "c20",
+   "take": "v-jagd-b",
+   "in": 30,
+   "startFrame": 1240,
+   "frames": 35,
+   "start": 41.3333,
+   "duration": 1.1667,
+   "era": "night"
+  },
+  {
+   "id": "c21",
+   "take": "v-pikeur",
+   "in": 62,
+   "startFrame": 1275,
+   "frames": 55,
+   "start": 42.5,
+   "duration": 1.8333,
+   "era": "night"
+  },
+  {
+   "id": "c22",
+   "take": "v-irrlicht",
+   "in": 12,
+   "startFrame": 1330,
+   "frames": 50,
+   "start": 44.3333,
+   "duration": 1.6667,
+   "era": "night"
+  },
+  {
+   "id": "CARD3",
+   "take": "CARD3",
+   "in": 0,
+   "startFrame": 1380,
+   "frames": 45,
+   "start": 46.0,
+   "duration": 1.5,
+   "era": ""
+  },
+  {
+   "id": "c23",
+   "take": "s17",
+   "in": 30,
+   "startFrame": 1425,
+   "frames": 30,
+   "start": 47.5,
+   "duration": 1.0,
+   "era": "fire"
+  },
+  {
+   "id": "c24",
+   "take": "v-einsturz",
+   "in": 100,
+   "startFrame": 1455,
+   "frames": 38,
+   "start": 48.5,
+   "duration": 1.2667,
+   "era": "fire"
+  },
+  {
+   "id": "c25",
+   "take": "v-strohmann",
+   "in": 2,
+   "startFrame": 1493,
+   "frames": 37,
+   "start": 49.7667,
+   "duration": 1.2333,
+   "era": "fire"
+  },
+  {
+   "id": "c26",
+   "take": "v-flucht",
+   "in": 0,
+   "startFrame": 1530,
+   "frames": 30,
+   "start": 51.0,
+   "duration": 1.0,
+   "era": "fire"
+  },
+  {
+   "id": "c27",
+   "take": "uc-waehlen",
+   "in": 40,
+   "startFrame": 1560,
+   "frames": 45,
+   "start": 52.0,
+   "duration": 1.5,
+   "era": "fire"
+  },
+  {
+   "id": "c28",
+   "take": "w-hanne-93",
+   "in": 30,
+   "startFrame": 1605,
+   "frames": 45,
+   "start": 53.5,
+   "duration": 1.5,
+   "era": "fire"
+  },
+  {
+   "id": "CARD4",
+   "take": "CARD4",
+   "in": 0,
+   "startFrame": 1650,
+   "frames": 45,
+   "start": 55.0,
+   "duration": 1.5,
+   "era": ""
+  },
+  {
+   "id": "c29",
+   "take": "w-brecher",
+   "in": 0,
+   "startFrame": 1695,
+   "frames": 70,
+   "start": 56.5,
+   "duration": 2.3333,
+   "era": "1796",
+   "options": {
+    "list": [
+     40,
+     123
+    ]
+   }
+  },
+  {
+   "id": "c30",
+   "take": "v-stein",
+   "in": 14,
+   "startFrame": 1765,
+   "frames": 35,
+   "start": 58.8333,
+   "duration": 1.1667,
+   "era": "1796"
+  },
+  {
+   "id": "c31",
+   "take": "v-wirbel",
+   "in": 46,
+   "startFrame": 1800,
+   "frames": 30,
+   "start": 60.0,
+   "duration": 1.0,
+   "era": "1796"
+  },
+  {
+   "id": "c32",
+   "take": "MIX:stop",
+   "in": 0,
+   "startFrame": 1830,
+   "frames": 216,
+   "start": 61.0,
+   "duration": 7.2,
+   "era": "1796"
+  },
+  {
+   "id": "CARDQ",
+   "take": "CARDQ",
+   "in": 0,
+   "startFrame": 2046,
+   "frames": 54,
+   "start": 68.2,
+   "duration": 1.8,
+   "era": ""
+  },
+  {
+   "id": "c33",
+   "take": "v-strohmann",
+   "in": 24,
+   "startFrame": 2100,
+   "frames": 15,
+   "start": 70.0,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c34",
+   "take": "s16b",
+   "in": 20,
+   "startFrame": 2115,
+   "frames": 15,
+   "start": 70.5,
+   "duration": 0.5,
+   "era": "dusk"
+  },
+  {
+   "id": "c35",
+   "take": "v-pikeur",
+   "in": 92,
+   "startFrame": 2130,
+   "frames": 15,
+   "start": 71.0,
+   "duration": 0.5,
+   "era": "night"
+  },
+  {
+   "id": "c36",
+   "take": "w-brecher",
+   "in": 0,
+   "startFrame": 2145,
+   "frames": 15,
+   "start": 71.5,
+   "duration": 0.5,
+   "era": "1796",
+   "options": {
+    "list": [
+     92,
+     120
+    ]
+   }
+  },
+  {
+   "id": "c37",
+   "take": "w-hanne-89",
+   "in": 14,
+   "startFrame": 2160,
+   "frames": 15,
+   "start": 72.0,
+   "duration": 0.5,
+   "era": "1789"
+  },
+  {
+   "id": "c38",
+   "take": "w-hanne-93",
+   "in": 50,
+   "startFrame": 2175,
+   "frames": 15,
+   "start": 72.5,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c39",
+   "take": "v-irrlicht",
+   "in": 22,
+   "startFrame": 2190,
+   "frames": 11,
+   "start": 73.0,
+   "duration": 0.3667,
+   "era": "night"
+  },
+  {
+   "id": "c40",
+   "take": "s22a",
+   "in": 16,
+   "startFrame": 2201,
+   "frames": 11,
+   "start": 73.3667,
+   "duration": 0.3667,
+   "era": "1796"
+  },
+  {
+   "id": "c41",
+   "take": "v-orbit",
+   "in": 10,
+   "startFrame": 2212,
+   "frames": 11,
+   "start": 73.7333,
+   "duration": 0.3667,
+   "era": "dusk"
+  },
+  {
+   "id": "c42",
+   "take": "v-einsturz",
+   "in": 122,
+   "startFrame": 2223,
+   "frames": 12,
+   "start": 74.1,
+   "duration": 0.4,
+   "era": "fire"
+  },
+  {
+   "id": "c43",
+   "take": "v-nebel",
+   "in": 52,
+   "startFrame": 2235,
+   "frames": 11,
+   "start": 74.5,
+   "duration": 0.3667,
+   "era": "dusk"
+  },
+  {
+   "id": "c44",
+   "take": "s19",
+   "in": 70,
+   "startFrame": 2246,
+   "frames": 11,
+   "start": 74.8667,
+   "duration": 0.3667,
+   "era": "fire"
+  },
+  {
+   "id": "c45",
+   "take": "v-wirbel",
+   "in": 60,
+   "startFrame": 2257,
+   "frames": 11,
+   "start": 75.2333,
+   "duration": 0.3667,
+   "era": "1796"
+  },
+  {
+   "id": "c46",
+   "take": "s12",
+   "in": 70,
+   "startFrame": 2268,
+   "frames": 12,
+   "start": 75.6,
+   "duration": 0.4,
+   "era": "night"
+  },
+  {
+   "id": "c47",
+   "take": "s15a",
+   "in": 22,
+   "startFrame": 2280,
+   "frames": 9,
+   "start": 76.0,
+   "duration": 0.3,
+   "era": "dusk"
+  },
+  {
+   "id": "c48",
+   "take": "v-stein",
+   "in": 30,
+   "startFrame": 2289,
+   "frames": 9,
+   "start": 76.3,
+   "duration": 0.3,
+   "era": "1796"
+  },
+  {
+   "id": "c49",
+   "take": "v-flucht",
+   "in": 8,
+   "startFrame": 2298,
+   "frames": 9,
+   "start": 76.6,
+   "duration": 0.3,
+   "era": "fire"
+  },
+  {
+   "id": "c50",
+   "take": "v-lunge",
+   "in": 56,
+   "startFrame": 2307,
+   "frames": 9,
+   "start": 76.9,
+   "duration": 0.3,
+   "era": "night"
+  },
+  {
+   "id": "c51",
+   "take": "v-strohmann",
+   "in": 44,
+   "startFrame": 2316,
+   "frames": 9,
+   "start": 77.2,
+   "duration": 0.3,
+   "era": "fire"
+  },
+  {
+   "id": "c52",
+   "take": "s16a",
+   "in": 12,
+   "startFrame": 2325,
+   "frames": 9,
+   "start": 77.5,
+   "duration": 0.3,
+   "era": "dusk"
+  },
+  {
+   "id": "c53",
+   "take": "v-pikeur",
+   "in": 106,
+   "startFrame": 2334,
+   "frames": 9,
+   "start": 77.8,
+   "duration": 0.3,
+   "era": "night"
+  },
+  {
+   "id": "c54",
+   "take": "s17",
+   "in": 70,
+   "startFrame": 2343,
+   "frames": 9,
+   "start": 78.1,
+   "duration": 0.3,
+   "era": "fire"
+  },
+  {
+   "id": "c55",
+   "take": "v-brecher",
+   "in": 26,
+   "startFrame": 2352,
+   "frames": 9,
+   "start": 78.4,
+   "duration": 0.3,
+   "era": "1796"
+  },
+  {
+   "id": "c56",
+   "take": "v-jagd-a",
+   "in": 12,
+   "startFrame": 2361,
+   "frames": 9,
+   "start": 78.7,
+   "duration": 0.3,
+   "era": "night"
+  },
+  {
+   "id": "c57",
+   "take": "w-geist-1789",
+   "in": 20,
+   "startFrame": 2370,
+   "frames": 11,
+   "start": 79.0,
+   "duration": 0.3667,
+   "era": "1789"
+  },
+  {
+   "id": "c58",
+   "take": "w-geist-winter",
+   "in": 20,
+   "startFrame": 2381,
+   "frames": 11,
+   "start": 79.3667,
+   "duration": 0.3667,
+   "era": "night"
+  },
+  {
+   "id": "c59",
+   "take": "w-geist-feuer",
+   "in": 20,
+   "startFrame": 2392,
+   "frames": 11,
+   "start": 79.7333,
+   "duration": 0.3667,
+   "era": "fire"
+  },
+  {
+   "id": "c60",
+   "take": "w-geist-1796",
+   "in": 20,
+   "startFrame": 2403,
+   "frames": 12,
+   "start": 80.1,
+   "duration": 0.4,
+   "era": "1796"
+  },
+  {
+   "id": "c61",
+   "take": "v-einsturz",
+   "in": 134,
+   "startFrame": 2415,
+   "frames": 15,
+   "start": 80.5,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c62",
+   "take": "uc-waehlen",
+   "in": 100,
+   "startFrame": 2430,
+   "frames": 15,
+   "start": 81.0,
+   "duration": 0.5,
+   "era": "fire"
+  },
+  {
+   "id": "c63",
+   "take": "s06",
+   "in": 56,
+   "startFrame": 2445,
+   "frames": 15,
+   "start": 81.5,
+   "duration": 0.5,
+   "era": "slip"
+  },
+  {
+   "id": "c64",
+   "take": "v-lunge",
+   "in": 78,
+   "startFrame": 2577,
+   "frames": 32,
+   "start": 85.9,
+   "duration": 1.0667,
+   "era": "night"
+  }
+ ],
+ "voice": [
+  {
+   "file": "laub-wasser",
+   "start": 11.3,
+   "cues": [
+    {
+     "start": 11.3,
+     "end": 14.25,
+     "de": "Das Wasser. Es erinnert sich an etwas.",
+     "en": "The water. It remembers something."
+    }
+   ]
+  },
+  {
+   "file": "laub-geometer-a",
+   "start": 17.3,
+   "cues": [
+    {
+     "start": 17.3,
+     "end": 19.05,
+     "de": "Laub, Quirin, königlich bayerischer Geometer.",
+     "en": "Laub, Quirin. Royal Bavarian surveyor."
+    }
+   ]
+  },
+  {
+   "file": "laub-geometer-b",
+   "start": 19.15,
+   "cues": [
+    {
+     "start": 19.15,
+     "end": 21.9,
+     "de": "Seit November 1840 verwaltungstechnisch verschollen.",
+     "en": "Administratively missing since November 1840."
+    }
+   ]
+  },
+  {
+   "file": "laub-hof",
+   "start": 23.6,
+   "cues": [
+    {
+     "start": 23.6,
+     "end": 27.75,
+     "de": "Der Hof auf seiner Höhe. Genießen Sie die Aussicht, sie ist bezahlt.",
+     "en": "The court at its height. Enjoy the view: it has been paid for."
+    },
+    {
+     "start": 28.05,
+     "end": 30.0,
+     "de": "Nicht vom Herzog, aber bezahlt.",
+     "en": "Not by the duke. But paid for."
+    }
+   ]
+  },
+  {
+   "file": "laub-hunde",
+   "start": 35.6,
+   "cues": [
+    {
+     "start": 35.6,
+     "end": 38.65,
+     "de": "Von seinen tausend Hunden hat er keinen mitgenommen.",
+     "en": "Of his thousand hounds he took not one with him."
+    }
+   ]
+  },
+  {
+   "file": "laub-eins",
+   "start": 53.4,
+   "cues": [
+    {
+     "start": 53.4,
+     "end": 55.0,
+     "de": "Eins. Nur eins.",
+     "en": "One. Only one."
+    }
+   ]
+  },
+  {
+   "file": "laub-steinfrass",
+   "start": 61.5,
+   "cues": [
+    {
+     "start": 61.5,
+     "end": 64.05,
+     "de": "Das ist nicht das Feuer. Das ist schlimmer.",
+     "en": "That is not the fire. That is worse."
+    },
+    {
+     "start": 64.25,
+     "end": 66.5,
+     "de": "Das ist, wenn keiner mehr weiß, wo etwas stand.",
+     "en": "That is when nobody knows any more where a thing stood."
+    },
+    {
+     "start": 66.8,
+     "end": 68.2,
+     "de": "Dann frisst es der Berg.",
+     "en": "Then the hill eats it."
+    }
+   ]
+  }
+ ]
+}
