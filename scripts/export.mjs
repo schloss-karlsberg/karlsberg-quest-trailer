@@ -47,7 +47,7 @@ function cues() {
 }
 const SOUNDS = [
   { start: 13.2, end: 14.15, de: "[Rauschen, ein tiefer Schlag]", en: "[a rush, a deep hit]" },
-  { start: 32.05, end: 33.4, de: "[Jagdhorn]", en: "[hunting horn]" },
+  { attach: "sub05", de: "[Jagdhorn]", en: "[hunting horn]" },
   { start: 34.7, end: 37.2, de: "[Hunde bellen, Orchester setzt ein]", en: "[hounds baying, the orchestra comes in]" },
   { start: 45.4, end: 48.0, de: "[Feuer brüllt]", en: "[fire roaring]" },
   { start: 64.0, end: 66.5, de: "[Schlag, dann Stille; Wasser plätschert]", en: "[a hit, then silence; water trickling]" },
@@ -62,8 +62,8 @@ function vtt(lang) {
   const en = JSON.parse(readFileSync(join(ROOT, "variables/en.json"), "utf8"));
   const text = lang === "de" ? de : en;
   const all = [
-    ...cues().map((c) => ({ ...c, text: `<v Laub>${text[c.id]}` })),
-    ...SOUNDS.map((s) => ({ start: s.start, end: s.end, text: s[lang] })),
+    ...cues().map((c) => ({ ...c, text: `<v Laub>${text[c.id]}` + SOUNDS.filter((s) => s.attach === c.id).map((s) => `\n${s[lang]}`).join("") })),
+    ...SOUNDS.filter((s) => !s.attach).map((s) => ({ start: s.start, end: s.end, text: s[lang] })),
   ].sort((a, b) => a.start - b.start);
   // a sound cue never sits on top of a spoken one
   const out = [];
@@ -99,7 +99,7 @@ if (want("trailer")) {
       const j = JSON.parse(sh("sh", ["-c", `ffmpeg -nostdin -hide_banner -i "${src}" -af loudnorm=I=-15:TP=-1:LRA=14:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p'`]));
       gain = Math.max(-6, Math.min(6, -15 - parseFloat(j.input_i)));
     } catch {}
-    ff(["-i", src, "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-g", "60",
+    ff(["-i", src, "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-maxrate", "5500k", "-bufsize", "11M", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-g", "60",
       "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
       "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.841:attack=3:release=60:level=false`, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", join(OUT, `trailer-${v.id}.mp4`)]);
     console.log(`trailer-${v.id}.mp4 ${kb(join(OUT, `trailer-${v.id}.mp4`))} kB, gain ${gain.toFixed(2)} dB`);
@@ -125,28 +125,35 @@ if (want("poster")) {
 }
 
 if (want("loop")) {
-  const dir = join(ROOT, "footage/frames/loop");
-  if (existsSync(dir)) {
+  // Two loops from the same locked-off camera: the February night (hero-loop-*) and the fire
+  // night (hero-fire-*). The last X frames dissolve into the first X, so the loop closes; the
+  // lower third is darkened for the page's headline (a gradient, nothing is painted in).
+  const X = 60;
+  const shade = join(ROOT, "tmp/hero-shade.png");
+  mkdirSync(join(ROOT, "tmp"), { recursive: true });
+  ff(["-f", "lavfi", "-i", "color=black:s=1920x1080,format=rgba,geq=r=0:g=0:b=0:a='255*0.55*clip((Y/H-0.5)/0.5,0,1)*(0.65+0.35*clip(1-X/W,0,1))'", "-frames:v", "1", shade]);
+  for (const [take, name] of [["loop", "hero-loop"], ["loopfire", "hero-fire"]]) {
+    const dir = join(ROOT, "footage/frames", take);
+    if (!existsSync(dir)) continue;
     const n = readdirSync(dir).filter((f) => /^\d{5}\.jpg$/.test(f)).length;
-    const X = 60; // crossfade frames: the last X frames dissolve into the first X, so the loop closes
-    const L = n - X; // loop length in frames
-    const inp = ["-framerate", "30", "-start_number", "0", "-i", join(dir, "%05d.jpg")];
-    // out[i] = in[i + X] for i < L - X; then in[L + j] fading into in[j] for the last X frames,
-    // so the frame after the last one is in[X] = out[0]
-    const graph = `[0:v]split=3[a][b][c];[a]trim=start_frame=${X}:end_frame=${L},setpts=PTS-STARTPTS[body];[b]trim=start_frame=${L}:end_frame=${n},setpts=PTS-STARTPTS[tail];[c]trim=start_frame=0:end_frame=${X},setpts=PTS-STARTPTS[head];[tail][head]blend=all_expr='A*(1-(N+1)/${X + 1})+B*((N+1)/${X + 1})'[x];[body][x]concat=n=2:v=1,format=yuv420p`;
-    const sizes = [["1080", "1920:1080", "24", "30", "5500k"], ["720", "1280:720", "25", "32", "2300k"]];
-    for (const [name, scale, crf, vcrf, cap] of sizes) {
-      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libx264", "-preset", "veryslow", "-crf", crf, "-maxrate", cap, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-g", "60", "-an", "-movflags", "+faststart", join(OUT, `hero-loop-${name}.mp4`)]);
-      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", vcrf, "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-pix_fmt", "yuv420p", "-an", join(OUT, `hero-loop-${name}.webm`)]);
+    const L = n - X;
+    const inp = ["-framerate", "30", "-start_number", "0", "-i", join(dir, "%05d.jpg"), "-i", shade];
+    const graph = `[0:v]split=3[a][b][c];[a]trim=start_frame=${X}:end_frame=${L},setpts=PTS-STARTPTS[body];[b]trim=start_frame=${L}:end_frame=${n},setpts=PTS-STARTPTS[tail];[c]trim=start_frame=0:end_frame=${X},setpts=PTS-STARTPTS[head];[tail][head]blend=all_expr='A*(1-(N+1)/${X + 1})+B*((N+1)/${X + 1})'[x];[body][x]concat=n=2:v=1[cat];[cat][1:v]overlay=0:0,format=yuv420p`;
+    for (const [res, scale, crf, vcrf, cap] of [["1080", "1920:1080", "25", "33", "5000k"], ["720", "1280:720", "26", "34", "2000k"]]) {
+      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libx264", "-preset", "veryslow", "-crf", crf, "-maxrate", cap, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-g", "60", "-an", "-movflags", "+faststart", join(OUT, `${name}-${res}.mp4`)]);
+      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", vcrf, "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-pix_fmt", "yuv420p", "-an", join(OUT, `${name}-${res}.webm`)]);
+      console.log(`${name}-${res}: mp4 ${kb(join(OUT, `${name}-${res}.mp4`))} kB, webm ${kb(join(OUT, `${name}-${res}.webm`))} kB`);
     }
-    // H1: the first frame of the encoded 1080p loop, pixel for pixel what the video shows first
-    ff(["-i", join(OUT, "hero-loop-1080.mp4"), "-frames:v", "1", join(OUT, "hero-poster-1080.png")]);
-    ff(["-i", join(OUT, "hero-poster-1080.png"), "-q:v", "2", join(OUT, "hero-poster-1080.jpg")]);
-    sh("cwebp", ["-quiet", "-q", "86", join(OUT, "hero-poster-1080.png"), "-o", join(OUT, "hero-poster-1080.webp")]);
-    ff(["-i", join(OUT, "hero-poster-1080.png"), "-frames:v", "1", "-c:v", "libsvtav1", "-crf", "28", "-preset", "6", join(OUT, "hero-poster-1080.avif")]);
-    // H2: the central 4:5 of the same frame, darker towards the bottom is the page's job
-    ff(["-i", join(OUT, "hero-poster-1080.png"), "-vf", "crop=864:1080:(iw-864)*0.61:0,scale=1080:1350:flags=lanczos", "-q:v", "2", join(OUT, "hero-poster-portrait.jpg")]);
+    // the poster is the first frame of the encoded 1080p loop: what the video shows first
+    const poster = name === "hero-loop" ? "hero-poster" : "hero-fire-poster";
+    ff(["-i", join(OUT, `${name}-1080.mp4`), "-frames:v", "1", join(OUT, `${poster}-1080.png`)]);
+    ff(["-i", join(OUT, `${poster}-1080.png`), "-q:v", "2", join(OUT, `${poster}-1080.jpg`)]);
+    sh("cwebp", ["-quiet", "-q", "86", join(OUT, `${poster}-1080.png`), "-o", join(OUT, `${poster}-1080.webp`)]);
+    ff(["-i", join(OUT, `${poster}-1080.png`), "-frames:v", "1", "-c:v", "libsvtav1", "-crf", "28", "-preset", "6", join(OUT, `${poster}-1080.avif`)]);
   }
+  // H2: the 4:5 portrait of the hero framing, from the 2560 x 1440 still of the same camera
+  const h1 = join(ROOT, "footage/frames/h1-hero-1440/00000.png");
+  if (existsSync(h1)) ff(["-i", h1, "-vf", "crop=1152:1440:(iw-1152)*0.72:0,scale=1080:1350:flags=lanczos", "-q:v", "2", join(OUT, "hero-poster-portrait.jpg")]);
 }
 
 if (want("stills")) {
@@ -168,7 +175,7 @@ if (want("stills")) {
         ff(["-i", src, "-vf", `scale=${w}:-2:flags=lanczos`, "-frames:v", "1", "-c:v", "libsvtav1", "-crf", "30", "-preset", "6", `${base}.avif`]);
         files[w] = { jpg: `stills/${basename(base)}.jpg`, webp: `stills/${basename(base)}.webp`, avif: `stills/${basename(base)}.avif` };
       }
-      list.push({ file: files.master, slot: s.slot, shows: s.shows, where: s.where, focus: s.focus ?? [0.5, 0.5], alt: s.alt, sizes: files });
+      list.push({ file: files.master, slot: s.slot, shows: s.shows, where: s.where, focus: s.focus ?? [0.5, 0.5], alt: s.alt, palace: !!s.palace, attribution: s.palace ? "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE" : undefined, sizes: files });
     }
     writeFileSync(join(OUT, "stills.json"), JSON.stringify(list, null, 1));
     console.log(`${list.length} stills`);
@@ -184,7 +191,11 @@ if (want("manifest")) {
     "hero-loop-1080.mp4": ["Hero loop, silent, seamless", null], "hero-loop-720.mp4": ["Hero loop, silent, seamless", null],
     "hero-loop-1080.webm": ["Hero loop, VP9", null], "hero-loop-720.webm": ["Hero loop, VP9", null],
     "hero-poster-1080.jpg": ["H1: the hero loop's first frame", null], "hero-poster-1080.png": ["H1, lossless", null],
-    "hero-poster-portrait.jpg": ["H2: 4:5 crop of H1", null], "stills.json": ["The stills with slot, focus and alt texts", "de, en"],
+    "hero-poster-portrait.jpg": ["H2: 4:5 portrait of the hero framing (from the 2560 x 1440 still, without the loop's lower-third shade)", null],
+    "hero-fire-1080.mp4": ["Alternative hero loop: the same camera on the night of the fire", null], "hero-fire-720.mp4": ["Alternative hero loop (fire)", null],
+    "hero-fire-1080.webm": ["Alternative hero loop (fire), VP9", null], "hero-fire-720.webm": ["Alternative hero loop (fire), VP9", null],
+    "hero-fire-poster-1080.jpg": ["First frame of the fire loop", null], "hero-fire-poster-1080.png": ["First frame of the fire loop, lossless", null],
+    "stills.json": ["The stills with slot, focus and alt texts", "de, en"],
   };
   const files = [];
   for (const f of readdirSync(OUT).sort()) {
@@ -208,6 +219,13 @@ if (want("manifest")) {
     note: STATUS === "final" ? undefined : "ANIMATIC: placeholder cards instead of game footage. Timings, titles, captions and sound are those of the cut; every picture will be replaced. Do not publish.",
     generated: new Date().toISOString().slice(0, 10),
     game: "https://schloss-karlsberg.github.io/karlsberg-quest/",
+    attribution: {
+      required: "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+      required_en: "Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+      licence: "https://creativecommons.org/licenses/by-sa/2.0/de/",
+      applies_to: "the trailers, both hero loops and their posters, and every still that shows the palace (palace: true in stills.json)",
+      also: "Terrain: © GeoBasis-DE/LVGL-SL (2026), dl-de/by-2-0, data processed. Paths, water, places: © OpenStreetMap contributors, ODbL 1.0. Music: “The Leviathan” by Eldritch Grim, CC0. See CREDITS.md.",
+    },
     stills,
     files,
   }, null, 1));

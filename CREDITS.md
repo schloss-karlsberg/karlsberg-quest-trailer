@@ -7,7 +7,8 @@ voice or music generation model, and nothing was sent to an outside service.
 
 **Karlsberg Quest**, https://schloss-karlsberg.github.io/karlsberg-quest/ (source: the
 `schloss-karlsberg/karlsberg-quest` repository). Code and the project's own content: MIT.
-All moving pictures and stills are captured from the game (phase 2; phase 1 shows placeholders).
+All moving pictures and stills are captured from a production build of the game
+(`origin/main` 583258fa, after v0.15.2) on its highest graphics tier.
 What the footage shows carries the game's own credits (its `README.md`, „Lizenzen & Quellen“ in
 the game, `public/assets/LICENSES.json`):
 
@@ -19,16 +20,22 @@ the game, `public/assets/LICENSES.json`):
 | Palace reconstruction of 1789 (a hypothesis) | „Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de“ | CC BY-SA 2.0 DE |
 | 3D models and textures | Poly Haven, poly.pizza (Kenney, Quaternius and others); own models | CC0 1.0 |
 
-The palace model is CC BY-SA 2.0 DE, so wherever the trailer, the loop or a still with the palace
-is published, the attribution line above and the licence belong next to it (the landing page's
-credits are the natural place).
+**The line that must accompany the trailer, both hero loops, their posters and every still that
+shows the palace** (`"palace": true` in `export/stills.json`; also in `export/manifest.json`):
+
+> Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE
+>
+> Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de ·
+> [CC BY-SA 2.0 DE](https://creativecommons.org/licenses/by-sa/2.0/de/)
+
+The palace model is CC BY-SA 2.0 DE, not MIT. The trailer carries the line on its end card.
 
 ## Voice
 
 Quirin Laub, the talking brass compass: the game's own shipped recordings from `public/voice/`,
 synthetic (MOSS-TTS-v1.5, OpenMOSS, Apache-2.0 model; no real person), output **CC0 1.0** per the
-game's `LICENSES.json`. Used: `laub.t.quelle`, `laub.t.1789`, `laub.k2.augen`, `laub.k1.dunkel`
-(one sentence of it), `laub.k3.hinauf`, `laub.k4.steinfrass`. Processing: the game's own "brass
+game's `LICENSES.json`. Used (five lines, all still spoken in the game): `laub.t.quelle`,
+`laub.t.1789`, `laub.k1.dunkel` (its first three sentences), `laub.k3.hinauf`, `laub.k4.steinfrass`. Processing: the game's own "brass
 ring" filter chain (after `RING_CHAIN.clip` in `src/systems/story/dialogue/voice.ts`) and loudness
 matching, in `scripts/prep-audio.sh`.
 
@@ -58,14 +65,20 @@ loudness-matched in `scripts/prep-audio.sh`.
 | `assets/audio/sfx/riser-drop.wav` | rise into the drop | “rise-crash.wav” | soneproject | CC0 1.0 | https://freesound.org/people/soneproject/sounds/334522 |
 | `assets/audio/sfx/hit-drop.wav` | hit on the drop | “Low impact.wav” | AudioPapkin | CC0 1.0 | https://freesound.org/people/AudioPapkin/sounds/430978 |
 | `assets/audio/sfx/hit-final.wav` | under the music's final hit | “whoosh+boom.wav” | Capashen | CC0 1.0 | https://freesound.org/people/Capashen/sounds/118934 |
-| `assets/audio/sfx/hounds-pack.wav` | the pack in the chase | “sled dogs 2 packs barking howling in distance with building slapback echo.flac” | kyles | CC0 1.0 | https://freesound.org/people/kyles/sounds/450177 |
 | `assets/audio/sfx/hound-growl.wav` | the sniffing hound | “Animal Dog Growl 01.wav” | abhisheky948 | CC0 1.0 | https://freesound.org/people/abhisheky948/sounds/625500 |
-| `assets/audio/sfx/horn.wav` | the Pikeur's horn (placeholder for the game's own horn) | “hunting-horn-bass.wav” | nanoPlink | CC0 1.0 | https://freesound.org/people/nanoPlink/sounds/148645 |
 | `assets/audio/sfx/steps-snow.wav` | steps in snow | “footsteps snow -20 degrees C.aif” | Snstro | CC0 1.0 | https://freesound.org/people/Snstro/sounds/614052 |
 | `assets/audio/sfx/swing-1.wav` | staff swings | “Fast Sword Swing Sound” | qubodup | CC0 1.0 | https://freesound.org/people/qubodup/sounds/60004 |
 | `assets/audio/sfx/swing-2.wav` | staff swing | “FX - Swoosh - normal (for swords, sticks, punches, etc)” | bolkmar | CC0 1.0 | https://freesound.org/people/bolkmar/sounds/451127 |
 | `assets/audio/sfx/stone-1.wav` | Steinfresser | “Stone Crumble 2” | Kastenfrosch | CC0 1.0 | https://freesound.org/people/Kastenfrosch/sounds/521956 |
 | `assets/audio/sfx/stone-2.wav` | Steinfresser | “Stone Crumble” | Kastenfrosch | CC0 1.0 | https://freesound.org/people/Kastenfrosch/sounds/521955 |
+
+## The game's own sounds
+
+`assets/audio/sfx/game-horn.wav`, `game-hounds.wav`, `game-shift.wav`, `game-collapse.wav`: the
+game synthesises its sound at runtime (Web Audio, no files). These were recorded from its audio
+output in one real-time session (`scripts/capture/record-audio.mjs`; sources in
+`assets/audio/game-src/`): the Pikeur's horn („Anblasen“, one long tone), the baying pack, the
+era-shift sweep and a collapse in the fire. MIT, like the game's code.
 
 ## Fonts
 

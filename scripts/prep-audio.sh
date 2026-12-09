@@ -38,8 +38,7 @@ voice() { # id out [start dur]
 }
 voice laub.t.quelle      laub-quelle
 voice laub.t.1789        laub-1789
-voice laub.k2.augen      laub-licht-aus      # recorded text: "Nicht bewegen. Licht aus. Die sehen das Licht, nicht Sie."
-voice laub.k1.dunkel     laub-jetzt-laufen-sie 2.50 1.06   # only "Jetzt laufen sie."
+voice laub.k1.dunkel     laub-dunkel 0 3.56   # "Die Lichter sind aus. Hören Sie das? Jetzt laufen sie." (the line goes on)
 voice laub.k3.hinauf     laub-hinauf
 voice laub.k4.steinfrass laub-steinfrass
 
@@ -60,13 +59,20 @@ sfx massive-hit.mp3      hit-slip.wav        0    5.0  "$(norm -18),afade=t=out:
 sfx rise-crash.mp3       riser-drop.wav      0    4.6  "$(norm -22),afade=t=out:st=4.0:d=0.6" # crash 3.95 s in
 sfx low-impact.mp3       hit-drop.wav        0    4.5  "$(norm -18),afade=t=out:st=3:d=1.5" # peak 0.85 s in
 sfx whoosh-boom.mp3      hit-final.wav       0    4.0  "$(norm -20)"                      # peak 0.95 s in
-sfx dog-pack-distant.mp3 hounds-pack.wav     3    7.0  "$(norm -24),afade=t=in:d=0.5,afade=t=out:st=5.5:d=1.5"
 sfx dog-growl.mp3        hound-growl.wav     0    2.3  "$(norm -22)"
-sfx hunt-horn-bass.mp3   horn.wav            0    1.75 "$(norm -20),afade=t=out:st=1.45:d=0.3"
 sfx steps-snow.mp3       steps-snow.wav      1.5  5.0  "$(norm -28),afade=t=in:d=0.2,afade=t=out:st=4.3:d=0.7"
 sfx sword-swing.mp3      swing-1.wav         0    0.38 "$(norm -22)"
 sfx swoosh.mp3           swing-2.wav         0    1.2  "$(norm -22)"
 sfx stone-crumble-2.mp3  stone-1.wav         0    3.0  "$(norm -20)"                      # peak 2.0 s in
 sfx stone-crumble-1.mp3  stone-2.wav         0    3.0  "$(norm -22)"
+
+# --- The game's own synthesised sounds, recorded in real time from its audio output ------------
+# (scripts/capture/record-audio.mjs; the game ships no sound files). MIT, like the game's code.
+GAME=assets/audio/game-src
+game() { ff -ss "$3" -t "$4" -i "$GAME/$1" -af "$5,aresample=48000" -ac 2 "$OUT/sfx/$2"; }
+game horn-search.webm  game-horn.wav    0.75 2.9  "$(norm -18),afade=t=in:d=0.05,afade=t=out:st=2.5:d=0.4"
+game hounds-chase.webm game-hounds.wav  0    4.8  "$(norm -22),afade=t=in:d=0.1,afade=t=out:st=4.0:d=0.8"
+game shift.webm        game-shift.wav   1.2  3.6  "$(norm -22),afade=t=in:d=0.3,afade=t=out:st=3.0:d=0.6"
+game amb-fire.webm     game-collapse.wav 4.7 2.2  "$(norm -20),afade=t=in:d=0.05,afade=t=out:st=1.6:d=0.6"
 
 ls -la "$OUT/music" "$OUT/voice" "$OUT/sfx" | awk '{print $5, $9}'

@@ -42,46 +42,48 @@ MOTION:  type enters once and then stands dead still: stamp = tick scaleY 0→1 
          before bar 13), the fire (an orange flash, 0.24 s), the hit (black, then the spring
          rises out of it in 1.3 s).
 SHOTS:   frames · picture · words on screen · sound → hand-off          (HUD off unless noted)
-  s01   0-80     the tour group walking away through gold beech wood, far, from behind
+  s01   0-80     the tour group far ahead in gold beech wood, from behind
                  · stamp „Karlsberg bei Homburg · heute“ 0.5-5.0 s · forest air, the music's quiet intro → cut
   s02   80-160   backs and rucksacks, 8 m, slightly above → cut
-  s03   160-240  sandstone blocks on the plateau, the visitor walks in · „Hier stand ein Schloss.“
-                 5.4-7.95 s · Laub from 6.6 s: „Hören Sie das? Nein, natürlich nicht.“ → cut
-  s04   240-320  the ghost of the palace over the clearing (the game's Konfidenzansicht), crane down → cut
-  s05   320-400  the spring: push in to the trough, the visitor crouches · Laub: „Das Wasser. Es
+  s03   160-240  the clearing where the palace stood, the visitor walks through · „Hier stand ein
+                 Schloss.“ 5.4-7.95 s · Laub from 6.6 s: „Hören Sie das? Nein, natürlich nicht.“ → cut
+  s04   240-320  the plan of the palace drawn over the forest (the game's Konfidenzansicht), crane down → cut
+  s05   320-400  the spring: push in to the trough, the compass glints · Laub: „Das Wasser. Es
                  erinnert sich an etwas.“ · stream, riser → THE SLIP (flash, hit, bars close)
-  s06   400-480  the time slip: the wood turns into points, the hill opens, the palace rises
-                 · Laub from 14.2 s: „Nicht fort. Nur zweihundert Jahre weiter …“ → cut
-  s07   480-640  the game's arrival shot: up over the slope, in on the palace front · card
+  s06   400-480  the time slip (the game's own effect): the wood turns into points, the hill opens
+                 · the game's shift sweep · Laub from 14.2 s: „Nicht fort. Nur zweihundert Jahre weiter …“ → cut
+  s07   480-640  crane: over the slope and down to the gate, the palace in summer light · card
                  „Sommer 1789“ lands at 18.67 s on Laub's „Sommer 1789. Atmen Sie.“ → cut
-  s08   640-720  the Ehrenhof, the palace standing, the visitor walks in with the staff → cut to night
-  s09   720-800  February 1793: snow, frost fog, the lantern's pool of light · card „Februar 1793“
+  s08   640-720  the Ehrenhof, the palace front in low sun, the visitor walks in with the staff → cut to night
+  s09   720-800  February 1793: snow, the lantern's pool of light · card „Februar 1793“
                  · night wind, steps in snow → cut
-  s10   800-880  eyes in the fog, hounds cross; lantern out, crouch · Laub from 27.0 s:
-                 „Nicht bewegen. Licht aus.“ → cut
-  s11   880-960  HUD ON: a hound sniffs two body lengths away („Schnüffelt · still“) · Laub: „Die
-                 sehen das Licht, nicht Sie.“ · growl, riser → cut
-  s12   960-1040 the Pikeur in the fog, the horn up · horn · Laub 33.45 s: „Jetzt laufen sie.“
-                 · music stops, 8 frames black → THE DROP
-  s13a/b 1040-1120  the chase downhill: side, then from the front with ember eyes behind · pack → cut
+  s10   800-880  ember eyes in the fog, six hounds; lantern out, crouch → cut
+  s11   880-960  close: the crouched visitor, a hound two body lengths away · growl · Laub from
+                 30.75 s: „Die Lichter sind aus.“ → cut
+  s12   960-1040 the Pikeur in the fog · the game's own horn · Laub: „Hören Sie das? Jetzt laufen
+                 sie.“ · music stops, 8 frames black → THE DROP
+  s13a/b 1040-1120  the chase: side view with the pack behind, then the runner from the front
+                 · the game's baying pack → cut
   s14   1120-1200 the Schuldbuch opens → cut
-  s15a/b 1200-1280  HUD ON: the red ring fills; the dodge roll → cut
-  s16a/b 1280-1360  HUD ON: the Bannlicht breaks the seal; the Wuchthieb → fire flash
+  s15a/b 1200-1280  HUD ON (vitals, boss bar): the red ring fills; then the dodge roll → cut
+  s16a/b 1280-1360  HUD ON: the Bannlicht opens the seal; then the Wuchthieb, pages flying → fire flash
   s17   1360-1440 the palace burning, from the avenue · card „28. Juli 1793“ · fire → cut
-  s18a/b 1440-1520  the Strohmann; the flail and the roll → cut
-  s19   1520-1600 the Prunktreppe burning, the run up · Laub 50.9 s: „Hinauf. Jetzt, nicht gleich.“ → cut
-  s20   1600-1680 the Festsaal in smoke, Hanne in the middle (no choice UI, no outcome) → cut
-  s21   1680-1760 1796: guard houses without roofs, three Steinfresser turn · card „1796“ · Laub from
-                 56.6 s: „Das ist nicht das Feuer. Das ist schlimmer. …“ → cut
-  s22a/b 1760-1840  HUD ON: the stomp ring; the Wuchthieb breaks the crust → cut
-  s23a-d 1840-1920  one fixed view of the palace front, one beat each: 1789, February 1793, the
-                 fire, 1796 · Laub: „Dann frisst es der Berg.“ → THE HIT, black
+  s18a/b 1440-1520  the Strohmann between the burning wings; the flail's ring and the roll → cut
+  s19   1520-1600 the run across the burning court to the door · Laub 50.9 s: „Hinauf. Jetzt, nicht gleich.“ → cut
+  s20   1600-1680 the Festsaal: fire at the windows, the chandelier, Hanne, three things marked on
+                 the floor (no choice UI, no outcome) · a collapse → cut
+  s21   1680-1760 1796: a roofless guard house, Steinfresser · card „1796“ · Laub from 56.6 s:
+                 „Das ist nicht das Feuer. Das ist schlimmer. …“ → cut
+  s22a/b 1760-1840  the stomp's red rings; the roll back and the blow → cut
+  s23a-d 1840-1920  one fixed view of the palace from above the avenue, one beat each: 1789,
+                 February 1793, the fire, 1796 · Laub: „Dann frisst es der Berg.“ → THE HIT, black
   s24   1920-2240 the spring at dusk, nobody there · „Was hat das Feuer nicht gefressen?“
                  64.7-67.25 s · title 67.4 s · „Kostenlos im Browser spielen“ + URL from 69.33 s,
-                 held 5.3 s · spring water, the music's tail → fade to black 74.1-74.67 s
+                 the palace model's attribution from 69.9 s · spring water, the music's tail
+                 → fade to black 74.1-74.67 s
 BANNED:  a dark void with small things in it; glow, particles, lens flares added in the edit;
          mesh gradients, glass cards; every title fading and sliding up; titles that drift after
-         they land; corner brackets, fake HUD readouts (the only HUD is the game's own, in 7
+         they land; corner brackets, fake HUD readouts (the only HUD is the game's own, in 2
          shots); three cards in a row; a logo in a corner; a slideshow of stills with zooms;
          invented quotes, reviews, awards, numbers; brand names; the endings (the whole `enden`
          chapter, the party); the tour guide's face or name; synthetic voices other than the
@@ -111,25 +113,25 @@ QA:      frame 0: not black, the group readable as walkers at phone width.
 | 64.7 s | Was hat das Feuer nicht gefressen? | What did the fire not devour? |
 | 67.4 s | Karlsberg Quest · Ein Action-Rollenspiel mit Zeitreise | Karlsberg Quest · A time-travel action RPG |
 | 69.33 s | Kostenlos im Browser spielen · schloss-karlsberg.github.io/karlsberg-quest | Play free in your browser · (same URL) |
+| 69.9 s | Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE | Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · CC BY-SA 2.0 DE |
 
 The question is the game's own central question from its story bible
 (`content/bible/00-overview.md`, „Die Frage“).
 
 ## Spoken (Quirin Laub, the game's shipped recordings, CC0)
 
+Five lines, all still spoken in the game.
+
 | At | Clip (public/voice) | German | English caption |
 | --- | --- | --- | --- |
 | 6.60 s | `laub.t.quelle` | Hören Sie das? Nein, natürlich nicht. Das Wasser. Es erinnert sich an etwas. | Do you hear that? No, of course you don't. The water. It remembers something. |
 | 14.20 s | `laub.t.1789` | Nicht fort. Nur zweihundert Jahre weiter, je nachdem, wie man rechnet. Sommer 1789. Atmen Sie. | Not gone. Just two hundred years on, depending on how you count. Summer 1789. Breathe. |
-| 27.00 s | `laub.k2.augen` | Nicht bewegen. Licht aus. Die sehen das Licht, nicht Sie. | Don't move. Light out. They see the light, not you. |
-| 33.45 s | `laub.k1.dunkel` (1.06 s of it) | Jetzt laufen sie. | Now they run. |
+| 30.75 s | `laub.k1.dunkel` (its first 3.5 s) | Die Lichter sind aus. Hören Sie das? Jetzt laufen sie. | The lights are out. Do you hear that? Now they run. |
 | 50.90 s | `laub.k3.hinauf` | Hinauf. Jetzt, nicht gleich. | Up. Now, not in a moment. |
 | 56.60 s | `laub.k4.steinfrass` | Das ist nicht das Feuer. Das ist schlimmer. Das ist, wenn keiner mehr weiß, wo etwas stand. Dann frisst es der Berg. | That is not the fire. That is worse. That is when no one remembers where anything stood. Then the hill devours it. |
 
-`laub.k2.augen` is shipped in `public/voice/` but the game no longer plays it (its line was
-rewritten; the recording still says the older text, verified by the manifest's text hash).
-If only lines the current game speaks may be used, drop it or swap in `laub.k2.lauf`
-(„Gut, dann laufen Sie. Aber richtig.“).
+`laub.k1.dunkel` belongs to the summer night of chapter „Der Hof“ in the game; here it lies over
+the February patrol. Its second sentence answers the horn.
 
 ## Music edit
 

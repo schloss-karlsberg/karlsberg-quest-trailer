@@ -9,15 +9,15 @@
  "genre": "A time-travel action RPG",
  "cta": "Play free in your browser",
  "url": "schloss-karlsberg.github.io/karlsberg-quest",
+ "attribution": "Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · CC BY-SA 2.0 DE",
  "sub01": "Do you hear that? No, of course you don’t.",
  "sub02": "The water. It remembers something.",
  "sub03": "Not gone. Just two hundred years on, depending on how you count.",
  "sub04": "Summer 1789. Breathe.",
- "sub05": "Don’t move. Light out.",
- "sub06": "They see the light, not you.",
- "sub07": "Now they run.",
- "sub08": "Up. Now, not in a moment.",
- "sub09": "That is not the fire. That is worse.",
- "sub10": "That is when no one remembers where anything stood.",
- "sub11": "Then the hill devours it."
+ "sub05": "The lights are out. Do you hear that?",
+ "sub06": "Now they run.",
+ "sub07": "Up. Now, not in a moment.",
+ "sub08": "That is not the fire. That is worse.",
+ "sub09": "That is when no one remembers where anything stood.",
+ "sub10": "Then the hill devours it."
 }

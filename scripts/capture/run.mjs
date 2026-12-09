@@ -51,6 +51,15 @@ function plan() {
   } else {
     sessions = sessions.filter(([name]) => name !== "probe");
   }
+  const size = opt("size");
+  const frames = opt("frames");
+  if (size || frames) {
+    sessions = sessions.map(([name, s]) => [name, {
+      ...s,
+      size: size ? size.split("x").map(Number) : s.size,
+      shots: s.shots.map((x) => (frames ? { ...x, frames: Math.min(Number(frames), x.frames), pre: Math.min(x.pre ?? 0, 10) } : x)),
+    }]);
+  }
   return sessions;
 }
 
@@ -59,7 +68,7 @@ function describe(sessions) {
   for (const [name, s] of sessions) {
     console.log(`\n== session ${name}: ${s.title}  (${s.size.join("x")})`);
     for (const shot of s.shots) {
-      const n = (shot.pre ?? 0) + shot.frames;
+      const n = (shot.pre ?? 0) + (shot.at ?? 0) + shot.frames;
       frames += n;
       console.log(`  ${shot.id.padEnd(10)} ${String(shot.frames).padStart(4)} f  +${shot.pre ?? 0} pre  ${shot.mode ?? "canvas"}  ${shot.note ?? ""}`);
     }
@@ -105,6 +114,7 @@ async function runSession(name, session, outRoot) {
 
     if (session.setup) await page.evaluate(session.setup);
     for (const shot of session.shots) {
+     try {
       await waitForQuietMachine();
       const dir = join(outRoot, shot.id);
       rmSync(dir, { recursive: true, force: true });
@@ -120,6 +130,8 @@ async function runSession(name, session, outRoot) {
       await page.evaluate((pre) => window.__cap.begin(pre), shot.pre ?? 0);
       for (let i = 0; i < (shot.pre ?? 0); i++) await page.evaluate(() => window.__cap.frame());
       const meta = [];
+      // `at`: step this many frames of the take first and keep what follows (a still from inside a move)
+      for (let i = 0; i < (shot.at ?? 0); i++) await page.evaluate(() => window.__cap.frame());
       for (let i = 0; i < shot.frames; i++) {
         const file = join(dir, `${String(i).padStart(5, "0")}.${ext}`);
         if ((shot.mode ?? "canvas") === "page") {
@@ -138,7 +150,13 @@ async function runSession(name, session, outRoot) {
       const ticks = meta.length > 1 ? meta[meta.length - 1].tick - meta[0].tick : 0;
       writeFileSync(join(dir, "capture.json"), JSON.stringify({ id: shot.id, frames: shot.frames, size: session.size, ticks, pausedFrames: paused, seconds: (Date.now() - t0) / 1000, log: log.splice(0) }, null, 1));
       console.log(`[${name}] ${shot.id}: ${shot.frames} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s${paused ? `, ${paused} while PAUSED (check)` : ""}${ticks !== (shot.frames - 1) * 2 && shot.frames > 1 ? `, tick delta ${ticks} (expected ${(shot.frames - 1) * 2})` : ""}`);
+     } catch (e) {
+      failed.push(`${name}/${shot.id}: ${String(e.message ?? e).split("\n")[0]}`);
+      console.log(`[${name}] ${shot.id} FAILED: ${String(e.message ?? e).split("\n").slice(0, 3).join(" | ")}`);
+      try { await page.evaluate(() => window.__cap.releaseAll()); } catch {}
+     }
     }
+    if (log.length) console.log(`[${name}] page log:\n  ` + [...new Set(log)].slice(0, 12).join("\n  "));
   } finally {
     await browser.close();
   }
@@ -148,6 +166,7 @@ async function runSession(name, session, outRoot) {
 // debug and coaching chrome is removed.
 const HIDE_ALL = `.kq-bullet-time,.kq-click-to-play,[data-testid="pilot-strip"],.kq-loader,#boot-loader{display:none!important} html,body{cursor:none!important}`;
 
+const failed = [];
 const sessions = plan();
 if (flag("list") || flag("dry")) {
   describe(sessions);
@@ -168,3 +187,4 @@ const outRoot = resolve(ROOT, opt("out", "footage/frames"));
 mkdirSync(outRoot, { recursive: true });
 describe(sessions);
 for (const [name, s] of sessions) await runSession(name, s, outRoot);
+if (failed.length) console.log(`\nFAILED (${failed.length}):\n  ${failed.join("\n  ")}`);

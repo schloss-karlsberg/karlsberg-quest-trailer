@@ -13,7 +13,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const shots = JSON.parse(readFileSync(join(ROOT, "shots.json"), "utf8")).shots;
 const cutFile = join(ROOT, "footage/cut.json");
 const cut = existsSync(cutFile) ? JSON.parse(readFileSync(cutFile, "utf8")) : {};
-const want = process.argv.slice(2);
+const clipsOnly = process.argv.includes("--clips-only");
+const want = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const ff = (a) => execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-y", ...a], { stdio: "inherit" });
 mkdirSync(join(ROOT, "footage/takes"), { recursive: true });
 mkdirSync(join(ROOT, "assets/footage"), { recursive: true });
@@ -27,10 +28,10 @@ for (const s of shots) {
   const ext = files[0].split(".").pop();
   const input = ["-framerate", "30", "-start_number", "0", "-i", join(dir, `%05d.${ext}`)];
   // the whole take, visually lossless, every frame a keyframe (frame-exact seeking in the edit)
-  ff([...input, "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-g", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-an", join(ROOT, "footage/takes", `${s.id}.mp4`)]);
+  if (!clipsOnly) ff([...input, "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-g", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-an", join(ROOT, "footage/takes", `${s.id}.mp4`)]);
   const c = cut[s.id] ?? {};
   const first = c.in ?? Math.max(0, Math.floor((files.length - s.frames) / 2));
   if (first + s.frames > files.length) console.warn(`${s.id}: take has ${files.length} frames, the cut wants ${first}+${s.frames}`);
-  ff(["-framerate", "30", "-start_number", String(first), "-i", join(dir, `%05d.${ext}`), "-frames:v", String(s.frames), "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-g", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-an", join(ROOT, "assets/footage", `${s.id}.mp4`)]);
+  ff(["-framerate", "30", "-start_number", String(first), "-i", join(dir, `%05d.${ext}`), "-frames:v", String(s.frames), "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-g", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-an", join(ROOT, "assets/footage", `${s.id}.mp4`)]);
   console.log(`${s.id}: ${files.length} frames captured, frames ${first}..${first + s.frames - 1} in the edit`);
 }

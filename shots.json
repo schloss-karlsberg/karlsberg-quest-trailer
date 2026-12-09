@@ -14,10 +14,9 @@
    "duration": 2.6667,
    "era": "today",
    "place": "Forest path, tour leg t9 (≈700,−700)",
-   "shows": "The tour group walking away through gold beech wood, seen from behind at 18–25 m; low sun through the trunks.",
-   "camera": "Slow dolly forward at walking pace, eye height 1.5 m, 35 mm feel (fov 50).",
-   "hud": false,
-   "standin": "train35/01-deer-2x-open.jpg"
+   "shows": "The tour group far ahead on the forest path in gold beech wood, seen from behind.",
+   "camera": "Slow follow at walking pace, eye height 1.7 m, fov 50.",
+   "hud": false
   },
   {
    "id": "s02",
@@ -30,8 +29,7 @@
    "place": "Same leg, 8 m behind the last walkers",
    "shows": "Backs and rucksacks of the group, leaves on the path; nobody identifiable, the guide far ahead and turned away.",
    "camera": "Handheld-like follow from behind, slightly above (2.2 m), fov 45.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s03",
@@ -42,10 +40,9 @@
    "duration": 2.6667,
    "era": "today",
    "place": "Palace plateau today (1216,−1114)",
-   "shows": "Sandstone blocks and benches in the clearing where the palace stood; the visitor (red jacket, green rucksack) walks in from the left.",
+   "shows": "The clearing where the palace stood, light shafts between the trunks; the visitor (red jacket, green rucksack) walks through.",
    "camera": "Lateral track right to left, 1.2 m high, fov 45.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s04",
@@ -56,10 +53,9 @@
    "duration": 2.6667,
    "era": "today",
    "place": "Plateau from the air (1130,−1125 → look east)",
-   "shows": "The ghost of the palace over today's forest floor: the Konfidenzansicht draws the 1789 building, dithered, on the clearing.",
+   "shows": "The plan of the palace drawn over today's forest (the game's Konfidenzansicht): footprints in green and gold, a dithered block where the Corps de logis stood.",
    "camera": "High crane down, 60 m → 35 m above ground, pitch −40°; the ghost eases in during the shot.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s05",
@@ -70,10 +66,9 @@
    "duration": 2.6667,
    "era": "today",
    "place": "Karlsbergquelle (1059.3,−833.1)",
-   "shows": "The stone trough and the water; the visitor crouches at the basin, the brass compass glints in the water.",
+   "shows": "The Karlsbergquelle: the stone trough, the visitor in front of it, the brass compass glinting in the water.",
    "camera": "Low push-in over the visitor's shoulder towards the water, fov 40.",
-   "hud": false,
-   "standin": "night26/18-keep-cinematic-static-trog.jpg"
+   "hud": false
   },
   {
    "id": "s06",
@@ -84,10 +79,9 @@
    "duration": 2.6667,
    "era": "today→1789",
    "place": "Karlsbergquelle, facing the palace hill (yaw 88)",
-   "shows": "The time slip itself: the scan wave turns the wood into points, the hill opens, the palace rises out of the ground (kq.fx.shift, 3.5 s, cut to its best 2.67 s).",
-   "camera": "Locked-off behind the visitor, fov 60; the game's own effect does the move.",
-   "hud": false,
-   "standin": null
+   "shows": "The time slip itself (the game's own effect): the wood turns into points of light and the hill opens.",
+   "camera": "The game's over-the-shoulder camera; frames 30-109 of the 3.5 s effect.",
+   "hud": false
   },
   {
    "id": "s07",
@@ -97,11 +91,10 @@
    "start": 16.0,
    "duration": 5.3333,
    "era": "1789",
-   "place": "Arrival view from the spring to the Corps de logis",
-   "shows": "The rise over the slope and the push towards the palace front in summer light (the game's `ankunft` cinematic, 5.2 s).",
-   "camera": "The cinematic's own camera.",
-   "hud": false,
-   "standin": null
+   "place": "From the slope west of the palace (1062,-1080) down to the gate (1150,-1108)",
+   "shows": "The palace of 1789 in summer light: over the slope and down towards the gate pavilions and the court.",
+   "camera": "Crane move, 30 m to 7 m above ground, fov 50 to 44 (the game's own arrival shot showed the palace too small).",
+   "hud": false
   },
   {
    "id": "s08",
@@ -112,10 +105,9 @@
    "duration": 2.6667,
    "era": "1789",
    "place": "Ehrenhof (1222,−1118), from the gate (1192,−1114)",
-   "shows": "The standing palace from the court of honour: cream façades, red roofs, guards and court people; the visitor walks in with the staff.",
+   "shows": "The Ehrenhof: the palace front in low sun, the visitor walks in with the surveyor's staff.",
    "camera": "Low tracking shot behind the visitor, 0.9 m high, tilt up to the façade, fov 55.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s09",
@@ -125,11 +117,10 @@
    "start": 24.0,
    "duration": 2.6667,
    "era": "1793-02",
-   "place": "Park fence / Apfelallee (1672,−408 → 1488,−572)",
-   "shows": "Blue snow night, bare trees, frost fog; the visitor walks with the lit lantern, a warm pool of light on the snow.",
+   "place": "Park, 1600,-470",
+   "shows": "Blue snow night; the visitor walks with the lit lantern past a snowed-in wing.",
    "camera": "Side tracking shot at 6 m, fov 45; lantern is the only warm colour.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s10",
@@ -139,11 +130,10 @@
    "start": 26.6667,
    "duration": 2.6667,
    "era": "1793-02",
-   "place": "Patrol centre (1488,−572)",
-   "shows": "Yellow eyes at knee height in the fog, then three smoke hounds crossing; the lantern goes out, the visitor drops to a crouch.",
-   "camera": "Over-the-shoulder from behind the crouched visitor, long lens (fov 30).",
-   "hud": false,
-   "standin": "night26/36-feb-kisten-pack-9-enemies.jpg"
+   "place": "Park, 1452,-640",
+   "shows": "Ember eyes in the fog, six hounds of smoke; the lantern goes out and the visitor crouches.",
+   "camera": "Behind the visitor, fov 38.",
+   "hud": false
   },
   {
    "id": "s11",
@@ -153,11 +143,10 @@
    "start": 29.3333,
    "duration": 2.6667,
    "era": "1793-02",
-   "place": "Same patrol, 4 m from the lead hound",
-   "shows": "A hound lifts its head and sniffs two body lengths from the crouched, dark visitor. HUD ON: the patrol chip („Schnüffelt · still“) and the stance.",
-   "camera": "Low side angle between hound and visitor, fov 40.",
-   "hud": true,
-   "standin": null
+   "place": "Park, 1452,-640",
+   "shows": "Close: the crouched visitor, the dark lantern at the belt, a hound of smoke two body lengths away.",
+   "camera": "Low side angle, fov 40.",
+   "hud": false
   },
   {
    "id": "s12",
@@ -168,10 +157,9 @@
    "duration": 2.6667,
    "era": "1793-02",
    "place": "Hang above the Orangerie (1188,−1070)",
-   "shows": "The Pikeur on his horse in the fog, the horn up; five hounds turn and start to run.",
-   "camera": "Slow push towards the rider silhouette, fov 35; last 6 frames go to black in the edit.",
-   "hud": false,
-   "standin": "night26/01-k4_13-ghost-pikeur-prompt.jpg"
+   "shows": "The Pikeur on his horse in the fog, five hounds with ember eyes around him.",
+   "camera": "Slow push, fov 36 to 30.",
+   "hud": false
   },
   {
    "id": "s13a",
@@ -182,10 +170,9 @@
    "duration": 1.3333,
    "era": "1793-02",
    "place": "Slope to the Weiher (1188,−1070 → 819,−875)",
-   "shows": "The chase: the visitor sprints downhill through snow with the lantern, the pack behind.",
-   "camera": "Side tracking, 8 m, fov 50, fast.",
-   "hud": false,
-   "standin": null
+   "shows": "The chase: the visitor sprints through the snow with the lantern, the pack behind.",
+   "camera": "Side tracking, fov 52. First 40 frames of the take (see REVIEW.md, the black disc).",
+   "hud": false
   },
   {
    "id": "s13b",
@@ -196,10 +183,9 @@
    "duration": 1.3333,
    "era": "1793-02",
    "place": "Same run",
-   "shows": "From the front: the visitor runs at the camera, ember eyes closing in behind.",
-   "camera": "Camera retreats in front of the runner, fov 40.",
-   "hud": false,
-   "standin": null
+   "shows": "The runner from the front, lantern swinging.",
+   "camera": "Camera retreats in front of the runner; punched in 1.3x in the edit.",
+   "hud": false
   },
   {
    "id": "s14",
@@ -212,8 +198,7 @@
    "place": "Bauplatz (1276,−1228)",
    "shows": "The Schuldbuch opens: a giant ledger, covers towards the visitor, page pinions beating, wax-seal eye.",
    "camera": "Low wide angle from behind the visitor up at the boss (intro, 2.6 s), fov 60.",
-   "hud": false,
-   "standin": "train35/02-schuldbuch-640.png"
+   "hud": false
   },
   {
    "id": "s15a",
@@ -224,10 +209,9 @@
    "duration": 1.3333,
    "era": "1789 dusk",
    "place": "Same fight",
-   "shows": "Readable telegraph: the red ground ring fills under the visitor. HUD ON (boss bar, vitals).",
-   "camera": "Gameplay camera, third person, zoom 4.5.",
-   "hud": true,
-   "standin": null
+   "shows": "The telegraph: the red ring fills under the Schuldbuch. HUD on (vitals, boss bar; enlarged 1.6x and set inside the 2.39:1 frame).",
+   "camera": "High three-quarter view, fov 52.",
+   "hud": true
   },
   {
    "id": "s15b",
@@ -238,10 +222,9 @@
    "duration": 1.3333,
    "era": "1789 dusk",
    "place": "Same fight",
-   "shows": "The dodge roll out of the ring as the blow lands. HUD ON.",
-   "camera": "Gameplay camera.",
-   "hud": true,
-   "standin": null
+   "shows": "The dodge roll out of the ring.",
+   "camera": "Same camera.",
+   "hud": false
   },
   {
    "id": "s16a",
@@ -252,10 +235,9 @@
    "duration": 1.3333,
    "era": "1789 dusk",
    "place": "Same fight",
-   "shows": "The Bannlicht: a burst of light from the raised hand breaks the seal.",
-   "camera": "Gameplay camera, slightly closer (zoom 3.2).",
-   "hud": true,
-   "standin": null
+   "shows": "The Bannlicht opens the seal. HUD on (vitals, boss bar).",
+   "camera": "Low behind the visitor, fov 58.",
+   "hud": true
   },
   {
    "id": "s16b",
@@ -266,10 +248,9 @@
    "duration": 1.3333,
    "era": "1789 dusk",
    "place": "Same fight",
-   "shows": "The staff blow (Wuchthieb) into the open book; pages fly.",
-   "camera": "Gameplay camera.",
-   "hud": true,
-   "standin": null
+   "shows": "The Wuchthieb: the book spreads its page wings in a flash.",
+   "camera": "Same camera.",
+   "hud": false
   },
   {
    "id": "s17",
@@ -279,11 +260,10 @@
    "start": 45.3333,
    "duration": 2.6667,
    "era": "1793-07",
-   "place": "Avenue in front of the Ehrenhof (1125,−1120, yaw 90)",
-   "shows": "The palace burning at night: window glow, flame tongues, smoke columns, embers; fire clock ≈175.",
+   "place": "Avenue in front of the gate (1128,-1128 to 1150,-1124)",
+   "shows": "The palace burning at night: flame tongues in every window, smoke columns, sparks.",
    "camera": "Slow push along the avenue towards the gate, fov 50.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s18a",
@@ -294,10 +274,9 @@
    "duration": 1.3333,
    "era": "1793-07",
    "place": "Ehrenhof (1222,−1122)",
-   "shows": "The Strohmann: bound sheaves burning at head and flail ends, between the burning wings.",
+   "shows": "The Strohmann between the burning wings, with the game's translucent figures of the looting crowd.",
    "camera": "Low angle from behind the visitor, fov 55.",
-   "hud": false,
-   "standin": "night26/27-strohmann-intro-haze.jpg"
+   "hud": false
   },
   {
    "id": "s18b",
@@ -308,10 +287,9 @@
    "duration": 1.3333,
    "era": "1793-07",
    "place": "Same fight",
-   "shows": "The flail comes down, the visitor rolls under it; ring telegraph on the cobbles.",
-   "camera": "Gameplay camera, zoom 4.5.",
-   "hud": false,
-   "standin": null
+   "shows": "The flail's ring on the cobbles, the visitor rolls out of it.",
+   "camera": "Side view, fov 58.",
+   "hud": false
   },
   {
    "id": "s19",
@@ -321,11 +299,10 @@
    "start": 50.6667,
    "duration": 2.6667,
    "era": "1793-07",
-   "place": "Prunktreppe (room B01.1.eg-prunktreppe)",
-   "shows": "Inside: the great stair burning, Glutlinge on the lower flight; the visitor runs up.",
-   "camera": "Follow from below, tilt up the stair, fov 60.",
-   "hud": false,
-   "standin": "night26/33-640x360-prunktreppe-laub-cut.jpg"
+   "place": "Ehrenhof, 1214,-1119 towards the door of the Corps de logis",
+   "shows": "The run across the burning court to the door (the great stair itself read as black and was replaced).",
+   "camera": "Low behind the runner, tilting up the burning front, fov 58.",
+   "hud": false
   },
   {
    "id": "s20",
@@ -336,10 +313,9 @@
    "duration": 2.6667,
    "era": "1793-07",
    "place": "Festsaal (room B01.2.og-festsaal)",
-   "shows": "The ballroom: smoke under the ceiling, pale rectangles on the walls, fire at the doors; Hanne stands in the middle with a door handle. No choice UI, no outcome.",
+   "shows": "The Festsaal: fire at the tall windows, the chandelier, Hanne standing on the right, three things marked on the floor. No choice UI, no outcome.",
    "camera": "Slow push from the door along the hall axis (u 0.1 → 0.35), fov 55.",
-   "hud": false,
-   "standin": "night26/32-900x520-festsaal-hanne-wartet.jpg"
+   "hud": false
   },
   {
    "id": "s21",
@@ -350,10 +326,9 @@
    "duration": 2.6667,
    "era": "1796",
    "place": "Taleingang (508,−900)",
-   "shows": "1796: roofless guard houses, carts, cold low sun; three Steinfresser (rock brutes with crystal hearts) turn towards the visitor.",
+   "shows": "1796: a roofless guard house, cold haze; Steinfresser (creatures of quarried stone) in front of the visitor.",
    "camera": "Wide, low, slow push from behind the visitor, fov 50.",
-   "hud": false,
-   "standin": "night26/21-1796-taleingang-steinfresser.jpg"
+   "hud": false
   },
   {
    "id": "s22a",
@@ -364,10 +339,9 @@
    "duration": 1.3333,
    "era": "1796",
    "place": "Same fight",
-   "shows": "A Steinfresser's stomp: wind-up and the red ring. HUD ON.",
-   "camera": "Gameplay camera, zoom 4.5.",
-   "hud": true,
-   "standin": "night26/22-steinfresser-stampfen-rings.jpg"
+   "shows": "The stomp: red rings under the Steinfresser.",
+   "camera": "High three-quarter view, fov 52.",
+   "hud": false
   },
   {
    "id": "s22b",
@@ -378,10 +352,9 @@
    "duration": 1.3333,
    "era": "1796",
    "place": "Same fight",
-   "shows": "The Wuchthieb breaks the crust: slabs off, the bare heart glows. HUD ON.",
-   "camera": "Gameplay camera, closer.",
-   "hud": true,
-   "standin": "night26/23-steinfresser-stoop-riss-wuchthieb.jpg"
+   "shows": "The roll back and the blow into the crust.",
+   "camera": "Same camera.",
+   "hud": false
   },
   {
    "id": "s23a",
@@ -391,11 +364,10 @@
    "start": 61.3333,
    "duration": 0.6667,
    "era": "1789",
-   "place": "Avenue, fixed view of the palace front (1138,−1120, yaw 90, pitch 2)",
+   "place": "Above the avenue, 16 m up (1112,-1117), looking east",
    "shows": "Era flash 1/4: the palace in summer.",
-   "camera": "Locked-off, identical in s23a–d and in the hero loop.",
-   "hud": false,
-   "standin": null
+   "camera": "Locked-off, identical in s23a-d.",
+   "hud": false
   },
   {
    "id": "s23b",
@@ -406,10 +378,9 @@
    "duration": 0.6667,
    "era": "1793-02",
    "place": "Same view",
-   "shows": "Era flash 2/4: snow night, lit windows.",
+   "shows": "Era flash 2/4: snow night, the windows of the Corps de logis lit.",
    "camera": "Locked-off.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s23c",
@@ -422,8 +393,7 @@
    "place": "Same view",
    "shows": "Era flash 3/4: the palace burning.",
    "camera": "Locked-off.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s23d",
@@ -434,10 +404,9 @@
    "duration": 0.6667,
    "era": "1796",
    "place": "Same view",
-   "shows": "Era flash 4/4: the roofless ruin.",
+   "shows": "Era flash 4/4: the stumps of the walls.",
    "camera": "Locked-off.",
-   "hud": false,
-   "standin": null
+   "hud": false
   },
   {
    "id": "s24",
@@ -448,10 +417,9 @@
    "duration": 10.6667,
    "era": "today, dusk",
    "place": "Karlsbergquelle (1060.4,−836.3, yaw 202, pitch −12)",
-   "shows": "Quiet closing image: the spring at dusk, still water in the trough, leaves drifting; nobody in frame. The title sits on it.",
-   "camera": "Very slow push-in (1.00 → 1.06 over 10.7 s); darker upper two thirds for the title.",
-   "hud": false,
-   "standin": "night26/03-k4_14-quelle-dawn-marlene.jpg"
+   "shows": "The Karlsbergquelle at dusk, nobody there; the title sits on it.",
+   "camera": "Very slow push-in, plus 6 % in the edit.",
+   "hud": false
   }
  ]
 }

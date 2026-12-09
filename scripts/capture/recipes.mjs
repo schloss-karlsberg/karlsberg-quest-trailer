@@ -22,13 +22,16 @@ const CLEAN = `
   try { k.fx.fire(false); } catch {}
   ctx.state.mutable.flags['fire.hold'] = false;
   try { k.tools.plans('off'); } catch {}
+  try { k.lantern.toggle(false); } catch {}
+  try { ctx.player.setFlying(false); ctx.player.setStance('stand'); } catch {}
+  try { k.photo.close(); } catch {}
   c.releaseAll(); c.gameCamera();`;
 const STAFF = `
   k.progression.grant('item.stab.esche', 1, true); k.progression.equip('item.stab.esche');
   try { k.progression.level(6, true); } catch {}
   k.combat.god(true);`;
 const era = (e, look) => `
-  k.setEra('${e}');${look ? ` try { k.story.look('${look}', '${e}'); } catch {}` : ""}
+  k.setEra('${e}'); try { k.story.look('${look ?? (e === "today" ? "tour" : "day")}', '${e}'); } catch {}
   c.settle(8);`;
 const READY = (e) => `
   c.settle(40); await c.ready('${e}'); c.markers(false);`;
@@ -40,10 +43,11 @@ const FRONT = `[{ f: 0, eye: { x: 1138, z: -1120, h: 1.7 }, look: { x: 1262, z: 
 // with a leash (the guide waits when the player is > 25 m away); snap() needs the group name.
 const TOUR = (stop, to) => `
   k.setEra('today'); try { k.story.look('tour', 'today'); } catch {}
-  k.walk.demo({ to: '${to}', speed: 1.9 });
+  k.teleport(676, -636, 180, 0);
+  c.settle(10);
+  k.walk.demo({ to: '${to}', speed: 1.9, r: 400 });
   c.settle(30);
-  const grp = k.walk.groups()[0];
-  if (grp) k.walk.snap(grp.group, '${stop}');
+  k.walk.snap('fuehrung', '${stop}');
   c.settle(20);
   c.behindGroup(7);
   c.settle(240);            // let them string out along the path
@@ -111,7 +115,7 @@ export const SESSIONS = {
   k.tools.plans('off'); ctx.player.setFlying(false);
   ${era("today", "tour")}
   k.teleport(1059.3, -833.1, 204, -10);
-  c.actions([{ f: 40, tap: 'KeyC' }]);
+  c.actions([{ f: 40, run: "ctx.player.setStance('crouch')" }]);
   c.camera([
     { f: 0,   eye: { rel: 'player', back: 3.2, up: 1.7, right: 1.0 }, look: { x: 1058.5, z: -831.0, h: 0.6 }, fov: 42 },
     { f: 130, eye: { rel: 'player', back: 1.4, up: 1.3, right: 0.7 }, look: { x: 1058.5, z: -831.0, h: 0.5 }, fov: 38 },
@@ -141,7 +145,7 @@ export const SESSIONS = {
         id: "s06", frames: 120, pre: 10, wait: 2000, note: "kq.fx.shift('1789'): 105 frames; camera retaken after the shift releases it",
         setup: js(`${CLEAN}
   ${era("today", "tour")}
-  c.standFacing(1059.3, -833.1, 1216, -1114, 2);
+  c.standFacing(1062.2, -838.3, 1216, -1114, 3);
   await ctx.assets.prefetchEra?.('1789');
   ${READY("today")}
   // The shift releases any takeover at begin and at done, so this shot uses the game's own
@@ -153,7 +157,7 @@ export const SESSIONS = {
         id: "s07", frames: 170, pre: 4, wait: 1500, note: "the game's `ankunft` cinematic (5.2 s) from the arrival spot",
         setup: js(`${CLEAN}
   ${era("1789")}
-  c.standFacing(1059.3, -833.1, 1216, -1114, 2);
+  c.standFacing(1062.2, -838.3, 1216, -1114, 3);
   ${READY("1789")}
   c.actions([{ f: 0, run: "k.cinematic.play('ankunft')" }]);`),
       },
@@ -165,11 +169,11 @@ export const SESSIONS = {
   k.story.goto('k1', 'k1_0'); k.story.flush();
   ${era("1789")}${STAFF}
   try { k.scenery.gate(true); } catch {}
-  c.standFacing(1186, -1115, 1262, -1124, 4);
+  c.standFacing(1198, -1115, 1262, -1124, 4);
   c.actions([{ f: -20, down: 'KeyW' }]);
   c.camera([
-    { f: 0,   eye: { rel: 'player', back: 4.2, up: 0.9, right: -1.2 }, look: { x: 1262, z: -1124, h: 10 }, fov: 55 },
-    { f: 140, eye: { rel: 'player', back: 3.4, up: 0.8, right: -0.6 }, look: { x: 1262, z: -1124, h: 12 }, fov: 55, ease: 'linear' },
+    { f: 0,   eye: { rel: 'player', back: 4.2, up: 1.2, right: -1.2 }, look: { x: 1262, z: -1124, h: 10 }, fov: 55 },
+    { f: 140, eye: { rel: 'player', back: 3.4, up: 1.0, right: -0.6 }, look: { x: 1262, z: -1124, h: 12 }, fov: 55, ease: 'linear' },
   ], { heading: 92 });
   ${READY("1789")}`),
       },
@@ -197,15 +201,16 @@ export const SESSIONS = {
       {
         id: "s10", frames: 110, pre: 20, note: "eyes in the fog, hounds cross; lantern out and crouch at f 30",
         setup: js(`${CLEAN}
+  ${era("1793-02")}${STAFF}
   k.teleport(1452, -640, 330, 1);
-  k.lantern.toggle(true);
+  k.lantern.refill(); k.lantern.toggle(true);
   k.hunt.start({ x: 1452, z: -640, radius: 140, intensity: 0.5, hounds: 6, pikeur: false, seed: 3 });
   k.hunt.freeze(true);
   [[16, -18], [18, -6], [17, 6], [21, 14], [24, -12], [26, 2]].forEach(([d, a], i) => k.hunt.placeInView(i, d, a));
-  c.actions([{ f: 30, run: "k.lantern.toggle(false)" }, { f: 34, tap: 'KeyC' }, { f: 50, run: "k.hunt.freeze(false)" }]);
+  c.actions([{ f: 30, run: "k.lantern.toggle(false)" }, { f: 34, run: "ctx.player.setStance('crouch')" }, { f: 50, run: "k.hunt.freeze(false)" }]);
   c.camera([
-    { f: 0,   eye: { rel: 'player', back: 2.4, up: 1.5, right: 0.9 }, look: { rel: 'player', fwd: 18, up: 0.7 }, fov: 32 },
-    { f: 140, eye: { rel: 'player', back: 2.1, up: 1.2, right: 0.9 }, look: { rel: 'player', fwd: 18, up: 0.7 }, fov: 30 },
+    { f: 0,   eye: { rel: 'player', back: 4.6, up: 1.8, right: 1.4 }, look: { rel: 'player', fwd: 18, up: 0.7 }, fov: 38 },
+    { f: 140, eye: { rel: 'player', back: 4.0, up: 1.4, right: 1.4 }, look: { rel: 'player', fwd: 18, up: 0.7 }, fov: 36 },
   ], { heading: 330 });
   c.settle(30); c.markers(false);`),
       },
@@ -219,7 +224,7 @@ export const SESSIONS = {
   ${era("1793-02")}
   k.teleport(1482, -566, 150, -4);
   k.lantern.toggle(false);
-  ctx.input.simulate('KeyC', true, true); c.settle(2); ctx.input.simulate('KeyC', false, true);
+  ctx.player.setStance('crouch');
   c.gameCamera(3.0);
   c.settle(120); c.markers(false);`),
       },
@@ -244,6 +249,10 @@ export const SESSIONS = {
   k.teleport(1150, -1040, 245, -3);
   k.lantern.toggle(true);
   k.hunt.start({ x: 1170, z: -1050, radius: 200, intensity: 1, hounds: 5, pikeur: true, seed: 11, mode: 'parforce' });
+  c.settle(4);
+  { const b = c.point({ rel: 'player', back: 9, heading: 245 }); const r = c.point({ rel: 'player', back: 12, right: 3, heading: 245 }); const l = c.point({ rel: 'player', back: 11, right: -3, heading: 245 });
+    const far = c.point({ rel: 'player', back: 20, heading: 245 });
+    try { k.hunt.place(0, far.x, far.z, 245); k.hunt.place(1, b.x, b.z, 245); k.hunt.place(2, r.x, r.z, 245); k.hunt.place(3, l.x, l.z, 245); k.hunt.place(4, far.x + 3, far.z + 2, 245); k.hunt.place(5, far.x - 3, far.z - 2, 245); } catch (e) { console.error('place ' + e.message); } }
   k.hunt.setState('chasing');
   ctx.input.simulate('KeyW', true, true); ctx.input.simulate('ShiftLeft', true, true);
   c.camera([
@@ -332,6 +341,10 @@ export const SESSIONS = {
       {
         id: "s18a", frames: 70, pre: 0, wait: 1000, note: "the Strohmann between the burning wings (boss intro)",
         setup: js(`${CLEAN}
+  ${era("1793-07")}${STAFF}
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 175 }); k.fx.fireTime(175);
+  try { k.fx.k3.phase('fire'); } catch {}
+  ctx.state.mutable.flags['fire.hold'] = true;
   k.teleport(1206, -1120, 90, 4);
   c.settle(20);
   c.actions([{ f: 0, run: "window.__boss = k.combat.spawn('strohmann', { boss: true, dist: 12 })" }]);
@@ -498,7 +511,7 @@ SESSIONS.stills.shots = [
   ${era("today", "tour")}
   c.standFacing(712, -764, 698, -773, -2);
   try { k.animals.calm('ricke', 600); k.animals.calm('kitz', 600); } catch {}
-  ctx.input.simulate('KeyC', true, true); c.settle(2); ctx.input.simulate('KeyC', false, true);
+  ctx.player.setStance('crouch');
   c.gameCamera();
   k.photo.open(); k.photo.zoom(2);
   ${READY("today")}`, { mode: "page", css: `.kq-bullet-time,.kq-click-to-play,[data-testid="pilot-strip"],.kqs-dlg,.kq-toasts,.kq-prompt,.kq-tl{display:none!important} html,body{cursor:none!important}` }),
@@ -555,7 +568,7 @@ SESSIONS.stills.shots = [
   still("d3-1793-02-schleichen", "D3", "crouched, lantern out, hounds near; figure and threat readable at 400 px", `${CLEAN}
   k.teleport(1452, -640, 330, 1);
   k.lantern.toggle(false);
-  ctx.input.simulate('KeyC', true, true); c.settle(2); ctx.input.simulate('KeyC', false, true);
+  ctx.player.setStance('crouch');
   k.hunt.start({ x: 1452, z: -640, radius: 140, intensity: 0.5, hounds: 3, pikeur: false, seed: 5 });
   k.hunt.freeze(true);
   [[5, -22], [6.5, 6], [9, 24]].forEach(([d, a], i) => k.hunt.placeInView(i, d, a, false));
@@ -600,6 +613,279 @@ SESSIONS.stills.shots = [
   c.camera([{ f: 0, eye: { rel: 'player', back: 1, up: 1.5 }, look: { rel: 'player', fwd: 14, up: 5 }, fov: 40 }], { avatar: false, freeze: true, heading: 60 });
   c.markers(false);`),
 ];
+
+// --- Revisions after the first passes (phase 2) --------------------------------------------------
+// What the probe and the half-resolution passes showed, shot by shot. These replace the first
+// drafts above; the drafts stay for the record of what was tried.
+const HUDCSS = `.kq-bullet-time,.kq-click-to-play,[data-testid="pilot-strip"],.kq-caption-stack,.kq-prompt,.kq-toasts,.kq-tl,.kq-compass,canvas.kq-minimap,.kq-dock-feed,.kq-threat,.kq-threat-edge,.kq-stance,.kq-oil,.kq-crosshair,.kq-layer[data-layer="story"],.kq-layer[data-layer="progression"],.kq-layer[data-layer="skills"],.kq-layer[data-layer="tools"],.kq-layer[data-layer="npc-glyphs"],.kqc-tell,.kqc-title,.kqc-arrow,.kqc-around,.kqc-stone-cue,.kqc-skills{display:none!important} html,body{cursor:none!important} .kq-root{zoom:1.6;position:fixed!important;top:calc(12.78vh / 1.6)!important;left:0!important;width:calc(100vw / 1.6)!important;height:calc(74.44vh / 1.6)!important;right:auto!important;bottom:auto!important;min-height:0!important}`;
+// Put the boss `d` metres in front of the player (heading h) and face it.
+const BOSS_AT = (d, h) => `{ const b = c.point({ rel: 'player', fwd: ${d}, heading: ${h} }); k.combat.place(window.__boss, b.x, b.z); }`;
+const OVERRIDES = {
+  s01: { setup: js(`${CLEAN}${TOUR("wind", "reh")}
+  const g = c.behindGroup(15);
+  c.actions([{ f: -20, down: 'KeyW' }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 2.5, up: 1.7, right: 0.8 }, look: { rel: 'player', fwd: 30, up: 2.2 }, fov: 50 },
+    { f: 140, eye: { rel: 'player', back: 2.5, up: 1.8, right: 0.2 }, look: { rel: 'player', fwd: 30, up: 2.3 }, fov: 48, ease: 'linear' },
+  ], { avatar: false, heading: g.head });
+  ${READY("today")}`) },
+  s07: { note: "own crane shot: over the slope and down to the gate, the palace front in summer light", pre: 20, setup: js(`${CLEAN}
+  ${era("1789")}
+  k.teleport(1160, -1116, 92, 0);
+  c.camera([
+    { f: 0,   eye: { x: 1062, z: -1080, h: 30 }, look: { x: 1262, z: -1124, h: 6 }, fov: 50 },
+    { f: 170, eye: { x: 1150, z: -1108, h: 7 },  look: { x: 1262, z: -1124, h: 11 }, fov: 44, ease: 'out' },
+  ], { avatar: false, freeze: true });
+  ${READY("1789")}`) },
+  s08: { setup: js(`${CLEAN}
+  try { k.story.start('Gast'); } catch {}
+  k.story.goto('k1', 'k1_0'); k.story.flush();
+  ${era("1789")}${STAFF}
+  try { k.scenery.gate(true); } catch {}
+  c.standFacing(1204, -1116, 1262, -1124, 4);
+  c.actions([{ f: -20, down: 'KeyW' }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 4.4, up: 1.2, right: -2.4 }, look: { x: 1262, z: -1124, h: 9 }, fov: 55 },
+    { f: 140, eye: { rel: 'player', back: 3.6, up: 1.0, right: -1.8 }, look: { x: 1262, z: -1124, h: 11 }, fov: 55, ease: 'linear' },
+  ], { heading: 92 });
+  ${READY("1789")}`) },
+  s11: { mode: "canvas", css: undefined, note: "close: a hound two body lengths from the crouched, dark visitor (no HUD)", setup: js(`${CLEAN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1452, -640, 330, 1);
+  ctx.player.setStance('crouch');
+  k.hunt.start({ x: 1452, z: -640, radius: 140, intensity: 0.5, hounds: 3, pikeur: false, seed: 5 });
+  k.hunt.freeze(true);
+  [[4.2, 14], [8, -10], [11, 26]].forEach(([d, a], i) => k.hunt.placeInView(i, d, a, false));
+  c.actions([{ f: 50, run: "k.hunt.freeze(false)" }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 1.6, up: 0.75, right: -2.2 }, look: { rel: 'player', fwd: 3.4, up: 0.7, right: 0.6 }, fov: 40 },
+    { f: 140, eye: { rel: 'player', back: 1.2, up: 0.7, right: -2.0 },  look: { rel: 'player', fwd: 3.4, up: 0.7, right: 0.6 }, fov: 38 },
+  ], { heading: 330 });
+  c.settle(30); c.markers(false);`) },
+  s12: { setup: js(`${CLEAN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1188, -1070, 250, 0);
+  k.hunt.start({ x: 1188, z: -1070, radius: 160, intensity: 0.9, hounds: 5, pikeur: true, seed: 7, mode: 'parforce' });
+  k.hunt.freeze(true);
+  k.hunt.placeInView(0, 24, 0, true);
+  [[20, -14], [22, -7], [21, 8], [25, 15], [27, -3]].forEach(([d, a], i) => k.hunt.placeInView(i + 1, d, a, true));
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 1.0, up: 1.5 }, look: { rel: 'player', fwd: 24, up: 2.2 }, fov: 36 },
+    { f: 140, eye: { rel: 'player', fwd: 4.0, up: 1.3 }, look: { rel: 'player', fwd: 24, up: 2.5 }, fov: 30 },
+  ], { avatar: false, heading: 250 });
+  c.settle(30); c.markers(false);`) },
+  s13a: { pre: 40, setup: js(`${CLEAN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1150, -1040, 245, -3);
+  k.lantern.refill(); k.lantern.toggle(true);
+  // no Pikeur in the chase: his glow renders as a black disc with a halo on some frames (a NaN in the bloom)
+  k.hunt.start({ x: 1170, z: -1050, radius: 200, intensity: 1, hounds: 6, pikeur: false, seed: 11 });
+  k.hunt.freeze(true);
+  ctx.input.simulate('KeyW', true, true); ctx.input.simulate('ShiftLeft', true, true);
+  // the pack is put on the runner's heels two frames before the take and let go
+  c.actions([{ f: -2, run: "[[10,0.5],[11.5,-2.5],[12.5,3],[14.5,-0.5],[16,2],[17,-3]].forEach(([b,r],i)=>{const p=cap.point({rel:'player',back:b,right:r,heading:245});try{k.hunt.place(i,p.x,p.z,245)}catch(e){}}); k.hunt.freeze(false); k.hunt.setState('chasing');" }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', right: -7, up: 1.3, fwd: 5 }, look: { rel: 'player', up: 1.0, back: 4 }, fov: 52 },
+    { f: 110, eye: { rel: 'player', right: -6, up: 1.1, fwd: 6 }, look: { rel: 'player', up: 1.0, back: 5 }, fov: 52, ease: 'linear' },
+  ], { heading: 245 });
+  // KNOWN: running hounds draw a black disc (with a bloom halo) on about every second frame, with or
+  // without the Pikeur and with bloom off. The edit uses the clean first 40 frames of s13a and
+  // punches in on s13b so the disc sits under the upper bar.
+  c.settle(10); c.markers(false);`) },
+  s13b: { pre: 0, setup: js(`
+  ctx.input.simulate('KeyW', true, true); ctx.input.simulate('ShiftLeft', true, true);
+  c.camera([
+    { f: 0,  eye: { rel: 'player', fwd: 6, up: 1.1, right: 0.9 }, look: { rel: 'player', up: 1.2, back: 8 }, fov: 42 },
+    { f: 80, eye: { rel: 'player', fwd: 5, up: 1.0, right: 0.5 }, look: { rel: 'player', up: 1.2, back: 8 }, fov: 42, ease: 'linear' },
+  ], { heading: 245 });`) },
+  s15a: { mode: "page", css: HUDCSS, pre: 0, frames: 70, note: "HUD (vitals, boss bar): the red ring fills under the visitor", setup: js(`
+  k.teleport(1276, -1238, 0, 2); c.settle(2);
+  ${BOSS_AT(5.5, 0)}
+  k.combat.freeze(true); c.settle(6);
+  k.combat.windup(window.__boss, undefined, 0.02); k.combat.freeze(false);
+  c.camera([
+    { f: 0,  eye: { rel: 'player', back: 5.0, up: 3.6, right: -3.2 }, look: { rel: 'player', fwd: 2.6, up: 1.2 }, fov: 52 },
+    { f: 90, eye: { rel: 'player', back: 4.4, up: 3.2, right: -3.0 }, look: { rel: 'player', fwd: 2.6, up: 1.2 }, fov: 52 },
+  ], { heading: 0 });`) },
+  s15b: { mode: "canvas", css: undefined, pre: 0, frames: 60, note: "the dodge roll out of the ring", setup: js(`
+  c.actions([{ f: 2, down: 'KeyA' }, { f: 4, tap: 'Space' }, { f: 30, up: 'KeyA' }]);`) },
+  s16a: { mode: "page", css: HUDCSS, pre: 10, frames: 70, note: "HUD (vitals, boss bar): the Bannlicht breaks the seal", setup: js(`
+  k.teleport(1276, -1238, 0, 2);
+  ${BOSS_AT(5, 0)}
+  try { k.combat.lock(window.__boss); } catch {}
+  c.actions([{ f: 8, tap: 'KeyG' }]);
+  c.camera([
+    { f: 0,  eye: { rel: 'player', back: 3.6, up: 1.6, right: -2.2 }, look: { rel: 'player', fwd: 4.5, up: 3.4 }, fov: 58 },
+    { f: 90, eye: { rel: 'player', back: 3.2, up: 1.5, right: -2.0 }, look: { rel: 'player', fwd: 4.5, up: 3.6 }, fov: 58 },
+  ], { heading: 0 });`) },
+  s16b: { mode: "canvas", css: undefined, pre: 0, frames: 70, note: "the Wuchthieb into the open book", setup: js(`
+  c.actions([{ f: 0, down: 'KeyW' }, { f: 12, up: 'KeyW' }, { f: 6, down: 'KeyK' }, { f: 24, up: 'KeyK' }, { f: 40, tap: 'KeyK' }]);`) },
+  s17: { setup: js(`${CLEAN}
+  ${era("1793-07")}${STAFF}
+  k.teleport(1140, -1120, 90, 3);
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 175 }); k.fx.fireTime(175);
+  try { k.fx.k3.phase('fire'); } catch {}
+  ctx.state.mutable.flags['fire.hold'] = true;
+  c.camera([
+    { f: 0,   eye: { x: 1128, z: -1128, h: 2.6 }, look: { x: 1262, z: -1124, h: 20 }, fov: 50 },
+    { f: 140, eye: { x: 1150, z: -1124, h: 3.4 }, look: { x: 1262, z: -1124, h: 21 }, fov: 50, ease: 'linear' },
+  ], { avatar: false, freeze: true });
+  ${READY("1793-07")}`) },
+  s18b: { pre: 0, frames: 80, setup: js(`
+  ${BOSS_AT(6.5, 90)}
+  k.combat.freeze(true); c.settle(6);
+  k.combat.windup(window.__boss, undefined, 0.1); k.combat.freeze(false);
+  c.actions([{ f: 16, down: 'KeyD' }, { f: 18, tap: 'Space' }, { f: 44, up: 'KeyD' }]);
+  c.camera([
+    { f: 0,  eye: { rel: 'player', back: 4.6, up: 1.6, right: 3.6 }, look: { rel: 'player', fwd: 4, up: 2.4 }, fov: 58 },
+    { f: 90, eye: { rel: 'player', back: 4.0, up: 1.4, right: 3.2 }, look: { rel: 'player', fwd: 4, up: 2.6 }, fov: 58 },
+  ], { heading: 90 });`) },
+  s19: { note: "simplified (the stair read as black): the run across the burning court to the door", pre: 30, wait: 1500, setup: js(`${CLEAN}
+  try { k.combat.sim().despawn('*'); } catch {}
+  k.fx.fire(true, { seconds: 300, clock: 175 }); k.fx.fireTime(175); ctx.state.mutable.flags['fire.hold'] = true;
+  c.standFacing(1214, -1119, 1262, -1125, 6);
+  ctx.input.simulate('ShiftLeft', true, true);
+  c.actions([{ f: -24, down: 'KeyW' }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 3.2, up: 0.7, right: 1.2 }, look: { x: 1262, z: -1125, h: 13 }, fov: 58 },
+    { f: 140, eye: { rel: 'player', back: 2.6, up: 0.6, right: 0.8 }, look: { x: 1262, z: -1125, h: 16 }, fov: 58, ease: 'linear' },
+  ], { heading: 94 });
+  c.settle(10); c.markers(false);`) },
+  s22a: { mode: "canvas", css: undefined, pre: 0, frames: 70, note: "the stomp: wind-up and red ring (no HUD)", setup: js(`
+  k.combat.freeze(true); c.settle(4);
+  k.combat.windup('trailer.stein', 'stampfen', 0.1);
+  k.combat.freeze(false);
+  c.camera([
+    { f: 0,  eye: { rel: 'player', back: 4.4, up: 2.8, right: -3.0 }, look: { rel: 'player', fwd: 4, up: 0.9 }, fov: 52 },
+    { f: 90, eye: { rel: 'player', back: 4.0, up: 2.5, right: -2.8 }, look: { rel: 'player', fwd: 4, up: 0.9 }, fov: 52 },
+  ], { heading: 300 });`) },
+  s22b: { mode: "canvas", css: undefined, pre: 0, frames: 70, note: "dodge, then the Wuchthieb into the crust", setup: js(`
+  c.actions([{ f: 0, down: 'KeyS' }, { f: 1, tap: 'Space' }, { f: 14, up: 'KeyS' }, { f: 16, down: 'KeyW' }, { f: 30, up: 'KeyW' }, { f: 22, down: 'KeyK' }, { f: 40, up: 'KeyK' }]);`) },
+};
+for (const s of Object.values(SESSIONS)) for (const shot of s.shots) if (OVERRIDES[shot.id]) Object.assign(shot, OVERRIDES[shot.id]);
+
+// s20: a slower push so Hanne stays in the picture
+for (const shot of SESSIONS.brand.shots) if (shot.id === "s20") shot.setup = shot.setup.replace("{ f: 140, eye: { rel: 'player', fwd: 4.0, up: 1.5 }", "{ f: 140, eye: { rel: 'player', fwd: 1.6, up: 1.55 }");
+
+// The fixed view, raised so the court and the Corps de logis show over the gate pavilions.
+// absolute heights from the first era captured in the session (the ground of 1796 and of today differs)
+const FRONT2 = `(window.__front ??= [{ f: 0, eye: { x: 1112, y: c.ground(1112, -1117) + 16, z: -1117 }, look: { x: 1262, y: c.ground(1262, -1124) + 6, z: -1124 }, fov: 40 }])`;
+for (const shot of SESSIONS.blick.shots) if (/^s23/.test(shot.id)) shot.setup = shot.setup.replace(`c.camera(${FRONT},`, `c.camera(${FRONT2},`);
+
+// Hero loops: the same locked-off camera on the February night (hero-loop-*) and on the fire
+// night (hero-fire-*). The palace sits right of centre in the upper half, the visitor small.
+// (second framing: tilted down so the palace sits in the upper half, the figure right of the page's headline zone)
+const HERO_CAM = `[{ f: 0, eye: { x: 1140, z: -1106, h: 1.6 }, look: { x: 1250, z: -1150, h: 4 }, fov: 42 }]`;
+for (const shot of SESSIONS.blick.shots) if (shot.id === "loop") shot.setup = js(`${CLEAN}
+  ${era("1793-02")}${STAFF}
+  try { k.scenery.windows('KB-B01', true); } catch {}
+  k.teleport(1155.7, -1109.9, 112, 0);
+  k.lantern.refill(); k.lantern.toggle(true);
+  c.camera(${HERO_CAM}, { freeze: true });
+  ${READY("1793-02")}`);
+SESSIONS.blick.shots.push({
+  id: "loopfire", frames: 420, pre: 60, wait: 3000, note: "HERO LOOP, fire variant: same camera, 28 July 1793, the visitor a small silhouette",
+  setup: js(`${CLEAN}
+  ${era("1793-07")}
+  k.teleport(1155.7, -1109.9, 112, 0);
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 175 }); k.fx.fireTime(175);
+  ctx.state.mutable.flags['fire.hold'] = true;
+  c.camera(${HERO_CAM}, { freeze: true });
+  ${READY("1793-07")}`),
+});
+
+// --- Stills, second round: reuse the trailer set-ups that held, frame them for the slots ------------
+const base = (id) => Object.values(SESSIONS).flatMap((x) => x.shots).find((x) => x.id === id);
+const from = (shotId, id, slot, at, note, extra = {}) => ({ ...base(shotId), id, slot, type: "still", frames: 1, at, mode: "canvas", css: undefined, note: `${slot}: ${note}`, ...extra });
+const keep = (id) => SESSIONS.stills.shots.find((x) => x.id === id);
+SESSIONS.stills.shots = [
+  { ...base("loop"), id: "h1-hero-1440", slot: "H1/H2", type: "still", frames: 1, note: "H1/H2: the hero loop's framing at 2560 x 1440" },
+  still("j1-heute-wide", "J1", "the tour group from behind on the forest path", `${CLEAN}${TOUR("wind", "reh")}
+  const g = c.behindGroup(8);
+  c.actions([{ f: -20, down: 'KeyW' }]);
+  c.camera([
+    { f: 0,   eye: { rel: 'player', back: 1.5, up: 2.2, right: -0.8 }, look: { rel: 'player', fwd: 14, up: 1.0 }, fov: 45 },
+    { f: 130, eye: { rel: 'player', back: 1.5, up: 2.0, right: 0.4 },  look: { rel: 'player', fwd: 14, up: 1.1 }, fov: 45, ease: 'linear' },
+  ], { avatar: false, heading: g.head });
+  c.settle(20); c.markers(false);`, { pre: 20, at: 70, wait: 1500 }),
+  still("j1b-heute-trog", "J1b", "the trough of the spring with the glint of the brass compass", `${CLEAN}
+  try { k.people.clear(); } catch {}
+  ${era("today", "tour")}
+  k.teleport(1062.2, -838.3, 330, -10);
+  c.camera([{ f: 0, eye: { x: 1060.3, z: -833.9, h: 1.55 }, look: { x: 1058.9, z: -831.2, h: 0.55 }, fov: 40 }], { avatar: false, freeze: true });
+  ${READY("today")}`),
+  keep("d1-heute-weg"),
+  keep("o1-quelle-heute"),
+  keep("o2-quelle-1789"),
+  from("s08", "j2-1789-wide", "J2", 60, "the palace from the court of honour, the visitor with the staff"),
+  still("j2b-1789-hanne", "J2b", "Hanne (spawned at the building site), three-quarter close", `${CLEAN}
+  ${era("1789")}
+  k.teleport(1280, -1240, 20, 0);
+  try { k.npc.spawn({ npc: 'hanne', x: 1282, z: -1235, era: '1789', yaw: 200, look: 'solid' }); } catch (e) { console.error('hanne ' + e.message); }
+  c.settle(30);
+  const h = c.npcPos('hanne');
+  c.camera([{ f: 0, eye: { x: h.x - 1.2, y: h.y + 1.5, z: h.z - 2.4 }, look: { x: h.x, y: h.y + 1.35, z: h.z }, fov: 34 }], { avatar: false, freeze: true });
+  ${READY("1789")}`),
+  still("d4-kampf-schuldbuch", "D4", "the Bannlicht against the Schuldbuch, ring on the ground, no bars", `${CLEAN}
+  ${era("1789", "dusk")}${STAFF}
+  k.teleport(1276, -1238, 0, 2);
+  window.__boss = k.combat.spawn('schuldbuch', { boss: true, dist: 9 });
+  c.settle(190);
+  ${BOSS_AT(5, 0)}
+  try { k.combat.lock(window.__boss); } catch {}
+  c.actions([{ f: 8, tap: 'KeyG' }]);
+  c.camera([{ f: 0, eye: { rel: 'player', back: 3.8, up: 1.6, right: -2.6 }, look: { rel: 'player', fwd: 4.5, up: 2.6 }, fov: 58 }], { heading: 0 });
+  c.markers(false);`, { pre: 4, at: 15 }),
+  keep("j3-1793-02-wide"),
+  { ...keep("j3b-1793-02-meute"), setup: keep("j3b-1793-02-meute").setup.replace("k.teleport(1452, -640, 330, 1);", "k.setEra('1793-02'); c.settle(8); k.teleport(1452, -640, 330, 1);") },
+  { ...keep("d3-1793-02-schleichen"), setup: keep("d3-1793-02-schleichen").setup.replace("k.teleport(1452, -640, 330, 1);", "k.setEra('1793-02'); c.settle(8); k.teleport(1452, -640, 330, 1);") },
+  from("s17", "j4-1793-07-wide", "J4", 100, "the palace burning under a dark sky"),
+  from("s20", "j4b-1793-07-festsaal", "J4b", 100, "the ballroom in smoke and fire with the chandelier"),
+  { ...from("s20", "d5-1793-07-wahl", "D5", 4, "the choice in the burning ballroom: Hanne waiting, the three things marked on the floor; no UI, no outcome"),
+    setup: base("s20").setup.replace("look: { rel: 'player', fwd: 20, up: 1.9 }, fov: 55 }", "look: { rel: 'player', fwd: 20, up: 1.7, right: 3.2 }, fov: 62 }") },
+  still("j5-1796-wide", "J5", "the roofless ruin from the court, low cold sun", `${CLEAN}
+  ${era("1796")}
+  k.teleport(1200, -1117, 92, 2);
+  c.camera([{ f: 0, eye: { x: 1192, z: -1110, h: 2.0 }, look: { x: 1262, z: -1124, h: 7 }, fov: 56 }], { freeze: true });
+  ${READY("1796")}`),
+  still("j5b-1796-steinfresser", "J5b", "a Steinfresser's stomp: stone, crystal heart, the ring", `${CLEAN}
+  ${era("1796")}${STAFF}
+  k.teleport(500, -896, 300, 0);
+  k.combat.spawn('steinfresser', { count: 3, dist: 6, group: 'trailer.stein' });
+  c.settle(60);
+  k.combat.freeze(true); c.settle(4);
+  k.combat.windup('trailer.stein', 'stampfen', 0.1); k.combat.freeze(false);
+  c.camera([{ f: 0, eye: { rel: 'player', back: 1.5, up: 1.0, right: -2.4 }, look: { rel: 'player', fwd: 5, up: 1.0 }, fov: 46 }], { heading: 300 });
+  c.markers(false);`, { pre: 0, at: 14 }),
+  still("d2-heute-foto", "D2", "the phone's viewfinder with doe and fawn", `${CLEAN}
+  try { k.people.clear(); } catch {}
+  ${era("today", "tour")}
+  k.teleport(700, -700, 180, 0);
+  c.settle(10);
+  const d = k.animals.demo();
+  c.settle(20);
+  try { k.animals.calm('ricke', 900); k.animals.calm('kitz', 900); } catch {}
+  const a = k.animals.list().find((x) => x.kind && /ricke|reh|doe/i.test(x.id + x.kind)) ?? k.animals.list()[0];
+  const b = c.bearing(ctx.player.position.x, ctx.player.position.z, a.x, a.z);
+  const dd = c.point({ rel: 'player', heading: b, fwd: Math.max(0, a.dist - 11) });
+  k.teleport(dd.x, dd.z, b, -2);
+  ctx.player.setStance('crouch');
+  c.gameCamera();
+  c.settle(20);
+  try { k.skills.all(); } catch {}
+  ctx.state.mutable.flags['photo.unlocked'] = true;
+  k.photo.open();
+  c.settle(40);
+  if (!k.photo.state().open) { ctx.input.simulate('KeyN', true, true); c.settle(4); ctx.input.simulate('KeyN', false, true); c.settle(60); }
+  try { k.photo.zoom(2); } catch {}
+  c.settle(60);
+  console.error('photo state ' + JSON.stringify(k.photo.state()) + ' animals ' + JSON.stringify(k.animals.list()));
+  await c.ready('today'); c.markers(false);`, { mode: "page", css: `.kq-bullet-time,.kq-click-to-play,[data-testid="pilot-strip"],.kq-toasts,.kq-tl,.kq-prompt,.kq-caption-stack,.kq-dock-vitals,.kq-dock-feed,.kq-compass,canvas.kq-minimap,.kq-stance,.kq-oil,.kq-threat,.kq-layer[data-layer="story"],.kq-layer[data-layer="progression"],.kq-layer[data-layer="skills"],.kq-layer[data-layer="combat"],.kq-layer[data-layer="hunt"],.kq-layer[data-layer="npc-glyphs"]{display:none!important} html,body{cursor:none!important}`, pre: 10 }),
+];
+
+// D2 (the phone's viewfinder with the deer) did not open through the debug hooks in two tries
+// (kq.photo.open() and the N key outside the tour's own flow); it is left out, see REVIEW.md.
+SESSIONS.stills.shots = SESSIONS.stills.shots.filter((x) => x.id !== "d2-heute-foto");
 
 // --- The probe: every recipe once, small and short, to find what does not behave as read ----------
 SESSIONS.probe = {

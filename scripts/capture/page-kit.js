@@ -243,7 +243,7 @@ window.__cap = (() => {
   const bearing = (ax, az, bx, bz) => (Math.atan2(bx - ax, -(bz - az)) * 180) / Math.PI;
   /** The tour group: centroid, rear point and walking direction (from the walkers' own headings). */
   function group() {
-    const ws = k.walk.list().filter((w) => w.visible !== false);
+    const ws = k.walk.list();
     if (!ws.length) throw new Error("no tour group");
     const cx = ws.reduce((a, w) => a + w.x, 0) / ws.length;
     const cz = ws.reduce((a, w) => a + w.z, 0) / ws.length;
@@ -269,6 +269,12 @@ window.__cap = (() => {
     k.teleport(x, z, bearing(x, z, tx, tz), pitch);
   }
 
-  const api = { bearing, group, behindGroup, standFacing, camera, gameCamera, begin, actions, hold, releaseAll, settle, frame, grab, frameAndGrab, markers, ready, boot, point, heading, ground, state: S };
+  /** A story NPC from kq.npc.list(): { x, y (its floor), z }. */
+  function npcPos(id) {
+    const n = k.npc.list().find((v) => v.npc === id);
+    if (!n) throw new Error("no npc " + id);
+    return { x: n.x, y: n.y, z: n.z };
+  }
+  const api = { npcPos, bearing, group, behindGroup, standFacing, camera, gameCamera, begin, actions, hold, releaseAll, settle, frame, grab, frameAndGrab, markers, ready, boot, point, heading, ground, state: S };
   return api;
 })();
