@@ -1,12 +1,29 @@
 # Karlsberg Quest: intro trailer, hero loop and stills
 
-A HyperFrames project (HTML rendered to video) for the landing page of
+A [HyperFrames](https://hyperframes.heygen.com) project (HTML rendered to video) that makes the
+75-second intro trailer, the two hero loops and the stills for the landing page of
 [Karlsberg Quest](https://schloss-karlsberg.github.io/karlsberg-quest/), a free, open-source
-action RPG for the browser set on the real Karlsberg near Homburg.
+action RPG for the browser set on the real Karlsberg near Homburg (Saarland).
 
-**Status: final.** All footage and stills are captured from a production build of the game
-(`origin/main` 583258fa) on its highest graphics tier; `export/` holds the deliverables and
-`export/manifest.json` describes them.
+- The game: [schloss-karlsberg/karlsberg-quest](https://github.com/schloss-karlsberg/karlsberg-quest),
+  played at https://schloss-karlsberg.github.io/karlsberg-quest/
+- The landing page that shows the results:
+  [schloss-karlsberg/schloss-karlsberg.github.io](https://github.com/schloss-karlsberg/schloss-karlsberg.github.io),
+  live at https://schloss-karlsberg.github.io/
+
+**What is in this repository and what is not.** Here: the composition (`index.html`,
+`compositions/`), the words per language, the shot list, the capture and export scripts, the
+prepared audio (CC0 music and effects, the game's own CC0 synthetic voice clips and recorded game
+sounds, all listed in `CREDITS.md`), the fonts with their licences, the captions and the export
+manifest. **Not here** (too large; all git-ignored): the captured frame sequences and footage
+clips, the renders and the exported videos. A fresh clone therefore cannot render the film as it
+is: re-capture the footage from the game as described under [Capture](#capture-phase-2), or take
+the finished trailers, hero loops and stills from the landing page repository, where they are
+served from `site/media/` (sources of the stills in `media/`).
+
+**Status: final.** All footage and stills were captured from a production build of the game
+(`origin/main` 583258fa, after v0.15.2) on its highest graphics tier; `export/manifest.json`
+describes the deliverables.
 
 | File | What |
 | --- | --- |
@@ -27,7 +44,7 @@ scripts/hf.sh preview --background --no-open    # prints http://localhost:<port>
 scripts/hf.sh preview --stop
 ```
 
-`scripts/hf.sh` runs the HyperFrames CLI with usage telemetry off. Needs Node.js 22.19+ and FFmpeg.
+`scripts/hf.sh` runs the pinned HyperFrames CLI (`npx hyperframes@0.10.27`) with usage telemetry off. Needs Node.js 22.19+ and FFmpeg.
 
 ## Check and render
 
@@ -50,21 +67,24 @@ The film is 28 bars of 90 BPM: one bar is 80 frames. Keep cuts on multiples of 8
 
 `scripts/fetch-sources.sh` downloads the raw music and effects (all CC0) into `tmp/`;
 `scripts/prep-audio.sh` cuts, shapes and levels them into `assets/audio/` and takes Laub's lines
-from the game checkout (`KQ_REF`, default `../kq-intro-ref`). The mix lives in `index.html`
+from a checkout of the game repository (`KQ_REF`, default `../kq-intro-ref`). The mix lives in `index.html`
 (`data-volume`, `data-automation`); `scripts/export.mjs` masters the result to -15 LUFS / -1 dBTP.
 
 ## Capture (phase 2)
 
-Only one browser with the game may run on this machine at a time, and it overheats easily: run a
-session, let it finish, check `uptime`, then the next. The runner waits while the load average
-is 8 or more.
+You need a checkout of the game repository with a production build. The scripts find it through
+`KQ_REF` (default: a sibling directory `../kq-intro-ref`) and expect the build served at `KQ_URL`
+(default `http://127.0.0.1:5391/`). Capture is heavy on the GPU: run one session at a time, with
+no other browser running the game. The runner waits while the load average is `KQ_MAX_LOAD`
+(default 8) or more.
 
 ```sh
-# once: a production build of the game's current main, in a throwaway worktree
-git -C ../karlsberg-quest fetch origin && git -C ../karlsberg-quest worktree add --detach ../kq-intro-ref origin/main
+# once: a production build of the game's current main, next to this project
+git clone https://github.com/schloss-karlsberg/karlsberg-quest.git ../kq-intro-ref
 (cd ../kq-intro-ref && pnpm install && pnpm build)
+# or point KQ_REF at an existing checkout of the game repository: export KQ_REF=/path/to/checkout
 
-lsof -i :5391 || node scripts/capture/serve.mjs &          # static server for ../kq-intro-ref/dist
+node scripts/capture/serve.mjs &                            # static server for $KQ_REF/dist on port 5391
 node scripts/capture/run.mjs --list                         # the plan, no browser
 node scripts/capture/run.mjs --session probe                # 640x360, 6 frames per recipe: fix what breaks
 node scripts/capture/run.mjs --session heute                # then one session at a time:
@@ -156,3 +176,15 @@ the night of the fire), each 12 s and seamless (the last 2 s dissolve into the f
 lower third darkened; and 17 stills at 2560 × 1440 for the landing page's slots
 (`stills-meta.json`). H1 is the first frame of the encoded loop, H2 a 4:5 crop of the same
 framing, T1 a wordless frame of the trailer.
+
+## Credits
+
+Every asset with its source and licence is listed in [`CREDITS.md`](CREDITS.md). Everything the
+footage shows carries the game's own credits, and the palace reconstruction is CC BY-SA 2.0 DE:
+its attribution line (in `CREDITS.md`) must accompany the trailer, the hero loops and every still
+that shows the palace.
+
+## Licence
+
+No licence has been chosen for this repository yet; third-party material keeps its own licence
+as listed in [`CREDITS.md`](CREDITS.md).

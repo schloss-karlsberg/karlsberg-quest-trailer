@@ -1,7 +1,7 @@
 #!/bin/bash
-# Runs the HyperFrames CLI through the skill launcher with usage telemetry off.
+# Runs the pinned HyperFrames CLI with usage telemetry off.
 # Nothing about this project is sent to outside services.
+# Set HYPERFRAMES_LAUNCHER to the path of a local HyperFrames launcher script to use that instead.
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1
-LAUNCHER="${HYPERFRAMES_LAUNCHER:-$HOME/.claude/skills/hyperframes/scripts/plugin-cli.mjs}"
-if [ -f "$LAUNCHER" ]; then exec node "$LAUNCHER" "$@"; fi
+if [ -n "$HYPERFRAMES_LAUNCHER" ] && [ -f "$HYPERFRAMES_LAUNCHER" ]; then exec node "$HYPERFRAMES_LAUNCHER" "$@"; fi
 exec npx --yes hyperframes@0.10.27 "$@"
