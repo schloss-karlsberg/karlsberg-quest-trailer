@@ -214,6 +214,8 @@ if (want("manifest")) {
     }
     files.push(e);
   }
+  const ucFile = join(OUT, "usecases/usecases.json");
+  const usecases = existsSync(ucFile) ? { dir: "usecases/", index: "usecases/usecases.json", loops: JSON.parse(readFileSync(ucFile, "utf8")).loops.map((l) => ({ name: l.name, duration: l.duration, palace: l.palace, bytes: l.bytes })) } : undefined;
   const stills = existsSync(join(OUT, "stills.json")) ? JSON.parse(readFileSync(join(OUT, "stills.json"), "utf8")).length : 0;
   writeFileSync(join(OUT, "manifest.json"), JSON.stringify({
     title: "Karlsberg Quest: trailer, hero loop and stills",
@@ -229,6 +231,7 @@ if (want("manifest")) {
       also: "Terrain: © GeoBasis-DE/LVGL-SL (2026), dl-de/by-2-0, data processed. Paths, water, places: © OpenStreetMap contributors, ODbL 1.0. Music: “The Leviathan” by Eldritch Grim, CC0. See CREDITS.md.",
     },
     stills,
+    usecases,
     files,
   }, null, 1));
   console.log(`manifest: ${files.length} files, ${stills} stills, status ${STATUS}`);

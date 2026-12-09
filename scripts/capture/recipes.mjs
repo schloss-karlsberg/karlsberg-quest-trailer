@@ -887,12 +887,164 @@ SESSIONS.stills.shots = [
 // (kq.photo.open() and the N key outside the tour's own flow); it is left out, see REVIEW.md.
 SESSIONS.stills.shots = SESSIONS.stills.shots.filter((x) => x.id !== "d2-heute-foto");
 
+// --- Use cases: five short loops for the landing page's "Was du tust" section ---------------------
+// Each is captured at 1920 x 1080 for 7 s with the film grain off and a camera that does not
+// move (so the tail can dissolve into the head); scripts/usecases.mjs closes and encodes them.
+const UC_BEGIN = `c.hook(null); c.grain(false);`;
+SESSIONS.usecases = {
+  title: "Use-case loops: Gehen, Fotografieren, Schleichen, Kämpfen, Wählen",
+  size: [1920, 1080],
+  shots: [
+    {
+      id: "uc-gehen", frames: 228, pre: 40, wait: 2000, note: "today: the visitor crosses the clearing where the palace stood; locked-off, empty at both ends",
+      setup: js(`${CLEAN}${UC_BEGIN}
+  try { k.people.clear(); } catch {}
+  ${era("today", "tour")}
+  // walking east along the path; the camera stands south of it and looks north into the light
+  k.teleport(1194.6, -1117.9, 84, -2);   // this line passes in front of the bench (a start 0.9 m further north walks into it)
+  c.camera([{ f: 0, eye: { x: 1213.0, z: -1109.5, h: 1.25 }, look: { x: 1208.5, z: -1117.7, h: 1.45 }, fov: 36 }], { freeze: false });
+  c.actions([{ f: -6, down: 'KeyW' }]);
+  ${READY("today")}`),
+    },
+    {
+      id: "uc-schleichen", frames: 210, pre: 20, wait: 2000, note: "February 1793: crouched, lantern out, a hound passes on its beat; locked-off",
+      setup: js(`${CLEAN}${UC_BEGIN}
+  ${era("1793-02")}${STAFF}
+  k.teleport(1452, -640, 330, 1);
+  ctx.player.setStance('crouch');
+  const a = c.fix({ rel: 'player', fwd: 5.0, right: -14.5, heading: 330 }), b = c.fix({ rel: 'player', fwd: 5.6, right: 12, heading: 330 });
+  // the beat's speed is a multiplier of the sentry walk (about 0.57 m/s): 4 gives a trot of about 2.3 m/s
+  k.hunt.start({ x: 1452, z: -640, radius: 60, intensity: 0.2, hounds: 1, pikeur: false, seed: 5, mode: 'patrol', sight: 0.5, beats: [{ a: { x: a.x, z: a.z }, b: { x: b.x, z: b.z }, speed: 4 }] });
+  c.settle(4);
+  try { k.hunt.place(0, a.x, a.z, 60); k.hunt.setState('calm'); } catch (e) { console.error('hunt ' + e.message); }
+  const eye = c.fix({ rel: 'player', back: 3.0, up: 1.0, right: -2.6, heading: 330 }), look = c.fix({ rel: 'player', fwd: 5.2, up: 0.6, right: -0.5, heading: 330 });
+  c.camera([{ f: 0, eye, look, fov: 42 }], { freeze: true });
+  c.settle(20); c.markers(false);`),
+    },
+    {
+      id: "uc-kaempfen", frames: 200, pre: 180, wait: 1500, note: "the Schuldbuch: ring, roll out of it, Bannlicht, back in, Wuchthieb; a 6 s cycle played twice, the second one kept",
+      setup: js(`${CLEAN}${UC_BEGIN}
+  ${era("1789", "dusk")}${STAFF}
+  k.teleport(1275, -1247, 0, 2);                      // open ground north of the building site (a wall stands 8 m south of 1276,-1238)
+  k.lantern.refill(); k.lantern.toggle(true);        // the Bannlicht leaves the lantern lit: lit throughout
+  window.__boss = k.combat.spawn('schuldbuch', { boss: true, dist: 9 });
+  c.settle(200);
+  ${BOSS_AT(4.0, 0)}
+  try { k.combat.lock(window.__boss); } catch {}
+  const P0 = { x: ctx.player.position.x, z: ctx.player.position.z };
+  // from the side: straight behind, the game makes the visitor see-through so the locked target shows
+  const eye = c.fix({ rel: 'player', back: 10, up: 3.4, right: -5.5, heading: 0 }), look = c.fix({ rel: 'player', back: 1.2, up: 0.9, right: 0.6, heading: 0 });
+  c.camera([{ f: 0, eye, look, fov: 50 }], { freeze: false });
+  k.combat.freeze(true);
+  c.settle(40);
+  // One cycle is T frames. S rolls back (south), W walks forward again along the same line; the
+  // walk ends at the closest approach to the start spot, so every cycle starts from the same place.
+  const T = 180;
+  c.state.data = { P0, T, back: -1, prev: 1e9 };
+  c.hook((f, k, ctx, cap) => {
+    const d = cap.state.data, p = ((f % d.T) + d.T) % d.T, pl = ctx.player.position;
+    const tap = (code) => { ctx.input.simulate(code, true, true); d.release = code; };
+    if (d.release && p !== d.tapAt) { ctx.input.simulate(d.release, false, true); d.release = null; }
+    const dist = Math.hypot(pl.x - d.P0.x, pl.z - d.P0.z);
+    if (p === 0) { d.back = -1; d.prev = 1e9; cap.hold('KeyW', false); cap.hold('KeyK', false); cap.hold('KeyS', false); }
+    if (p === 2) { k.combat.windup(window.__boss, undefined, 0.02); k.combat.freeze(false); }
+    if (p === 22) cap.hold('KeyS', true);
+    if (p === 24) { tap('Space'); d.tapAt = p; }
+    if (p === 40) cap.hold('KeyS', false);
+    if (p === 50) k.combat.freeze(true);              // one blow, then the book only hovers
+    if (p === 54) { tap('KeyG'); d.tapAt = p; }
+    if (p === 70) cap.hold('KeyW', true);
+    if (p > 74 && d.back < 0 && (dist < 0.1 || (dist < 1.0 && dist > d.prev + 1e-4) || p > 125)) { d.back = p; cap.hold('KeyW', false); cap.hold('KeyK', true); }
+    if (d.back >= 0 && p === d.back + 16) cap.hold('KeyK', false);
+    d.prev = dist;
+  });
+  c.markers(false);`),
+    },
+    {
+      id: "uc-waehlen", frames: 210, pre: 20, wait: 2500, note: "the burning Festsaal: Hanne and the three marked things; locked-off, no UI",
+      setup: js(`${CLEAN}${UC_BEGIN}
+  try { k.story.start('Gast'); } catch {}
+  k.story.goto('k3', 'k3_4'); k.story.flush();
+  ${era("1793-07")}
+  k.fx.fire(false); k.fx.fire(true, { seconds: 300, clock: 120 }); ctx.state.mutable.flags['fire.hold'] = true;
+  const hall = 'B01.2.og-festsaal';
+  if (!k.interiors.enter(hall, { u: 0.08, v: 0.5, toU: 1, toV: 0.5, pitch: 4 })) throw new Error('could not enter the Festsaal');
+  c.settle(6);
+  k.interiors.fire(hall, 'burning');
+  for (const r of k.interiors.list()) if (r.building === 'KB-B01' && r.storey === 2 && r.roomId !== hall) k.interiors.fire(r.id, 'smoke');
+  for (let i = 0; i < 80; i++) ctx.loop.renderOnce(0.1);
+  const eye = c.fix({ rel: 'player', back: 0.5, up: 1.6 }), look = c.fix({ rel: 'player', fwd: 20, up: 1.6, right: 6.5 });
+  c.camera([{ f: 0, eye, look, fov: 56 }], { avatar: false, freeze: true });
+  c.settle(10); c.markers(false);`),
+    },
+    {
+      id: "uc-fotografieren", frames: 330, pre: 10, mode: "page", note: "today, the tour's deer stop (t10), reached through the tour's own flow: the phone's viewfinder at 2x with doe and fawn",
+      css: `.kq-bullet-time,.kq-click-to-play,[data-testid="pilot-strip"],.kq-toasts,.kq-tl,.kq-prompt,.kq-compass,canvas.kq-minimap,.kq-dock-vitals,.kq-dock-feed,.kq-dock-boss,.kq-stance,.kq-oil,.kq-threat,.kq-threat-edge,.kqs-dlg,.kqs-card,.kq-subtitles,.kq-photo-hint,.kq-photo-touch-hint,.kq-photo-note,.kq-layer[data-layer="progression"],.kq-layer[data-layer="skills"],.kq-layer[data-layer="npc-glyphs"],.kq-layer[data-layer="quests"],[data-testid="waymark"]{display:none!important} html,body{cursor:none!important}`,
+      setup: js(`${CLEAN}${UC_BEGIN}
+  const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+  const beat = () => k.story.state().beat;
+  // the tour as the game's own e2e helpers play it (e2e/helpers/tour.ts): start, greet, follow the guide
+  const follow = async (target, seconds) => {
+    for (let s = 0; s < seconds && beat() !== target; s++) {
+      const g = k.walk.list().find((n) => n.npc === 'imhoff');
+      const p = ctx.player.position;
+      if (g && Math.hypot(p.x - g.x, p.z - g.z) > 12) k.teleport(g.x + Math.sin(g.yaw) * 4, g.z + Math.cos(g.yaw) * 4, (-g.yaw * 180) / Math.PI, -6);
+      k.story.finishTyping();
+      k.step(60);
+      if (s % 10 === 9) await nap(0);
+    }
+    if (beat() !== target) throw new Error('beat ' + target + ' not reached, at ' + beat());
+  };
+  if (k.story.state().chapter !== 'tour' || !/^t(10|11)$/.test(beat() ?? '')) {
+    k.story.start('Gast'); k.step(30); k.step(120);
+    k.teleport(526, -773, 215, -4); k.step(30);
+    await follow('t2', 30);
+    for (let i = 0; i < 30 && !k.state().flags['tour.station1.ready']; i++) { k.story.finishTyping(); k.step(60); }
+    const g = k.walk.list().find((n) => n.npc === 'imhoff');
+    k.teleport(g.x + 1.6, g.z + 1.2, Math.atan2(-1.6, 1.2) * 180 / Math.PI, -4); k.step(10);
+    k.press('KeyE', 2);
+    for (let i = 0; i < 6 && k.npc.state().busy; i++) { k.npc.finish(); k.npc.advance(); }
+    k.npc.close();
+    await follow('t10', 600);
+    k.step(180); k.step(181);                       // the deer close-up plays out
+    for (let i = 0; i < 80 && k.photo.state().blocked === 'scene'; i++) { ctx.loop.renderOnce(0); await nap(50); }
+    k.photo.open();
+    for (let i = 0; i < 20 && k.photo.state().blocked === 'dialog'; i++) k.step(60);
+  }
+  const t = k.photo.targets();
+  const ricke = t.find((d) => d.id === 'reh.ricke')?.at, kitz = t.find((d) => d.id === 'reh.kitz')?.at;
+  if (!ricke || !kitz) throw new Error('no deer at the stop');
+  try { for (const a of k.animals.list()) k.animals.calm(a.id, 900); } catch {}
+  const cx = (ricke.x + kitz.x) / 2, cz = (ricke.z + kitz.z) / 2, cy = (ricke.y + kitz.y) / 2;
+  const dx = 727.4 - cx, dz = -751.5 - cz, len = Math.hypot(dx, dz), D = 6.5;
+  const px = cx + (dx / len) * D, pz = cz + (dz / len) * D;
+  ctx.player.setStance('crouch');
+  k.teleport(px, pz, (Math.atan2(cx - px, pz - cz) * 180) / Math.PI, (Math.atan2(cy - ctx.world.heightAt(px, pz) - 1.05, D) * 180) / Math.PI);
+  k.step(20);
+  const opened = k.photo.open();
+  k.photo.zoom(2);
+  k.step(40);
+  for (let i = 0; i < 40 && ctx.player.rig.fovScale !== 2; i++) ctx.loop.renderOnce(ctx.loop.dt);
+  console.error('foto ' + JSON.stringify({ beat: beat(), animals: k.animals.list(), ricke, kitz, player: [ctx.player.position.x, ctx.player.position.y, ctx.player.position.z, c.heading()], judge: k.photo.judge('reh.ricke'), state: k.photo.state() }));
+  if (!k.photo.state().open) throw new Error('viewfinder not open: ' + JSON.stringify(k.photo.state()) + ' opened=' + opened);
+  c.markers(false);`),
+    },
+  ],
+};
+// the missing still D2: the same set-up at 2560 x 1440 (run as its own session, the page is new)
+// The viewfinder is DOM: at a CSS viewport of 960 x 540 and device scale factor 2 its frame, clock
+// and zoom buttons are twice as large in the picture (the 3D view is drawn at 1200 x 675, the
+// tier's pixel-ratio cap, and scaled by the browser).
+SESSIONS["usecases-foto"] = { title: "Use-case loop Fotografieren (viewfinder UI at 2x)", size: [1920, 1080], dsf: 2, shots: SESSIONS.usecases.shots.filter((x) => x.id === "uc-fotografieren") };
+SESSIONS.usecases.shots = SESSIONS.usecases.shots.filter((x) => x.id !== "uc-fotografieren");
+SESSIONS.d2 = { title: "Still D2: the phone's viewfinder with the deer, 2560 x 1440", size: [2560, 1440], dsf: 2, shots: [{ ...SESSIONS["usecases-foto"].shots[0], id: "d2-heute-foto", slot: "D2", type: "still", frames: 1, pre: 30, note: "D2: the phone's viewfinder with doe and fawn" }] };
+
 // --- The probe: every recipe once, small and short, to find what does not behave as read ----------
 SESSIONS.probe = {
   title: "Probe: every recipe at 640x360, 6 frames each (first thing to run in phase 2)",
   size: [640, 360],
   shots: Object.entries(SESSIONS)
-    .filter(([n]) => n !== "probe")
+    .filter(([n]) => !["probe", "usecases", "usecases-foto", "d2"].includes(n))
     .flatMap(([, s]) => s.shots)
     .map((s) => ({ ...s, type: undefined, frames: Math.min(6, s.frames), pre: Math.min(s.pre ?? 0, 10), wait: Math.min(s.wait ?? 0, 500) })),
 };

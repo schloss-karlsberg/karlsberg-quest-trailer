@@ -12,7 +12,7 @@ window.__cap = (() => {
   const ctx = k.ctx;
   const loop = ctx.loop;
   const OWNER = "trailer";
-  const S = { keys: null, opts: {}, tick0: 0, acts: [], held: new Set(), frame: 0, hidden: [] };
+  const S = { keys: null, opts: {}, tick0: 0, acts: [], held: new Set(), frame: 0, hidden: [], hook: null, noGrain: false, data: {} };
 
   const rad = (d) => (d * Math.PI) / 180;
   const ground = (x, z) => ctx.world.heightAt(x, z);
@@ -155,6 +155,19 @@ window.__cap = (() => {
     }
   }
 
+  /** A function run before every output frame: hook((f, k, ctx, cap) => { ... }); hook(null) clears it. */
+  function hook(fn) {
+    S.hook = fn;
+  }
+  /** The game's film grain off (loops for the web compress far better without it). */
+  function grain(on) {
+    S.noGrain = !on;
+  }
+  /** The absolute form of a point, so a camera can stay fixed while the player moves. */
+  function fix(p) {
+    const q = point(p);
+    return { x: q.x, y: q.y, z: q.z };
+  }
   /** Advance the game by n fixed ticks without keeping a picture (settling, pre-roll). */
   function settle(ticks = 60, draw = true) {
     for (let i = 0; i < ticks; i++) {
@@ -167,6 +180,12 @@ window.__cap = (() => {
   /** One output frame: two fixed ticks, each presented at dt 1/60, the second one drawn and kept. */
   function frame() {
     runActions(S.frame);
+    if (S.hook) S.hook(S.frame, k, ctx, api);
+    if (S.noGrain) {
+      try {
+        ctx.post.uniforms.uGrain.value = 0;
+      } catch {}
+    }
     loop.advance(1);
     loop.renderOnce(1 / 60);
     releaseTaps();
@@ -275,6 +294,6 @@ window.__cap = (() => {
     if (!n) throw new Error("no npc " + id);
     return { x: n.x, y: n.y, z: n.z };
   }
-  const api = { npcPos, bearing, group, behindGroup, standFacing, camera, gameCamera, begin, actions, hold, releaseAll, settle, frame, grab, frameAndGrab, markers, ready, boot, point, heading, ground, state: S };
+  const api = { npcPos, hook, grain, fix, bearing, group, behindGroup, standFacing, camera, gameCamera, begin, actions, hold, releaseAll, settle, frame, grab, frameAndGrab, markers, ready, boot, point, heading, ground, state: S };
   return api;
 })();

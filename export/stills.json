@@ -402,6 +402,39 @@
   }
  },
  {
+  "file": "stills/d2-heute-foto.png",
+  "slot": "D2",
+  "shows": "The phone camera in use at the tour's deer stop: the viewfinder at 2x with the roe doe and her fawn grazing. The viewfinder frame is the game's own UI.",
+  "where": "Today, deer glade of the guided tour (x 698, z -773), from 6.5 m, reached through the tour's own flow (beat t10)",
+  "focus": [
+   0.5,
+   0.52
+  ],
+  "alt": {
+   "de": "Im Sucher der Handykamera äsen eine Ricke und ihr Kitz zwischen den Bäumen.",
+   "en": "In the phone camera's viewfinder a roe doe and her fawn graze between the trees."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/d2-heute-foto-1280.jpg",
+    "webp": "stills/d2-heute-foto-1280.webp",
+    "avif": "stills/d2-heute-foto-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/d2-heute-foto-1920.jpg",
+    "webp": "stills/d2-heute-foto-1920.webp",
+    "avif": "stills/d2-heute-foto-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/d2-heute-foto-2560.jpg",
+    "webp": "stills/d2-heute-foto-2560.webp",
+    "avif": "stills/d2-heute-foto-2560.avif"
+   },
+   "master": "stills/d2-heute-foto.png"
+  }
+ },
+ {
   "file": "stills/d3-1793-02-schleichen.png",
   "slot": "D3",
   "shows": "Sneaking: crouched, the lantern out, hounds within a few metres.",

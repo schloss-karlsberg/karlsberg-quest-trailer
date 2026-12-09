@@ -97,7 +97,10 @@ async function runSession(name, session, outRoot) {
   });
   const log = [];
   try {
-    const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: "de-DE" });
+    // `dsf`: a smaller CSS viewport at a device scale factor, so the game's DOM UI (the phone's
+    // viewfinder) is drawn larger; the page screenshot is still w x h
+    const dsf = session.dsf ?? 1;
+    const context = await browser.newContext({ viewport: { width: Math.round(w / dsf), height: Math.round(h / dsf) }, deviceScaleFactor: dsf, locale: "de-DE" });
     const page = await context.newPage();
     page.on("pageerror", (e) => log.push(`pageerror: ${e.message}`));
     page.on("console", (m) => {
@@ -110,7 +113,7 @@ async function runSession(name, session, outRoot) {
     const info = await page.evaluate((o) => window.__cap.boot(o), { session: name });
     console.log(`[${name}] ${info.renderer} ${info.size.join("x")} quality=${info.quality}`);
     if (/swiftshader|software|llvmpipe/i.test(info.renderer)) throw new Error("software GL: refusing to capture");
-    if (info.size[0] !== w || info.size[1] !== h) throw new Error(`canvas is ${info.size.join("x")}, wanted ${w}x${h}`);
+    if (dsf === 1 && (info.size[0] !== w || info.size[1] !== h)) throw new Error(`canvas is ${info.size.join("x")}, wanted ${w}x${h}`);
 
     if (session.setup) await page.evaluate(session.setup);
     for (const shot of session.shots) {

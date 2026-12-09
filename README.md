@@ -131,6 +131,33 @@ in-point; `node scripts/capture/assemble.mjs --clips-only` rebuilds the clips.
 Never capture the endings (the `enden` chapter, `?party=`, `kq.party`), and never frame the tour
 guide's face: the group is shot from behind.
 
+## Use-case loops (the landing page's „Was du tust“)
+
+Five silent, seamless loops of about 6 s in `export/usecases/` (index: `usecases.json`), built by
+`node scripts/usecases.mjs` from the capture sessions `usecases` and `usecases-foto`:
+
+```sh
+node scripts/capture/run.mjs --session usecases        # Gehen, Schleichen, Kämpfen, Wählen (1920 x 1080)
+node scripts/capture/run.mjs --session usecases-foto   # Fotografieren (the viewfinder UI at device scale factor 2)
+node scripts/capture/run.mjs --session d2              # the still for slot D2, 2560 x 1440
+node scripts/usecases.mjs                              # loops, renditions, posters, usecases.json, seam check
+```
+
+| Loop | Era, place | Shows | Camera | How it closes |
+| --- | --- | --- | --- | --- |
+| `gehen` | today, the clearing where the palace stood (path at 1195-1215, -1118) | the visitor walks along the path, November light between the trunks | locked-off, fov 36 | the walker is out of frame at both ends; 0.4 s dissolve of the empty wood |
+| `fotografieren` | today, the tour's deer stop (698, -773), reached by playing the tour to beat `t10` | the phone's viewfinder at 2x, doe and fawn grazing, one lifts its head | the game's phone view, held | 1 s dissolve between two grazing moments |
+| `schleichen` | February 1793, park (1452, -640) | crouched, lantern out; a hound of smoke trots past and off into the fog | locked-off, fov 42 | the hound enters from outside and is far off at the end; 0.4 s dissolve |
+| `kaempfen` | 1789 at dusk, north of the building site (1275, -1247) | the Schuldbuch's red ring, the roll out of it, the Bannlicht, the walk back in, the Wuchthieb | fixed, from the side, fov 50 | a 6 s cycle of inputs played twice, the second kept; 0.4 s dissolve |
+| `waehlen` | 28 July 1793, Festsaal | flames at the windows, sparks, Hanne, three things marked on the floor; no UI | locked-off, fov 56 | 1 s dissolve |
+
+Captured with the game's film grain off; `kaempfen` and `waehlen` show the palace reconstruction
+(`palace: true` in `usecases.json`: the CC BY-SA line applies). What these takes taught: movement
+keys are relative to the player's view, not to a taken camera; straight behind a locked target the
+game draws the visitor see-through, so the fight is shot from the side; a patrol beat's `speed`
+is a multiplier of the sentry walk; the phone's viewfinder opens only inside the tour's own flow
+(`follow` to `t10`, let the deer close-up play out, then `kq.photo.open()`).
+
 ## Shot list
 
 Times in seconds; all cuts on bar lines (80 frames) or half bars.

@@ -10,7 +10,68 @@
   "applies_to": "the trailers, both hero loops and their posters, and every still that shows the palace (palace: true in stills.json)",
   "also": "Terrain: © GeoBasis-DE/LVGL-SL (2026), dl-de/by-2-0, data processed. Paths, water, places: © OpenStreetMap contributors, ODbL 1.0. Music: “The Leviathan” by Eldritch Grim, CC0. See CREDITS.md."
  },
- "stills": 17,
+ "stills": 18,
+ "usecases": {
+  "dir": "usecases/",
+  "index": "usecases/usecases.json",
+  "loops": [
+   {
+    "name": "gehen",
+    "duration": 5.867,
+    "palace": false,
+    "bytes": {
+     "gehen-1080.mp4": 2534509,
+     "gehen-720.mp4": 1168159,
+     "gehen-540.mp4": 667037,
+     "gehen-720.webm": 874351
+    }
+   },
+   {
+    "name": "fotografieren",
+    "duration": 6,
+    "palace": false,
+    "bytes": {
+     "fotografieren-1080.mp4": 1007905,
+     "fotografieren-720.mp4": 521993,
+     "fotografieren-540.mp4": 332172,
+     "fotografieren-720.webm": 266614
+    }
+   },
+   {
+    "name": "schleichen",
+    "duration": 6,
+    "palace": false,
+    "bytes": {
+     "schleichen-1080.mp4": 2299157,
+     "schleichen-720.mp4": 1087176,
+     "schleichen-540.mp4": 656302,
+     "schleichen-720.webm": 967431
+    }
+   },
+   {
+    "name": "kaempfen",
+    "duration": 6,
+    "palace": true,
+    "bytes": {
+     "kaempfen-1080.mp4": 2597479,
+     "kaempfen-720.mp4": 1153289,
+     "kaempfen-540.mp4": 693361,
+     "kaempfen-720.webm": 1072849
+    }
+   },
+   {
+    "name": "waehlen",
+    "duration": 6,
+    "palace": true,
+    "bytes": {
+     "waehlen-1080.mp4": 1825440,
+     "waehlen-720.mp4": 811754,
+     "waehlen-540.mp4": 487361,
+     "waehlen-720.webm": 469080
+    }
+   }
+  ]
+ },
  "files": [
   {
    "file": "CREDITS.md",
@@ -22,7 +83,7 @@
    "file": "README.md",
    "purpose": "How the media were made; the shot list",
    "language": "en",
-   "bytes": 13899
+   "bytes": 15993
   },
   {
    "file": "hero-fire-1080.mp4",
@@ -162,7 +223,7 @@
    "file": "stills.json",
    "purpose": "The stills with slot, focus and alt texts",
    "language": "de, en",
-   "bytes": 18969
+   "bytes": 20093
   },
   {
    "file": "trailer-de.mp4",

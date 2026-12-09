@@ -7,8 +7,9 @@ voice or music generation model, and nothing was sent to an outside service.
 
 **Karlsberg Quest**, https://schloss-karlsberg.github.io/karlsberg-quest/ (source: the
 `schloss-karlsberg/karlsberg-quest` repository). Code and the project's own content: MIT.
-All moving pictures and stills are captured from a production build of the game
-(`origin/main` 583258fa, after v0.15.2) on its highest graphics tier.
+All moving pictures and stills are captured from production builds of the game on its highest
+graphics tier (`origin/main` 583258fa for the first trailer and the stills; b30037d1, v0.16.1, for
+the use-case loops, the D2 still and the second trailer).
 What the footage shows carries the game's own credits (its `README.md`, „Lizenzen & Quellen“ in
 the game, `public/assets/LICENSES.json`):
 
