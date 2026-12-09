@@ -1,0 +1,72 @@
+#!/bin/bash
+# Builds assets/audio/* from the raw downloads in tmp/ (see scripts/fetch-sources.sh and CREDITS.md).
+# Deterministic: same inputs, same outputs. Needs ffmpeg.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+RAW_SFX=tmp/sfx/raw
+RAW_MUSIC=tmp/music
+VOICE_SRC="${KQ_REF:-../kq-intro-ref}/public/voice"
+OUT=assets/audio
+mkdir -p "$OUT/music" "$OUT/sfx" "$OUT/voice"
+
+ff() { ffmpeg -v error -y "$@"; }
+
+# --- Music -----------------------------------------------------------------------------------
+# "The Leviathan" (Eldritch Grim, CC0). 90 BPM, one bar = 2.6667 s = 80 frames at 30 fps.
+# The file's bar grid starts 0.042 s in; the three cuts below start on bar lines, so every
+# bar of the film falls on a multiple of 80 frames. 48 kHz stereo WAV, level untouched.
+M="$RAW_MUSIC/leviathan_2.mp3"
+ff -ss 0.042   -t 13.60 -i "$M" -ar 48000 -ac 2 "$OUT/music/leviathan-a-intro.wav"    # bars 0-4 (+0.27 s tail for the crossfade)
+ff -ss 77.375  -t 21.60 -i "$M" -ar 48000 -ac 2 "$OUT/music/leviathan-b-rise.wav"     # bars 29-36
+ff -ss 141.375 -t 41.00 -i "$M" -ar 48000 -ac 2 "$OUT/music/leviathan-c-climax.wav"   # bars 53-63, the hit, the tail
+
+# --- Voice: Quirin Laub (synthetic, CC0), the game's own recordings -----------------------------
+# The clips on disk are dry; the game adds Laub's "brass ring" at runtime (he speaks from a brass
+# compass). This is the same chain, after RING_CHAIN.clip in the game's
+# src/systems/story/dialogue/voice.ts: high-pass 110 Hz, dry + a 1.6 ms comb around 1250 Hz +
+# a 23 ms slap, +2 dB at 2.5 kHz. Then loudness matched to -16 LUFS. Nothing is re-synthesised.
+RING="highpass=f=110,asplit=3[d][c][s];[c]bandpass=f=1250:width_type=q:w=1.6,aecho=1:1:1.6:0.62,volume=0.5[c1];[s]lowpass=f=3000,adelay=23:all=1,volume=0.18[s1];[d][c1][s1]amix=inputs=3:normalize=0,equalizer=f=2500:t=q:w=1:g=2"
+voice() { # id out [start dur]
+  local f
+  f=$(ls "$VOICE_SRC/$1".*.m4a | head -1)
+  if [ -n "${3:-}" ]; then
+    ff -ss "$3" -t "$4" -i "$f" -filter_complex "[0:a]afade=t=in:d=0.03,afade=t=out:st=$(echo "$4 - 0.06" | bc):d=0.06,$RING,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000[o]" -map "[o]" -ac 1 "$OUT/voice/$2.wav"
+  else
+    ff -i "$f" -filter_complex "[0:a]$RING,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000[o]" -map "[o]" -ac 1 "$OUT/voice/$2.wav"
+  fi
+}
+voice laub.t.quelle      laub-quelle
+voice laub.t.1789        laub-1789
+voice laub.k2.augen      laub-licht-aus      # recorded text: "Nicht bewegen. Licht aus. Die sehen das Licht, nicht Sie."
+voice laub.k1.dunkel     laub-jetzt-laufen-sie 2.50 1.06   # only "Jetzt laufen sie."
+voice laub.k3.hinauf     laub-hinauf
+voice laub.k4.steinfrass laub-steinfrass
+
+# --- Sound effects and ambience (all CC0, see CREDITS.md) --------------------------------------
+# sfx <raw> <out> <start> <dur> <filters>
+sfx() { ff -ss "$3" -t "$4" -i "$RAW_SFX/$1" -af "$5,aresample=48000" -ac 2 "$OUT/sfx/$2"; }
+norm() { echo "loudnorm=I=$1:TP=-2:LRA=11"; }
+
+sfx forest-wind.mp3      amb-forest.wav      20   14.5 "$(norm -30),afade=t=in:d=0.6,afade=t=out:st=13.7:d=0.8"
+sfx stream.mp3           amb-stream.wav      2    13.0 "$(norm -30),afade=t=in:d=1.2,afade=t=out:st=11.5:d=1.5"
+sfx howling-wind.mp3     amb-night-wind.wav  1    11.5 "$(norm -30),afade=t=in:d=0.4,afade=t=out:st=10.6:d=0.9"
+sfx fire-burning.mp3     amb-fire.wav        18   11.5 "$(norm -26),afade=t=in:d=0.15,afade=t=out:st=10.9:d=0.6"
+sfx autumn-wind.mp3      amb-ruin-wind.wav   60   9.0  "$(norm -30),afade=t=in:d=0.3,afade=t=out:st=8.5:d=0.5"
+sfx stream.mp3           amb-spring-end.wav  16   11.0 "$(norm -28),afade=t=in:d=1.5,afade=t=out:st=8.5:d=2.5"
+
+sfx flashback.mp3        slip-rise.wav       0    3.3  "$(norm -20)"                      # peak 1.70 s in
+sfx massive-hit.mp3      hit-slip.wav        0    5.0  "$(norm -18),afade=t=out:st=3:d=2"  # peak 0.10 s in
+sfx rise-crash.mp3       riser-drop.wav      0    4.6  "$(norm -22),afade=t=out:st=4.0:d=0.6" # crash 3.95 s in
+sfx low-impact.mp3       hit-drop.wav        0    4.5  "$(norm -18),afade=t=out:st=3:d=1.5" # peak 0.85 s in
+sfx whoosh-boom.mp3      hit-final.wav       0    4.0  "$(norm -20)"                      # peak 0.95 s in
+sfx dog-pack-distant.mp3 hounds-pack.wav     3    7.0  "$(norm -24),afade=t=in:d=0.5,afade=t=out:st=5.5:d=1.5"
+sfx dog-growl.mp3        hound-growl.wav     0    2.3  "$(norm -22)"
+sfx hunt-horn-bass.mp3   horn.wav            0    1.75 "$(norm -20),afade=t=out:st=1.45:d=0.3"
+sfx steps-snow.mp3       steps-snow.wav      1.5  5.0  "$(norm -28),afade=t=in:d=0.2,afade=t=out:st=4.3:d=0.7"
+sfx sword-swing.mp3      swing-1.wav         0    0.38 "$(norm -22)"
+sfx swoosh.mp3           swing-2.wav         0    1.2  "$(norm -22)"
+sfx stone-crumble-2.mp3  stone-1.wav         0    3.0  "$(norm -20)"                      # peak 2.0 s in
+sfx stone-crumble-1.mp3  stone-2.wav         0    3.0  "$(norm -22)"
+
+ls -la "$OUT/music" "$OUT/voice" "$OUT/sfx" | awk '{print $5, $9}'

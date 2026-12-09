@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "IM Fell English SC"; src: url("assets/fonts/im-fell-english-sc.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+      #root { position: absolute; inset: 0; background: #0a090b; overflow: hidden; }
+      .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .era { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+      .era-t { display: block; font-family: "IM Fell English SC", serif; font-size: 148px; line-height: 1; letter-spacing: 0.02em; color: #f4efe6; text-shadow: 0 3px 6px rgba(10, 9, 11, 0.55), 0 0 44px rgba(10, 9, 11, 0.6); white-space: nowrap; }
+      .wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="jagd" data-width="1920" data-height="1080">
+      <video id="s13a" class="clip shot" src="assets/footage/s13a.mp4" muted playsinline data-start="0.0" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s13b" class="clip shot" src="assets/footage/s13b.mp4" muted playsinline data-start="1.3333" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s14" class="clip shot" src="assets/footage/s14.mp4" muted playsinline data-start="2.6666" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s15a" class="clip shot" src="assets/footage/s15a.mp4" muted playsinline data-start="5.3333" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s15b" class="clip shot" src="assets/footage/s15b.mp4" muted playsinline data-start="6.6666" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s16a" class="clip shot" src="assets/footage/s16a.mp4" muted playsinline data-start="8.0" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s16b" class="clip shot" src="assets/footage/s16b.mp4" muted playsinline data-start="9.3333" data-duration="1.3334" data-track-index="0"></video>
+      <div id="jagd-flash" class="clip wash" data-start="0" data-duration="0.4" data-track-index="2" data-layout-ignore style="background: #f4efe6"></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#jagd-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 0);
+        window.__timelines["jagd"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

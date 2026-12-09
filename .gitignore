@@ -1,0 +1,7 @@
+node_modules/
+tmp/
+.hyperframes/
+renders/
+*.log
+.DS_Store
+footage/frames/

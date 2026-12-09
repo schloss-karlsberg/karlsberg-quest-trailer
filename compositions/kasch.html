@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+      #root { position: absolute; inset: 0; }
+      .bar { position: absolute; left: 0; width: 1920px; height: 138px; background: #0a090b; }
+      #kasch-top { top: 0; }
+      #kasch-bottom { top: 942px; }
+      </style>
+      <div id="root" data-composition-id="kasch" data-width="1920" data-height="1080">
+      <div id="kasch-top" class="bar" data-layout-ignore></div>
+      <div id="kasch-bottom" class="bar" data-layout-ignore></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        // The bars close while the wood turns into points: the past is in scope.
+        tl.fromTo("#kasch-top", { yPercent: -100 }, { yPercent: 0, duration: 0.7, ease: "power2.inOut" }, 0.1);
+        tl.fromTo("#kasch-bottom", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "power2.inOut" }, 0.1);
+        window.__timelines["kasch"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

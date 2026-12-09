@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "IM Fell English SC"; src: url("assets/fonts/im-fell-english-sc.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+      #root { position: absolute; inset: 0; background: #0a090b; overflow: hidden; }
+      .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .era { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+      .era-t { display: block; font-family: "IM Fell English SC", serif; font-size: 148px; line-height: 1; letter-spacing: 0.02em; color: #f4efe6; text-shadow: 0 3px 6px rgba(10, 9, 11, 0.55), 0 0 44px rgba(10, 9, 11, 0.6); white-space: nowrap; }
+      .wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="brand" data-width="1920" data-height="1080">
+      <video id="s17" class="clip shot" src="assets/footage/s17.mp4" muted playsinline data-start="0.0" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s18a" class="clip shot" src="assets/footage/s18a.mp4" muted playsinline data-start="2.6666" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s18b" class="clip shot" src="assets/footage/s18b.mp4" muted playsinline data-start="4.0" data-duration="1.3334" data-track-index="0"></video>
+      <video id="s19" class="clip shot" src="assets/footage/s19.mp4" muted playsinline data-start="5.3333" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s20" class="clip shot" src="assets/footage/s20.mp4" muted playsinline data-start="8.0" data-duration="2.6667" data-track-index="0"></video>
+      <div id="brand-flash" class="clip wash" data-start="0" data-duration="0.4" data-track-index="2" data-layout-ignore style="background: #ff7a2a"></div>
+      <div id="brand-era" class="clip era" data-start="0.1" data-duration="2.3" data-track-index="1" data-layout-allow-overlap><span id="brand-era-t" class="era-t" data-var-text="era_jul">28. Juli 1793</span></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#brand-flash", { opacity: 0.8 }, { opacity: 0, duration: 0.24, ease: "power2.out" }, 0);
+        tl.fromTo("#brand-era-t", { opacity: 0, scale: 1.14, filter: "blur(7px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+        tl.to("#brand-era-t", { opacity: 0, filter: "blur(9px)", duration: 0.16, ease: "power2.in" }, 2.23);
+        window.__timelines["brand"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "IM Fell English"; src: url("assets/fonts/im-fell-english-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "IM Fell English SC"; src: url("assets/fonts/im-fell-english-sc.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+      #root { position: absolute; inset: 0; background: #0a090b; overflow: hidden; }
+      .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .era { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+      .era-t { display: block; font-family: "IM Fell English SC", serif; font-size: 148px; line-height: 1; letter-spacing: 0.02em; color: #f4efe6; text-shadow: 0 3px 6px rgba(10, 9, 11, 0.55), 0 0 44px rgba(10, 9, 11, 0.6); white-space: nowrap; }
+      .wash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+      #heute-stamp { position: absolute; left: 192px; top: 868px; display: flex; align-items: center; gap: 22px; }
+      #heute-stamp-tick { display: block; width: 6px; height: 44px; background: #f2a23a; }
+      #heute-stamp-t { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 40px; line-height: 44px; letter-spacing: 0.14em; text-transform: uppercase; color: #f4efe6; text-shadow: 0 2px 4px rgba(10, 9, 11, 0.5), 0 0 30px rgba(10, 9, 11, 0.55); white-space: nowrap; }
+      #heute-line { position: absolute; left: 192px; top: 742px; width: 1536px; }
+      #heute-line-t { display: block; font-family: "Barlow", sans-serif; font-weight: 500; font-size: 84px; line-height: 1.05; letter-spacing: -0.01em; color: #f4efe6; text-shadow: 0 2px 5px rgba(10, 9, 11, 0.5), 0 0 40px rgba(10, 9, 11, 0.55); white-space: nowrap; }
+      </style>
+      <div id="root" data-composition-id="heute" data-width="1920" data-height="1080">
+      <video id="s01" class="clip shot" src="assets/footage/s01.mp4" muted playsinline data-start="0.0" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s02" class="clip shot" src="assets/footage/s02.mp4" muted playsinline data-start="2.6666" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s03" class="clip shot" src="assets/footage/s03.mp4" muted playsinline data-start="5.3333" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s04" class="clip shot" src="assets/footage/s04.mp4" muted playsinline data-start="8.0" data-duration="2.6667" data-track-index="0"></video>
+      <video id="s05" class="clip shot" src="assets/footage/s05.mp4" muted playsinline data-start="10.6666" data-duration="2.6667" data-track-index="0"></video>
+      <div id="heute-stamp" class="clip" data-start="0.5" data-duration="4.5" data-track-index="1"><span id="heute-stamp-tick"></span><span id="heute-stamp-t" data-var-text="stamp_today">Karlsberg bei Homburg · heute</span></div>
+      <div id="heute-line" class="clip" data-start="5.4" data-duration="2.55" data-track-index="1"><span id="heute-line-t" data-var-text="line_ruin">Hier stand ein Schloss.</span></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#heute-stamp-tick", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.22, ease: "power4.out" }, 0.5);
+        tl.fromTo("#heute-stamp-t", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "expo.out" }, 0.62);
+        tl.to("#heute-stamp", { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.78);
+        tl.fromTo("#heute-line-t", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 5.4);
+        tl.to("#heute-line-t", { opacity: 0, filter: "blur(8px)", duration: 0.17, ease: "power2.in" }, 7.76);
+        window.__timelines["heute"] = tl;
+      </script>
+    </template>
+  </body>
+</html>
