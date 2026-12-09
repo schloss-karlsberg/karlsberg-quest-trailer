@@ -1,0 +1,571 @@
+[
+ {
+  "file": "stills/h1-hero-1440.png",
+  "slot": "H1 (large)",
+  "shows": "The hero framing at 2560 x 1440: the palace on the February night, every window lit, the visitor small with the lantern. H1 itself is hero-poster-1080 (the loop's first frame, with the darkened lower third).",
+  "where": "Night of 9 February 1793, avenue in front of the Ehrenhof (x 1140, z -1106) looking east-south-east",
+  "focus": [
+   0.64,
+   0.42
+  ],
+  "alt": {
+   "de": "Schneenacht: Hinter den Torhäusern leuchten alle Fenster des Schlosses; davor steht eine kleine Gestalt mit Laterne.",
+   "en": "A snowy night: behind the gate houses every window of the palace is lit; a small figure with a lantern stands in front."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/h1-hero-1440-1280.jpg",
+    "webp": "stills/h1-hero-1440-1280.webp",
+    "avif": "stills/h1-hero-1440-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/h1-hero-1440-1920.jpg",
+    "webp": "stills/h1-hero-1440-1920.webp",
+    "avif": "stills/h1-hero-1440-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/h1-hero-1440-2560.jpg",
+    "webp": "stills/h1-hero-1440-2560.webp",
+    "avif": "stills/h1-hero-1440-2560.avif"
+   },
+   "master": "stills/h1-hero-1440.png"
+  }
+ },
+ {
+  "file": "stills/j1-heute-wide.png",
+  "slot": "J1",
+  "shows": "The tour group on the forest path in low golden light, seen from behind.",
+  "where": "Today, forest leg of the guided tour between the Felsenpfad and the deer glade",
+  "focus": [
+   0.42,
+   0.52
+  ],
+  "alt": {
+   "de": "Eine Wandergruppe geht im goldenen Novemberlicht einen Waldweg zwischen Buchen entlang, von hinten gesehen.",
+   "en": "A group of walkers follows a forest path between beech trees in golden November light, seen from behind."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j1-heute-wide-1280.jpg",
+    "webp": "stills/j1-heute-wide-1280.webp",
+    "avif": "stills/j1-heute-wide-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j1-heute-wide-1920.jpg",
+    "webp": "stills/j1-heute-wide-1920.webp",
+    "avif": "stills/j1-heute-wide-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j1-heute-wide-2560.jpg",
+    "webp": "stills/j1-heute-wide-2560.webp",
+    "avif": "stills/j1-heute-wide-2560.avif"
+   },
+   "master": "stills/j1-heute-wide.png"
+  }
+ },
+ {
+  "file": "stills/j1b-heute-trog.png",
+  "slot": "J1b",
+  "shows": "The stone trough of the Karlsbergquelle with its sign and the glint of the brass compass in the water.",
+  "where": "Today, Karlsbergquelle (x 1058, z -831)",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "alt": {
+   "de": "Ein steinerner Brunnentrog im Wald mit dem Schild „Karlsbergquelle“; im Wasser glänzt etwas aus Messing.",
+   "en": "A stone trough in the woods with the sign “Karlsbergquelle”; something brass glints in the water."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j1b-heute-trog-1280.jpg",
+    "webp": "stills/j1b-heute-trog-1280.webp",
+    "avif": "stills/j1b-heute-trog-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j1b-heute-trog-1920.jpg",
+    "webp": "stills/j1b-heute-trog-1920.webp",
+    "avif": "stills/j1b-heute-trog-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j1b-heute-trog-2560.jpg",
+    "webp": "stills/j1b-heute-trog-2560.webp",
+    "avif": "stills/j1b-heute-trog-2560.avif"
+   },
+   "master": "stills/j1b-heute-trog.png"
+  }
+ },
+ {
+  "file": "stills/j2-1789-wide.png",
+  "slot": "J2",
+  "shows": "The palace from the court of honour in summer light, the visitor with the surveyor's staff.",
+  "where": "Summer 1789, Ehrenhof (x 1210, z -1117) looking east",
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "alt": {
+   "de": "Der Ehrenhof von Schloss Karlsberg im Sommer 1789; rechts geht eine Gestalt in roter Jacke mit einem Messstab.",
+   "en": "The court of honour of Karlsberg palace in the summer of 1789; on the right a figure in a red jacket walks with a surveyor's staff."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j2-1789-wide-1280.jpg",
+    "webp": "stills/j2-1789-wide-1280.webp",
+    "avif": "stills/j2-1789-wide-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j2-1789-wide-1920.jpg",
+    "webp": "stills/j2-1789-wide-1920.webp",
+    "avif": "stills/j2-1789-wide-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j2-1789-wide-2560.jpg",
+    "webp": "stills/j2-1789-wide-2560.webp",
+    "avif": "stills/j2-1789-wide-2560.avif"
+   },
+   "master": "stills/j2-1789-wide.png"
+  }
+ },
+ {
+  "file": "stills/j2b-1789-hanne.png",
+  "slot": "J2b",
+  "shows": "Hanne, the stonemason's widow, at the building site by the gallery.",
+  "where": "Summer 1789, the building site east of the gallery (x 1282, z -1235); Hanne placed there for the picture",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": {
+   "de": "Hanne, die Steinhauerwitwe, steht mit einem Korb an einem Baugerüst.",
+   "en": "Hanne, the stonemason's widow, stands with a basket beside scaffolding."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j2b-1789-hanne-1280.jpg",
+    "webp": "stills/j2b-1789-hanne-1280.webp",
+    "avif": "stills/j2b-1789-hanne-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j2b-1789-hanne-1920.jpg",
+    "webp": "stills/j2b-1789-hanne-1920.webp",
+    "avif": "stills/j2b-1789-hanne-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j2b-1789-hanne-2560.jpg",
+    "webp": "stills/j2b-1789-hanne-2560.webp",
+    "avif": "stills/j2b-1789-hanne-2560.avif"
+   },
+   "master": "stills/j2b-1789-hanne.png"
+  }
+ },
+ {
+  "file": "stills/j3-1793-02-wide.png",
+  "slot": "J3",
+  "shows": "Snow and moonlight, every window of the palace lit, the visitor's lantern the one warm light.",
+  "where": "Night of 9 February 1793, slope north-west of the Ehrenhof",
+  "focus": [
+   0.58,
+   0.48
+  ],
+  "alt": {
+   "de": "Das Schloss in einer Schneenacht, alle Fenster erleuchtet; davor eine kleine Gestalt mit Laterne.",
+   "en": "The palace on a snowy night with every window lit; in front of it a small figure with a lantern."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j3-1793-02-wide-1280.jpg",
+    "webp": "stills/j3-1793-02-wide-1280.webp",
+    "avif": "stills/j3-1793-02-wide-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j3-1793-02-wide-1920.jpg",
+    "webp": "stills/j3-1793-02-wide-1920.webp",
+    "avif": "stills/j3-1793-02-wide-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j3-1793-02-wide-2560.jpg",
+    "webp": "stills/j3-1793-02-wide-2560.webp",
+    "avif": "stills/j3-1793-02-wide-2560.avif"
+   },
+   "master": "stills/j3-1793-02-wide.png"
+  }
+ },
+ {
+  "file": "stills/j3b-1793-02-meute.png",
+  "slot": "J3b",
+  "shows": "The pack: smoke hounds with ember eyes close in the frost fog.",
+  "where": "Night of 9 February 1793, park between the Torhaus and the Apfelallee (x 1452, z -640)",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Hunde aus Rauch mit glühenden Augen stehen dicht im Frostnebel.",
+   "en": "Hounds made of smoke with glowing eyes stand close in the frost fog."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j3b-1793-02-meute-1280.jpg",
+    "webp": "stills/j3b-1793-02-meute-1280.webp",
+    "avif": "stills/j3b-1793-02-meute-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j3b-1793-02-meute-1920.jpg",
+    "webp": "stills/j3b-1793-02-meute-1920.webp",
+    "avif": "stills/j3b-1793-02-meute-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j3b-1793-02-meute-2560.jpg",
+    "webp": "stills/j3b-1793-02-meute-2560.webp",
+    "avif": "stills/j3b-1793-02-meute-2560.avif"
+   },
+   "master": "stills/j3b-1793-02-meute.png"
+  }
+ },
+ {
+  "file": "stills/j4-1793-07-wide.png",
+  "slot": "J4",
+  "shows": "The palace burning under a dark sky, seen from the gardens.",
+  "where": "28 July 1793, avenue and gardens west of the Ehrenhof",
+  "focus": [
+   0.6,
+   0.42
+  ],
+  "alt": {
+   "de": "Das Schloss brennt unter schwarzem Himmel; Rauchsäulen und Funken steigen auf.",
+   "en": "The palace burns under a black sky; columns of smoke and sparks rise."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j4-1793-07-wide-1280.jpg",
+    "webp": "stills/j4-1793-07-wide-1280.webp",
+    "avif": "stills/j4-1793-07-wide-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j4-1793-07-wide-1920.jpg",
+    "webp": "stills/j4-1793-07-wide-1920.webp",
+    "avif": "stills/j4-1793-07-wide-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j4-1793-07-wide-2560.jpg",
+    "webp": "stills/j4-1793-07-wide-2560.webp",
+    "avif": "stills/j4-1793-07-wide-2560.avif"
+   },
+   "master": "stills/j4-1793-07-wide.png"
+  }
+ },
+ {
+  "file": "stills/j4b-1793-07-festsaal.png",
+  "slot": "J4b",
+  "shows": "The ballroom in smoke with the chandelier.",
+  "where": "28 July 1793, Festsaal on the upper floor of the Corps de logis",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": {
+   "de": "Im Festsaal brennt es vor den hohen Fenstern; an der Decke hängt ein Kronleuchter.",
+   "en": "Fire burns in front of the tall windows of the ballroom; a chandelier hangs from the ceiling."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j4b-1793-07-festsaal-1280.jpg",
+    "webp": "stills/j4b-1793-07-festsaal-1280.webp",
+    "avif": "stills/j4b-1793-07-festsaal-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j4b-1793-07-festsaal-1920.jpg",
+    "webp": "stills/j4b-1793-07-festsaal-1920.webp",
+    "avif": "stills/j4b-1793-07-festsaal-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j4b-1793-07-festsaal-2560.jpg",
+    "webp": "stills/j4b-1793-07-festsaal-2560.webp",
+    "avif": "stills/j4b-1793-07-festsaal-2560.avif"
+   },
+   "master": "stills/j4b-1793-07-festsaal.png"
+  }
+ },
+ {
+  "file": "stills/j5-1796-wide.png",
+  "slot": "J5",
+  "shows": "The court in 1796: bare ground, the stumps of the walls, low cold sun; the visitor small on the left.",
+  "where": "1796, Ehrenhof as a stone yard (x 1184, z -1116) looking east",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "alt": {
+   "de": "Der Schlosshof 1796: kahler Boden und Mauerstümpfe im fahlen Licht, links eine kleine Gestalt.",
+   "en": "The palace court in 1796: bare ground and stumps of walls in pale light, a small figure on the left."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j5-1796-wide-1280.jpg",
+    "webp": "stills/j5-1796-wide-1280.webp",
+    "avif": "stills/j5-1796-wide-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j5-1796-wide-1920.jpg",
+    "webp": "stills/j5-1796-wide-1920.webp",
+    "avif": "stills/j5-1796-wide-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j5-1796-wide-2560.jpg",
+    "webp": "stills/j5-1796-wide-2560.webp",
+    "avif": "stills/j5-1796-wide-2560.avif"
+   },
+   "master": "stills/j5-1796-wide.png"
+  }
+ },
+ {
+  "file": "stills/j5b-1796-steinfresser.png",
+  "slot": "J5b",
+  "shows": "Steinfresser: creatures of quarried stone, about to stomp (the red ring).",
+  "where": "1796, Taleingang (x 500, z -896)",
+  "focus": [
+   0.42,
+   0.6
+  ],
+  "alt": {
+   "de": "Zwei Wesen aus Steinquadern mit glühenden Fugen stehen in einem roten Ring im Gras.",
+   "en": "Two creatures made of stone blocks with glowing seams stand in a red ring in the grass."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/j5b-1796-steinfresser-1280.jpg",
+    "webp": "stills/j5b-1796-steinfresser-1280.webp",
+    "avif": "stills/j5b-1796-steinfresser-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/j5b-1796-steinfresser-1920.jpg",
+    "webp": "stills/j5b-1796-steinfresser-1920.webp",
+    "avif": "stills/j5b-1796-steinfresser-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/j5b-1796-steinfresser-2560.jpg",
+    "webp": "stills/j5b-1796-steinfresser-2560.webp",
+    "avif": "stills/j5b-1796-steinfresser-2560.avif"
+   },
+   "master": "stills/j5b-1796-steinfresser.png"
+  }
+ },
+ {
+  "file": "stills/d1-heute-weg.png",
+  "slot": "D1",
+  "shows": "The path along the Karlsbergweiher in the autumn wood, the visitor small on it.",
+  "where": "Today, the dam of the Karlsbergweiher (x 846, z -842)",
+  "focus": [
+   0.42,
+   0.6
+  ],
+  "alt": {
+   "de": "Ein Weg führt am Karlsbergweiher entlang durch den Herbstwald, darauf eine kleine Gestalt in roter Jacke.",
+   "en": "A path runs along the Karlsbergweiher pond through the autumn wood, with a small figure in a red jacket on it."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/d1-heute-weg-1280.jpg",
+    "webp": "stills/d1-heute-weg-1280.webp",
+    "avif": "stills/d1-heute-weg-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/d1-heute-weg-1920.jpg",
+    "webp": "stills/d1-heute-weg-1920.webp",
+    "avif": "stills/d1-heute-weg-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/d1-heute-weg-2560.jpg",
+    "webp": "stills/d1-heute-weg-2560.webp",
+    "avif": "stills/d1-heute-weg-2560.avif"
+   },
+   "master": "stills/d1-heute-weg.png"
+  }
+ },
+ {
+  "file": "stills/d3-1793-02-schleichen.png",
+  "slot": "D3",
+  "shows": "Sneaking: crouched, the lantern out, hounds within a few metres.",
+  "where": "Night of 9 February 1793, park (x 1452, z -640)",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Geduckt im Schnee, den Messstab auf dem Rücken; wenige Schritte voraus zwei Hunde aus Rauch.",
+   "en": "Crouched in the snow with the surveyor's staff on the back; a few steps ahead, two hounds of smoke."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/d3-1793-02-schleichen-1280.jpg",
+    "webp": "stills/d3-1793-02-schleichen-1280.webp",
+    "avif": "stills/d3-1793-02-schleichen-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/d3-1793-02-schleichen-1920.jpg",
+    "webp": "stills/d3-1793-02-schleichen-1920.webp",
+    "avif": "stills/d3-1793-02-schleichen-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/d3-1793-02-schleichen-2560.jpg",
+    "webp": "stills/d3-1793-02-schleichen-2560.webp",
+    "avif": "stills/d3-1793-02-schleichen-2560.avif"
+   },
+   "master": "stills/d3-1793-02-schleichen.png"
+  }
+ },
+ {
+  "file": "stills/d4-kampf-schuldbuch.png",
+  "slot": "D4",
+  "shows": "The Schuldbuch at dusk and the visitor's Bannlicht going off; no bars.",
+  "where": "Summer 1789 at dusk, building site by the gallery (x 1276, z -1228)",
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "alt": {
+   "de": "Ein riesiges aufgeschlagenes Buch mit Flügeln aus Seiten schwebt in der Dämmerung; davor eine kleine Gestalt, um die Funken stieben.",
+   "en": "A giant open book with wings of pages hovers at dusk; in front of it a small figure in a spray of sparks."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/d4-kampf-schuldbuch-1280.jpg",
+    "webp": "stills/d4-kampf-schuldbuch-1280.webp",
+    "avif": "stills/d4-kampf-schuldbuch-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/d4-kampf-schuldbuch-1920.jpg",
+    "webp": "stills/d4-kampf-schuldbuch-1920.webp",
+    "avif": "stills/d4-kampf-schuldbuch-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/d4-kampf-schuldbuch-2560.jpg",
+    "webp": "stills/d4-kampf-schuldbuch-2560.webp",
+    "avif": "stills/d4-kampf-schuldbuch-2560.avif"
+   },
+   "master": "stills/d4-kampf-schuldbuch.png"
+  }
+ },
+ {
+  "file": "stills/d5-1793-07-wahl.png",
+  "slot": "D5",
+  "shows": "The choice in the burning ballroom: Hanne waiting, three things on the floor.",
+  "where": "28 July 1793, Festsaal",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Im brennenden Festsaal steht rechts Hanne; am Boden markieren helle Ringe drei Dinge.",
+   "en": "Hanne stands on the right of the burning ballroom; bright rings on the floor mark three things."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/d5-1793-07-wahl-1280.jpg",
+    "webp": "stills/d5-1793-07-wahl-1280.webp",
+    "avif": "stills/d5-1793-07-wahl-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/d5-1793-07-wahl-1920.jpg",
+    "webp": "stills/d5-1793-07-wahl-1920.webp",
+    "avif": "stills/d5-1793-07-wahl-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/d5-1793-07-wahl-2560.jpg",
+    "webp": "stills/d5-1793-07-wahl-2560.webp",
+    "avif": "stills/d5-1793-07-wahl-2560.avif"
+   },
+   "master": "stills/d5-1793-07-wahl.png"
+  }
+ },
+ {
+  "file": "stills/o1-quelle-heute.png",
+  "slot": "O1",
+  "shows": "From the Karlsbergquelle towards the palace hill today: nothing but wood.",
+  "where": "Today, Karlsbergquelle (x 1049.5, z -824.5), looking east-south-east",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt": {
+   "de": "Blick von der Karlsbergquelle zum Schlossberg heute: dichter Wald.",
+   "en": "The view from the Karlsbergquelle towards the palace hill today: dense wood."
+  },
+  "palace": false,
+  "sizes": {
+   "1280": {
+    "jpg": "stills/o1-quelle-heute-1280.jpg",
+    "webp": "stills/o1-quelle-heute-1280.webp",
+    "avif": "stills/o1-quelle-heute-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/o1-quelle-heute-1920.jpg",
+    "webp": "stills/o1-quelle-heute-1920.webp",
+    "avif": "stills/o1-quelle-heute-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/o1-quelle-heute-2560.jpg",
+    "webp": "stills/o1-quelle-heute-2560.webp",
+    "avif": "stills/o1-quelle-heute-2560.avif"
+   },
+   "master": "stills/o1-quelle-heute.png"
+  }
+ },
+ {
+  "file": "stills/o2-quelle-1789.png",
+  "slot": "O2",
+  "shows": "The same camera in 1789: the open slope and the palace buildings on the hill.",
+  "where": "Summer 1789, same camera as O1",
+  "focus": [
+   0.6,
+   0.42
+  ],
+  "alt": {
+   "de": "Derselbe Blick 1789: ein offener Hang, oben die hellen Gebäude des Schlosses.",
+   "en": "The same view in 1789: an open slope with the pale palace buildings on top."
+  },
+  "palace": true,
+  "attribution": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "sizes": {
+   "1280": {
+    "jpg": "stills/o2-quelle-1789-1280.jpg",
+    "webp": "stills/o2-quelle-1789-1280.webp",
+    "avif": "stills/o2-quelle-1789-1280.avif"
+   },
+   "1920": {
+    "jpg": "stills/o2-quelle-1789-1920.jpg",
+    "webp": "stills/o2-quelle-1789-1920.webp",
+    "avif": "stills/o2-quelle-1789-1920.avif"
+   },
+   "2560": {
+    "jpg": "stills/o2-quelle-1789-2560.jpg",
+    "webp": "stills/o2-quelle-1789-2560.webp",
+    "avif": "stills/o2-quelle-1789-2560.avif"
+   },
+   "master": "stills/o2-quelle-1789.png"
+  }
+ }
+]

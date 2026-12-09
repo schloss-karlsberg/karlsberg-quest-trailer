@@ -138,10 +138,10 @@ if (want("loop")) {
     const n = readdirSync(dir).filter((f) => /^\d{5}\.jpg$/.test(f)).length;
     const L = n - X;
     const inp = ["-framerate", "30", "-start_number", "0", "-i", join(dir, "%05d.jpg"), "-i", shade];
-    const graph = `[0:v]split=3[a][b][c];[a]trim=start_frame=${X}:end_frame=${L},setpts=PTS-STARTPTS[body];[b]trim=start_frame=${L}:end_frame=${n},setpts=PTS-STARTPTS[tail];[c]trim=start_frame=0:end_frame=${X},setpts=PTS-STARTPTS[head];[tail][head]blend=all_expr='A*(1-(N+1)/${X + 1})+B*((N+1)/${X + 1})'[x];[body][x]concat=n=2:v=1[cat];[cat][1:v]overlay=0:0,format=yuv420p`;
+    const graph = `[0:v]split=3[a][b][c];[a]trim=start_frame=${X}:end_frame=${L},setpts=PTS-STARTPTS[body];[b]trim=start_frame=${L}:end_frame=${n},setpts=PTS-STARTPTS[tail];[c]trim=start_frame=0:end_frame=${X},setpts=PTS-STARTPTS[head];[tail][head]blend=all_expr='A*(1-(N+1)/${X + 1})+B*((N+1)/${X + 1})'[x];[body][x]concat=n=2:v=1[cat];[cat][1:v]overlay=0:0,scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p`;
     for (const [res, scale, crf, vcrf, cap] of [["1080", "1920:1080", "25", "33", "5000k"], ["720", "1280:720", "26", "34", "2000k"]]) {
-      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libx264", "-preset", "veryslow", "-crf", crf, "-maxrate", cap, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-g", "60", "-an", "-movflags", "+faststart", join(OUT, `${name}-${res}.mp4`)]);
-      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", vcrf, "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-pix_fmt", "yuv420p", "-an", join(OUT, `${name}-${res}.webm`)]);
+      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libx264", "-preset", "veryslow", "-crf", crf, "-maxrate", cap, "-bufsize", "8M", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-g", "60", "-an", "-movflags", "+faststart", join(OUT, `${name}-${res}.mp4`)]);
+      ff([...inp, "-filter_complex", `${graph},scale=${scale}:flags=lanczos[v]`, "-map", "[v]", "-c:v", "libvpx-vp9", "-b:v", res === "1080" ? "3400k" : "1450k", "-crf", vcrf, "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-an", join(OUT, `${name}-${res}.webm`)]);
       console.log(`${name}-${res}: mp4 ${kb(join(OUT, `${name}-${res}.mp4`))} kB, webm ${kb(join(OUT, `${name}-${res}.webm`))} kB`);
     }
     // the poster is the first frame of the encoded 1080p loop: what the video shows first
@@ -183,6 +183,7 @@ if (want("stills")) {
 }
 
 if (want("manifest")) {
+  for (const f of ["README.md", "CREDITS.md"]) copyFileSync(join(ROOT, f), join(OUT, f));
   const purpose = {
     "trailer-de.mp4": ["Trailer, German", "de"], "trailer-en.mp4": ["Trailer, English titles, German voice; use with trailer-en.vtt", "en"],
     "trailer-en-subtitled.mp4": ["Trailer, English titles with burned-in English subtitles (alternative for embeds without caption tracks)", "en"],
@@ -196,6 +197,7 @@ if (want("manifest")) {
     "hero-fire-1080.webm": ["Alternative hero loop (fire), VP9", null], "hero-fire-720.webm": ["Alternative hero loop (fire), VP9", null],
     "hero-fire-poster-1080.jpg": ["First frame of the fire loop", null], "hero-fire-poster-1080.png": ["First frame of the fire loop, lossless", null],
     "stills.json": ["The stills with slot, focus and alt texts", "de, en"],
+    "README.md": ["How the media were made; the shot list", "en"], "CREDITS.md": ["Every asset with source and licence; the attribution line that must accompany the media", "en"],
   };
   const files = [];
   for (const f of readdirSync(OUT).sort()) {

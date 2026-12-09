@@ -1,0 +1,246 @@
+{
+ "title": "Karlsberg Quest: trailer, hero loop and stills",
+ "status": "final",
+ "generated": "2026-12-09",
+ "game": "https://schloss-karlsberg.github.io/karlsberg-quest/",
+ "attribution": {
+  "required": "Schlossrekonstruktion: Grundrisse teils nach Lageplan 2006, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "required_en": "Palace reconstruction: floor plans partly after the 2006 site plan, schloss-carlsberg.de · CC BY-SA 2.0 DE",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+  "applies_to": "the trailers, both hero loops and their posters, and every still that shows the palace (palace: true in stills.json)",
+  "also": "Terrain: © GeoBasis-DE/LVGL-SL (2026), dl-de/by-2-0, data processed. Paths, water, places: © OpenStreetMap contributors, ODbL 1.0. Music: “The Leviathan” by Eldritch Grim, CC0. See CREDITS.md."
+ },
+ "stills": 17,
+ "files": [
+  {
+   "file": "CREDITS.md",
+   "purpose": "Every asset with source and licence; the attribution line that must accompany the media",
+   "language": "en",
+   "bytes": 7009
+  },
+  {
+   "file": "README.md",
+   "purpose": "How the media were made; the shot list",
+   "language": "en",
+   "bytes": 13899
+  },
+  {
+   "file": "hero-fire-1080.mp4",
+   "purpose": "Alternative hero loop: the same camera on the night of the fire",
+   "language": null,
+   "bytes": 5083327,
+   "duration": 12,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264"
+  },
+  {
+   "file": "hero-fire-1080.webm",
+   "purpose": "Alternative hero loop (fire), VP9",
+   "language": null,
+   "bytes": 5651941,
+   "duration": 12,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "vp9"
+  },
+  {
+   "file": "hero-fire-720.mp4",
+   "purpose": "Alternative hero loop (fire)",
+   "language": null,
+   "bytes": 1972981,
+   "duration": 12,
+   "width": 1280,
+   "height": 720,
+   "codecs": "h264"
+  },
+  {
+   "file": "hero-fire-720.webm",
+   "purpose": "Alternative hero loop (fire), VP9",
+   "language": null,
+   "bytes": 2250493,
+   "duration": 12,
+   "width": 1280,
+   "height": 720,
+   "codecs": "vp9"
+  },
+  {
+   "file": "hero-fire-poster-1080.avif",
+   "purpose": "First frame of the fire loop",
+   "language": null,
+   "bytes": 148501
+  },
+  {
+   "file": "hero-fire-poster-1080.jpg",
+   "purpose": "First frame of the fire loop",
+   "language": null,
+   "bytes": 398617
+  },
+  {
+   "file": "hero-fire-poster-1080.png",
+   "purpose": "First frame of the fire loop, lossless",
+   "language": null,
+   "bytes": 2226087
+  },
+  {
+   "file": "hero-fire-poster-1080.webp",
+   "purpose": "First frame of the fire loop",
+   "language": null,
+   "bytes": 245710
+  },
+  {
+   "file": "hero-loop-1080.mp4",
+   "purpose": "Hero loop, silent, seamless",
+   "language": null,
+   "bytes": 3801216,
+   "duration": 12,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264"
+  },
+  {
+   "file": "hero-loop-1080.webm",
+   "purpose": "Hero loop, VP9",
+   "language": null,
+   "bytes": 5428324,
+   "duration": 12,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "vp9"
+  },
+  {
+   "file": "hero-loop-720.mp4",
+   "purpose": "Hero loop, silent, seamless",
+   "language": null,
+   "bytes": 1677473,
+   "duration": 12,
+   "width": 1280,
+   "height": 720,
+   "codecs": "h264"
+  },
+  {
+   "file": "hero-loop-720.webm",
+   "purpose": "Hero loop, VP9",
+   "language": null,
+   "bytes": 2052732,
+   "duration": 12,
+   "width": 1280,
+   "height": 720,
+   "codecs": "vp9"
+  },
+  {
+   "file": "hero-poster-1080.avif",
+   "purpose": "H1: the hero loop's first frame",
+   "language": null,
+   "bytes": 93748
+  },
+  {
+   "file": "hero-poster-1080.jpg",
+   "purpose": "H1: the hero loop's first frame",
+   "language": null,
+   "bytes": 275334
+  },
+  {
+   "file": "hero-poster-1080.png",
+   "purpose": "H1, lossless",
+   "language": null,
+   "bytes": 1428076
+  },
+  {
+   "file": "hero-poster-1080.webp",
+   "purpose": "H1: the hero loop's first frame",
+   "language": null,
+   "bytes": 146290
+  },
+  {
+   "file": "hero-poster-portrait.jpg",
+   "purpose": "H2: 4:5 portrait of the hero framing (from the 2560 x 1440 still, without the loop's lower-third shade)",
+   "language": null,
+   "bytes": 314056
+  },
+  {
+   "file": "stills.json",
+   "purpose": "The stills with slot, focus and alt texts",
+   "language": "de, en",
+   "bytes": 18969
+  },
+  {
+   "file": "trailer-de.mp4",
+   "purpose": "Trailer, German",
+   "language": "de",
+   "bytes": 49487367,
+   "duration": 74.67,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264+aac"
+  },
+  {
+   "file": "trailer-de.vtt",
+   "purpose": "Captions for trailer-de.mp4 (speech and sounds)",
+   "language": "de",
+   "bytes": 1066
+  },
+  {
+   "file": "trailer-en-subtitled.mp4",
+   "purpose": "Trailer, English titles with burned-in English subtitles (alternative for embeds without caption tracks)",
+   "language": "en",
+   "bytes": 49442684,
+   "duration": 74.67,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264+aac"
+  },
+  {
+   "file": "trailer-en.mp4",
+   "purpose": "Trailer, English titles, German voice; use with trailer-en.vtt",
+   "language": "en",
+   "bytes": 49586060,
+   "duration": 74.67,
+   "width": 1920,
+   "height": 1080,
+   "codecs": "h264+aac"
+  },
+  {
+   "file": "trailer-en.vtt",
+   "purpose": "Captions for trailer-en.mp4 (translation of the German voice, sounds)",
+   "language": "en",
+   "bytes": 1044
+  },
+  {
+   "file": "trailer-first-frame.avif",
+   "purpose": "The trailer's first frame",
+   "language": null,
+   "bytes": 80573
+  },
+  {
+   "file": "trailer-first-frame.jpg",
+   "purpose": "The trailer's first frame",
+   "language": null,
+   "bytes": 243038
+  },
+  {
+   "file": "trailer-first-frame.webp",
+   "purpose": "The trailer's first frame",
+   "language": null,
+   "bytes": 130748
+  },
+  {
+   "file": "trailer-poster.avif",
+   "purpose": "T1: frame shown before playback, no words on it",
+   "language": null,
+   "bytes": 50004
+  },
+  {
+   "file": "trailer-poster.jpg",
+   "purpose": "T1: frame shown before playback, no words on it",
+   "language": null,
+   "bytes": 198351
+  },
+  {
+   "file": "trailer-poster.webp",
+   "purpose": "T1: frame shown before playback, no words on it",
+   "language": null,
+   "bytes": 89950
+  }
+ ]
+}

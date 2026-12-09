@@ -13,3 +13,4 @@ footage/audio/
 export/*
 !export/*.json
 !export/*.vtt
+!export/*.md
